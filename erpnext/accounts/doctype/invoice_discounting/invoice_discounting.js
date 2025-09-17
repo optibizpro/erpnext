@@ -156,7 +156,11 @@ frappe.ui.form.on("Invoice Discounting", {
 					},
 				});
 			},
+<<<<<<< HEAD
 			primary_action_label: __("Get Invoices"),
+=======
+			primary_action_label: __("Get Invocies"),
+>>>>>>> version-15
 		});
 		d.show();
 	},
@@ -189,7 +193,11 @@ frappe.ui.form.on("Invoice Discounting", {
 
 	show_general_ledger: (frm) => {
 		if (frm.doc.docstatus > 0) {
+<<<<<<< HEAD
 			frm.add_custom_button(
+=======
+			cur_frm.add_custom_button(
+>>>>>>> version-15
 				__("Accounting Ledger"),
 				function () {
 					frappe.route_options = {

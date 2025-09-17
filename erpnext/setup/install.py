@@ -30,18 +30,43 @@ def after_install():
 	add_company_to_session_defaults()
 	add_standard_navbar_items()
 	add_app_name()
+<<<<<<< HEAD
 	update_roles()
 	make_default_operations()
+=======
+	hide_workspaces()
+	update_roles()
+>>>>>>> version-15
 	update_pegged_currencies()
 	frappe.db.commit()
 
 
+<<<<<<< HEAD
 def make_default_operations():
 	for operation in ["Assembly"]:
 		if not frappe.db.exists("Operation", operation):
 			doc = frappe.get_doc({"doctype": "Operation", "name": operation})
 			doc.flags.ignore_mandatory = True
 			doc.insert(ignore_permissions=True)
+=======
+def check_frappe_version():
+	def major_version(v: str) -> str:
+		return v.split(".")[0]
+
+	frappe_version = major_version(frappe.__version__)
+	erpnext_version = major_version(erpnext.__version__)
+
+	if frappe_version == erpnext_version:
+		return
+
+	click.secho(
+		f"You're attempting to install ERPNext version {erpnext_version} with Frappe version {frappe_version}. "
+		"This is not supported and will result in broken install. Switch to correct branch before installing.",
+		fg="red",
+	)
+
+	raise SystemExit(1)
+>>>>>>> version-15
 
 
 def set_single_defaults():
@@ -139,6 +164,21 @@ def create_default_success_action():
 			doc.insert(ignore_permissions=True)
 
 
+<<<<<<< HEAD
+=======
+def create_default_energy_point_rules():
+	for rule in get_default_energy_point_rules():
+		# check if any rule for ref. doctype exists
+		rule_exists = frappe.db.exists(
+			"Energy Point Rule", {"reference_doctype": rule.get("reference_doctype")}
+		)
+		if rule_exists:
+			continue
+		doc = frappe.get_doc(rule)
+		doc.insert(ignore_permissions=True)
+
+
+>>>>>>> version-15
 def add_company_to_session_defaults():
 	settings = frappe.get_single("Session Default Settings")
 	settings.append("session_defaults", {"ref_doctype": "Company"})
@@ -208,6 +248,14 @@ def add_app_name():
 	frappe.db.set_single_value("System Settings", "app_name", "ERPNext")
 
 
+<<<<<<< HEAD
+=======
+def hide_workspaces():
+	for ws in ["Integration", "Settings"]:
+		frappe.db.set_value("Workspace", ws, "public", 0)
+
+
+>>>>>>> version-15
 def update_roles():
 	website_user_roles = ("Customer", "Supplier")
 	for role in website_user_roles:

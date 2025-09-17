@@ -21,8 +21,11 @@ frappe.ui.form.ContactAddressQuickEntryForm = class ContactAddressQuickEntryForm
 		const map_field_names = {
 			email_address: "email_id",
 			mobile_number: "mobile_no",
+<<<<<<< HEAD
 			map_to_first_name: "first_name",
 			map_to_last_name: "last_name",
+=======
+>>>>>>> version-15
 		};
 
 		Object.entries(map_field_names).forEach(([fieldname, new_fieldname]) => {
@@ -41,6 +44,7 @@ frappe.ui.form.ContactAddressQuickEntryForm = class ContactAddressQuickEntryForm
 				collapsible: 1,
 			},
 			{
+<<<<<<< HEAD
 				label: __("First Name"),
 				fieldname: "map_to_first_name",
 				fieldtype: "Data",
@@ -57,12 +61,20 @@ frappe.ui.form.ContactAddressQuickEntryForm = class ContactAddressQuickEntryForm
 				fieldtype: "Column Break",
 			},
 			{
+=======
+>>>>>>> version-15
 				label: __("Email Id"),
 				fieldname: "email_address",
 				fieldtype: "Data",
 				options: "Email",
 			},
 			{
+<<<<<<< HEAD
+=======
+				fieldtype: "Column Break",
+			},
+			{
+>>>>>>> version-15
 				label: __("Mobile Number"),
 				fieldname: "mobile_number",
 				fieldtype: "Data",

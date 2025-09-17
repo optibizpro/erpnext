@@ -225,7 +225,11 @@
  "grid_page_length": 50,
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-05-01 14:50:55.805442",
+=======
+ "modified": "2024-02-11 16:21:11.977018",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "Material Request Plan Item",

@@ -23,12 +23,21 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 		item_rate = flt(item.rate_with_margin, precision("rate", item));
 
 		if (item.discount_percentage && !item.discount_amount) {
+<<<<<<< HEAD
 			item.discount_amount = (flt(item.rate_with_margin) * flt(item.discount_percentage)) / 100;
 		}
 
 		if (item.discount_amount > 0) {
 			item_rate = flt(item.rate_with_margin - item.discount_amount, precision("rate", item));
 			item.discount_percentage = (100 * flt(item.discount_amount)) / flt(item.rate_with_margin);
+=======
+			item.discount_amount = flt(item.rate_with_margin) * flt(item.discount_percentage) / 100;
+		}
+
+		if (item.discount_amount > 0) {
+			item_rate = flt((item.rate_with_margin) - (item.discount_amount), precision('rate', item));
+			item.discount_percentage = 100 * flt(item.discount_amount) / flt(item.rate_with_margin);
+>>>>>>> version-15
 		}
 
 		frappe.model.set_value(item.doctype, item.name, "rate", item_rate);
@@ -52,17 +61,29 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 
 		// Advance calculation applicable to Sales/Purchase Invoice
 		if (
+<<<<<<< HEAD
 			["Sales Invoice", "POS Invoice", "Purchase Invoice"].includes(this.frm.doc.doctype) &&
 			this.frm.doc.docstatus < 2 &&
 			!this.frm.doc.is_return
+=======
+			["Sales Invoice", "POS Invoice", "Purchase Invoice"].includes(this.frm.doc.doctype)
+			&& this.frm.doc.docstatus < 2
+			&& !this.frm.doc.is_return
+>>>>>>> version-15
 		) {
 			this.calculate_total_advance(update_paid_amount);
 		}
 
 		if (
+<<<<<<< HEAD
 			["Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype) &&
 			this.frm.doc.is_pos &&
 			this.frm.doc.is_return
+=======
+			["Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype)
+			&& this.frm.doc.is_pos
+			&& this.frm.doc.is_return
+>>>>>>> version-15
 		) {
 			await this.set_total_amount_to_default_mop();
 			this.calculate_paid_amount();
@@ -238,9 +259,15 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 
 		frappe.call({
 			method: "erpnext.controllers.taxes_and_totals.get_rounding_tax_settings",
+<<<<<<< HEAD
 			callback: function (r) {
 				frappe.flags.round_off_settings = r.message;
 			},
+=======
+			callback: function(r) {
+				frappe.flags.round_off_settings = r.message;
+			}
+>>>>>>> version-15
 		});
 	}
 
@@ -253,7 +280,11 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 		});
 		if (has_inclusive_tax == false) return;
 
+<<<<<<< HEAD
 		$.each(this.frm.doc.items || [], function (n, item) {
+=======
+		$.each(this.frm.doc.items || [], function(n, item) {
+>>>>>>> version-15
 			var item_tax_map = me._load_item_tax_rate(item.item_tax_rate);
 			var cumulated_tax_fraction = 0.0;
 			var total_inclusive_tax_amount_per_qty = 0;
@@ -386,7 +417,11 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 		var actual_tax_dict = {};
 
 		// maintain actual tax rate based on idx
+<<<<<<< HEAD
 		$.each(doc.taxes, function (i, tax) {
+=======
+		$.each(doc.taxes, function(i, tax) {
+>>>>>>> version-15
 			if (tax.charge_type == "Actual") {
 				actual_tax_dict[tax.idx] = flt(tax.tax_amount, precision("tax_amount", tax));
 			}
@@ -394,7 +429,11 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 
 		$.each(this.frm._items || [], function (n, item) {
 			var item_tax_map = me._load_item_tax_rate(item.item_tax_rate);
+<<<<<<< HEAD
 			$.each(doc.taxes, function (i, tax) {
+=======
+			$.each(doc.taxes, function(i, tax) {
+>>>>>>> version-15
 				// tax_amount represents the amount of tax for the current step
 				var current_tax_amount = me.get_current_tax_amount(item, tax, item_tax_map);
 				if (frappe.flags.round_row_wise_tax) {
@@ -438,26 +477,39 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 				if (i == 0) {
 					tax.grand_total_for_current_item = flt(item.net_amount + current_tax_amount);
 				} else {
+<<<<<<< HEAD
 					tax.grand_total_for_current_item = flt(
 						me.frm.doc["taxes"][i - 1].grand_total_for_current_item + current_tax_amount
 					);
+=======
+					tax.grand_total_for_current_item =
+						flt(me.frm.doc["taxes"][i-1].grand_total_for_current_item + current_tax_amount);
+>>>>>>> version-15
 				}
 			});
 		});
 
 		const discount_amount_applied = this.discount_amount_applied;
+<<<<<<< HEAD
 		if (
 			doc.apply_discount_on === "Grand Total" &&
 			(discount_amount_applied || doc.discount_amount || doc.additional_discount_percentage)
 		) {
+=======
+		if (doc.apply_discount_on === "Grand Total" && (discount_amount_applied || doc.discount_amount || doc.additional_discount_percentage)) {
+>>>>>>> version-15
 			const tax_amount_precision = precision("tax_amount", doc.taxes[0]);
 
 			for (const [i, tax] of doc.taxes.entries()) {
 				if (discount_amount_applied)
+<<<<<<< HEAD
 					tax.tax_amount_after_discount_amount = flt(
 						tax.tax_amount_after_discount_amount,
 						tax_amount_precision
 					);
+=======
+					tax.tax_amount_after_discount_amount = flt(tax.tax_amount_after_discount_amount, tax_amount_precision);
+>>>>>>> version-15
 
 				this.set_cumulative_total(i, tax);
 			}
@@ -466,17 +518,26 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 				this.grand_total_for_distributing_discount = doc.taxes[doc.taxes.length - 1].total;
 			} else {
 				this.grand_total_diff = flt(
+<<<<<<< HEAD
 					this.grand_total_for_distributing_discount -
 						doc.discount_amount -
 						doc.taxes[doc.taxes.length - 1].total,
 					precision("grand_total")
 				);
+=======
+					this.grand_total_for_distributing_discount - doc.discount_amount - doc.taxes[doc.taxes.length - 1].total, precision("grand_total"));
+>>>>>>> version-15
 			}
 		}
 
 		for (const [i, tax] of doc.taxes.entries()) {
 			me.round_off_totals(tax);
+<<<<<<< HEAD
 			me.set_in_company_currency(tax, ["tax_amount", "tax_amount_after_discount_amount"]);
+=======
+			me.set_in_company_currency(tax,
+				["tax_amount", "tax_amount_after_discount_amount"]);
+>>>>>>> version-15
 
 			me.round_off_base_values(tax);
 
@@ -610,11 +671,19 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 	}
 
 	/**
+<<<<<<< HEAD
 	 * @deprecated Use adjust_grand_total_for_inclusive_tax instead.
 	 */
 	manipulate_grand_total_for_inclusive_tax() {
 		// for backward compatablility - if in case used by an external application
 		this.adjust_grand_total_for_inclusive_tax();
+=======
+	* @deprecated Use adjust_grand_total_for_inclusive_tax instead.
+	*/
+	manipulate_grand_total_for_inclusive_tax() {
+		// for backward compatablility - if in case used by an external application
+		this.adjust_grand_total_for_inclusive_tax()
+>>>>>>> version-15
 	}
 
 	adjust_grand_total_for_inclusive_tax() {
@@ -628,11 +697,18 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 			});
 			if (any_inclusive_tax) {
 				var last_tax = me.frm.doc["taxes"].slice(-1)[0];
+<<<<<<< HEAD
 				var non_inclusive_tax_amount = frappe.utils.sum(
 					$.map(this.frm.doc.taxes || [], function (d) {
 						if (!d.included_in_print_rate) {
 							let tax_amount =
 								d.category === "Valuation" ? 0 : d.tax_amount_after_discount_amount;
+=======
+				var non_inclusive_tax_amount = frappe.utils.sum($.map(this.frm.doc.taxes || [],
+					function(d) {
+						if(!d.included_in_print_rate) {
+							let tax_amount = d.category === "Valuation" ? 0 : d.tax_amount_after_discount_amount;
+>>>>>>> version-15
 							if (d.add_deduct_tax === "Deduct") tax_amount *= -1;
 							return tax_amount;
 						}
@@ -649,7 +725,11 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 
 				diff = flt(diff, precision("rounding_adjustment"));
 
+<<<<<<< HEAD
 				if (diff && Math.abs(diff) <= 5.0 / Math.pow(10, precision("tax_amount", last_tax))) {
+=======
+				if ( diff && Math.abs(diff) <= (5.0 / Math.pow(10, precision("tax_amount", last_tax))) ) {
+>>>>>>> version-15
 					me.grand_total_diff = diff;
 				}
 			}
@@ -661,6 +741,7 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 		const me = this;
 		const tax_count = this.frm.doc.taxes?.length;
 		const grand_total_diff = this.grand_total_diff || 0;
+<<<<<<< HEAD
 
 		this.frm.doc.grand_total = flt(
 			tax_count ? this.frm.doc["taxes"][tax_count - 1].total + grand_total_diff : this.frm.doc.net_total
@@ -681,6 +762,23 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 				$.each(this.frm.doc["taxes"] || [], function (i, tax) {
 					if (["Valuation and Total", "Total"].includes(tax.category)) {
 						if (tax.add_deduct_tax == "Add") {
+=======
+
+		this.frm.doc.grand_total = flt(tax_count
+			? this.frm.doc["taxes"][tax_count - 1].total + grand_total_diff
+			: this.frm.doc.net_total);
+
+		if(["Quotation", "Sales Order", "Delivery Note", "Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype)) {
+			this.frm.doc.base_grand_total = (this.frm.doc.total_taxes_and_charges) ?
+				flt(this.frm.doc.grand_total * this.frm.doc.conversion_rate) : this.frm.doc.base_net_total;
+		} else {
+			// other charges added/deducted
+			this.frm.doc.taxes_and_charges_added = this.frm.doc.taxes_and_charges_deducted = 0.0;
+			if(tax_count) {
+				$.each(this.frm.doc["taxes"] || [], function(i, tax) {
+					if (["Valuation and Total", "Total"].includes(tax.category)) {
+						if(tax.add_deduct_tax == "Add") {
+>>>>>>> version-15
 							me.frm.doc.taxes_and_charges_added += flt(tax.tax_amount_after_discount_amount);
 						} else {
 							me.frm.doc.taxes_and_charges_deducted += flt(
@@ -708,10 +806,15 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 			]);
 		}
 
+<<<<<<< HEAD
 		this.frm.doc.total_taxes_and_charges = flt(
 			this.frm.doc.grand_total - this.frm.doc.net_total - grand_total_diff,
 			precision("total_taxes_and_charges")
 		);
+=======
+		this.frm.doc.total_taxes_and_charges = flt(this.frm.doc.grand_total - this.frm.doc.net_total
+			- grand_total_diff, precision("total_taxes_and_charges"));
+>>>>>>> version-15
 
 		this.set_in_company_currency(this.frm.doc, ["total_taxes_and_charges"]);
 
@@ -737,6 +840,7 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 			return;
 		}
 
+<<<<<<< HEAD
 		if (frappe.meta.get_docfield(this.frm.doc.doctype, "rounded_total", this.frm.doc.name)) {
 			this.frm.doc.rounded_total = round_based_on_smallest_currency_fraction(
 				this.frm.doc.grand_total,
@@ -747,6 +851,13 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 				this.frm.doc.rounded_total - this.frm.doc.grand_total,
 				precision("rounding_adjustment")
 			);
+=======
+		if(frappe.meta.get_docfield(this.frm.doc.doctype, "rounded_total", this.frm.doc.name)) {
+			this.frm.doc.rounded_total = round_based_on_smallest_currency_fraction(this.frm.doc.grand_total,
+				this.frm.doc.currency, precision("rounded_total"));
+			this.frm.doc.rounding_adjustment = flt(this.frm.doc.rounded_total - this.frm.doc.grand_total,
+				precision("rounding_adjustment"));
+>>>>>>> version-15
 
 			this.set_in_company_currency(this.frm.doc, ["rounding_adjustment", "rounded_total"]);
 		}
@@ -831,12 +942,20 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 
 			// calculate item amount after Discount Amount
 			if (total_for_discount_amount) {
+<<<<<<< HEAD
 				$.each(this.frm._items || [], function (i, item) {
 					distributed_amount =
 						(flt(me.frm.doc.discount_amount) * item.net_amount) / total_for_discount_amount;
 
 					const adjusted_net_amount = item.net_amount - distributed_amount;
 					expected_net_total += adjusted_net_amount;
+=======
+				$.each(this.frm._items || [], function(i, item) {
+					distributed_amount = flt(me.frm.doc.discount_amount) * item.net_amount / total_for_discount_amount;
+
+					const adjusted_net_amount = item.net_amount - distributed_amount;
+					expected_net_total += adjusted_net_amount
+>>>>>>> version-15
 					item.net_amount = flt(adjusted_net_amount, precision("net_amount", item));
 					net_total += item.net_amount;
 
@@ -844,10 +963,14 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 					// assignment to rounding_difference is intentional
 					const rounding_difference = flt(expected_net_total - net_total, precision("net_total"));
 					if (rounding_difference) {
+<<<<<<< HEAD
 						item.net_amount = flt(
 							item.net_amount + rounding_difference,
 							precision("net_amount", item)
 						);
+=======
+						item.net_amount = flt(item.net_amount + rounding_difference, precision("net_amount", item));
+>>>>>>> version-15
 						net_total += rounding_difference;
 					}
 					item.net_rate = item.qty
@@ -865,7 +988,12 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 	get_total_for_discount_amount() {
 		const doc = this.frm.doc;
 
+<<<<<<< HEAD
 		if (doc.apply_discount_on == "Net Total" || !doc.taxes?.length) return doc.net_total;
+=======
+		if (doc.apply_discount_on == "Net Total" || !doc.taxes?.length)
+			return doc.net_total;
+>>>>>>> version-15
 
 		let total_actual_tax = 0.0;
 		let actual_taxes_dict = {};
@@ -876,11 +1004,19 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 
 			actual_taxes_dict[tax.idx] = {
 				tax_amount: tax_amount,
+<<<<<<< HEAD
 				cumulative_total: total_actual_tax,
 			};
 		}
 
 		doc.taxes.forEach((tax) => {
+=======
+				cumulative_total: total_actual_tax
+			};
+		}
+
+		doc.taxes.forEach(tax => {
+>>>>>>> version-15
 			if (["Actual", "On Item Quantity"].includes(tax.charge_type)) {
 				update_actual_taxes_dict(tax, tax.tax_amount);
 				return;
@@ -891,11 +1027,16 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 
 			// if charge type is 'On Previous Row Amount', calculate tax on previous row amount
 			// else (On Previous Row Total) calculate tax on cumulative total
+<<<<<<< HEAD
 			const base_tax_amount =
 				tax.charge_type == "On Previous Row Amount"
 					? base_row["tax_amount"]
 					: base_row["cumulative_total"];
 			update_actual_taxes_dict(tax, (base_tax_amount * tax.rate) / 100);
+=======
+			const base_tax_amount = tax.charge_type == "On Previous Row Amount" ? base_row["tax_amount"]: base_row["cumulative_total"];
+			update_actual_taxes_dict(tax, base_tax_amount * tax.rate / 100);
+>>>>>>> version-15
 		});
 
 		return (this.grand_total_for_distributing_discount || doc.grand_total) - total_actual_tax;
@@ -930,7 +1071,11 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 		// NOTE:
 		// paid_amount and write_off_amount is only for POS/Loyalty Point Redemption Invoice
 		// total_advance is only for non POS Invoice
+<<<<<<< HEAD
 		if (["Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype) && this.frm.doc.is_return) {
+=======
+		if(["Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype) && this.frm.doc.is_return){
+>>>>>>> version-15
 			this.calculate_paid_amount();
 		}
 
@@ -938,7 +1083,11 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 
 		frappe.model.round_floats_in(this.frm.doc, ["grand_total", "total_advance", "write_off_amount"]);
 
+<<<<<<< HEAD
 		if (["Sales Invoice", "POS Invoice", "Purchase Invoice"].includes(this.frm.doc.doctype)) {
+=======
+		if(["Sales Invoice", "POS Invoice", "Purchase Invoice"].includes(this.frm.doc.doctype)) {
+>>>>>>> version-15
 			let grand_total = this.frm.doc.rounded_total || this.frm.doc.grand_total;
 			let base_grand_total = this.frm.doc.base_rounded_total || this.frm.doc.base_grand_total;
 
@@ -964,6 +1113,7 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 				this.frm.refresh_field("base_paid_amount");
 			}
 
+<<<<<<< HEAD
 			if (["Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype)) {
 				let total_amount_for_payment =
 					this.frm.doc.redeem_loyalty_points && this.frm.doc.loyalty_amount
@@ -972,6 +1122,12 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 								precision("base_grand_total")
 						  )
 						: total_amount_to_pay;
+=======
+			if(["Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype)) {
+				let total_amount_for_payment = (this.frm.doc.redeem_loyalty_points && this.frm.doc.loyalty_amount)
+					? flt(total_amount_to_pay - this.frm.doc.loyalty_amount, precision("base_grand_total"))
+					: total_amount_to_pay;
+>>>>>>> version-15
 				this.set_default_payment(total_amount_for_payment, update_paid_amount);
 				this.calculate_paid_amount();
 			}
@@ -1015,12 +1171,18 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 		*/
 
 		let payment_amount = 0;
+<<<<<<< HEAD
 		this.frm.doc.payments.forEach((payment) => {
 			payment_amount += payment.amount;
+=======
+		this.frm.doc.payments.forEach(payment => {
+			payment_amount += payment.amount
+>>>>>>> version-15
 		});
 
 		if (payment_amount == total_amount_to_pay) {
 			return;
+<<<<<<< HEAD
 		}
 
 		/*
@@ -1054,6 +1216,41 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 				payment.amount = total_amount_to_pay;
 			} else {
 				payment.amount = 0;
+=======
+		}
+
+		/*
+		For partial return, if the payment was made using single mode of payment
+		it should set the return to that mode of payment only.
+		*/
+
+		if(this.frm.doc.return_against){
+			let {message : return_against_mop } = await frappe.call({
+				method: 'erpnext.controllers.sales_and_purchase_return.get_payment_data',
+				args: {
+					invoice: this.frm.doc.return_against
+				}
+			});
+
+			if (return_against_mop.length === 1) {
+				this.frm.doc.payments.forEach(payment => {
+					if (payment.mode_of_payment == return_against_mop[0].mode_of_payment) {
+						payment.amount = total_amount_to_pay;
+					} else {
+						payment.amount = 0;
+					}
+				});
+				this.frm.refresh_fields();
+				return;
+			}
+		}
+
+		this.frm.doc.payments.find(payment => {
+			if (payment.default) {
+				payment.amount = total_amount_to_pay;
+			} else {
+				payment.amount = 0
+>>>>>>> version-15
 			}
 		});
 
@@ -1063,6 +1260,7 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 	set_default_payment(total_amount_to_pay, update_paid_amount) {
 		var me = this;
 		var payment_status = true;
+<<<<<<< HEAD
 
 		if (
 			this.frm.doc.is_pos &&
@@ -1071,6 +1269,15 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 		) {
 			$.each(this.frm.doc["payments"] || [], function (index, data) {
 				if (data.default && payment_status && total_amount_to_pay > 0) {
+=======
+		if (
+			this.frm.doc.is_pos
+			&& !cint(this.frm.skip_default_payment)
+			&& (update_paid_amount===undefined || update_paid_amount)
+		) {
+			$.each(this.frm.doc['payments'] || [], function(index, data) {
+				if(data.default && payment_status && total_amount_to_pay > 0) {
+>>>>>>> version-15
 					let base_amount, amount;
 
 					if (me.frm.doc.party_account_currency == me.frm.doc.currency) {
@@ -1131,6 +1338,7 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 	calculate_change_amount() {
 		this.frm.doc.change_amount = 0.0;
 		this.frm.doc.base_change_amount = 0.0;
+<<<<<<< HEAD
 		if (
 			["Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype) &&
 			this.frm.doc.paid_amount > this.frm.doc.grand_total &&
@@ -1140,6 +1348,13 @@ erpnext.taxes_and_totals = class TaxesAndTotals extends erpnext.payments {
 				return d.type;
 			});
 			if (in_list(payment_types, "Cash")) {
+=======
+		if(["Sales Invoice", "POS Invoice"].includes(this.frm.doc.doctype)
+			&& this.frm.doc.paid_amount > this.frm.doc.grand_total && !this.frm.doc.is_return) {
+
+			var payment_types = $.map(this.frm.doc.payments, function(d) { return d.type; });
+			if (in_list(payment_types, 'Cash')) {
+>>>>>>> version-15
 				var grand_total = this.frm.doc.rounded_total || this.frm.doc.grand_total;
 				var base_grand_total = this.frm.doc.base_rounded_total || this.frm.doc.base_grand_total;
 

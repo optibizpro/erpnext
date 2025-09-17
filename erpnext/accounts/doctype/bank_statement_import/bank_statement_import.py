@@ -39,7 +39,10 @@ class BankStatementImport(DataImport):
 		delimiter_options: DF.Data | None
 		google_sheets_url: DF.Data | None
 		import_file: DF.Attach | None
+<<<<<<< HEAD
 		import_mt940_fromat: DF.Check
+=======
+>>>>>>> version-15
 		import_type: DF.Literal["", "Insert New Records", "Update Existing Records"]
 		mute_emails: DF.Check
 		reference_doctype: DF.Link
@@ -48,7 +51,10 @@ class BankStatementImport(DataImport):
 		submit_after_import: DF.Check
 		template_options: DF.Code | None
 		template_warnings: DF.Code | None
+<<<<<<< HEAD
 		use_csv_sniffer: DF.Check
+=======
+>>>>>>> version-15
 	# end: auto-generated types
 
 	def __init__(self, *args, **kwargs):
@@ -197,12 +203,15 @@ def download_import_log(data_import_name):
 	return frappe.get_doc("Bank Statement Import", data_import_name).download_import_log()
 
 
+<<<<<<< HEAD
 def is_mt940_format(content: str) -> bool:
 	"""Check if the content has key MT940 tags"""
 	required_tags = [":20:", ":25:", ":28C:", ":61:"]
 	return all(tag in content for tag in required_tags)
 
 
+=======
+>>>>>>> version-15
 def parse_data_from_template(raw_data):
 	data = []
 

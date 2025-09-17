@@ -5,7 +5,12 @@
 import json
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.test_runner import make_test_records
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import flt
 
 from erpnext.accounts.party import get_due_date
@@ -408,9 +413,15 @@ def create_internal_customer(customer_name=None, represents_company=None, allowe
 	if not allowed_to_interact_with:
 		allowed_to_interact_with = represents_company
 
+<<<<<<< HEAD
 	existing_representative = frappe.db.get_value("Customer", {"represents_company": represents_company})
 	if existing_representative:
 		return existing_representative
+=======
+	exisiting_representative = frappe.db.get_value("Customer", {"represents_company": represents_company})
+	if exisiting_representative:
+		return exisiting_representative
+>>>>>>> version-15
 
 	if not frappe.db.exists("Customer", customer_name):
 		customer = frappe.get_doc(

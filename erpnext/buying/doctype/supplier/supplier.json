@@ -493,7 +493,11 @@
    "link_fieldname": "party"
   }
  ],
+<<<<<<< HEAD
  "modified": "2025-04-27 12:07:10.859758",
+=======
+ "modified": "2024-05-08 18:02:57.342931",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Buying",
  "name": "Supplier",
@@ -552,7 +556,10 @@
   }
  ],
  "quick_entry": 1,
+<<<<<<< HEAD
  "row_format": "Dynamic",
+=======
+>>>>>>> version-15
  "search_fields": "supplier_group",
  "show_name_in_global_search": 1,
  "sort_field": "creation",

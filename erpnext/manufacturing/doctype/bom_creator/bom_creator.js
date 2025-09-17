@@ -87,6 +87,7 @@ frappe.ui.form.on("BOM Creator", {
 					fieldname: "conversion_rate",
 					reqd: 1,
 					default: 1.0,
+<<<<<<< HEAD
 				},
 				{ fieldtype: "Section Break" },
 				{
@@ -94,6 +95,8 @@ frappe.ui.form.on("BOM Creator", {
 					fieldtype: "Link",
 					fieldname: "routing",
 					options: "Routing",
+=======
+>>>>>>> version-15
 				},
 			],
 			primary_action_label: __("Create"),
@@ -127,6 +130,7 @@ frappe.ui.form.on("BOM Creator", {
 			return {
 				query: "erpnext.controllers.queries.item_query",
 			};
+<<<<<<< HEAD
 		});
 
 		frm.set_query("workstation", (doc) => {
@@ -137,6 +141,8 @@ frappe.ui.form.on("BOM Creator", {
 					},
 				};
 			}
+=======
+>>>>>>> version-15
 		});
 	},
 

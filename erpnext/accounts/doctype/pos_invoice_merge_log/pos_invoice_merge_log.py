@@ -9,6 +9,7 @@ import frappe
 from frappe import _
 from frappe.model.document import Document
 from frappe.model.mapper import map_child_doc, map_doc
+from frappe.query_builder import DocType
 from frappe.utils import cint, flt, get_time, getdate, nowdate, nowtime
 from frappe.utils.background_jobs import enqueue, is_job_enqueued
 from frappe.utils.scheduler import is_scheduler_inactive
@@ -16,8 +17,11 @@ from frappe.utils.scheduler import is_scheduler_inactive
 from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import (
 	get_checks_for_pl_and_bs_accounts,
 )
+<<<<<<< HEAD
 from erpnext.controllers.sales_and_purchase_return import get_sales_invoice_item_from_consolidated_invoice
 from erpnext.controllers.taxes_and_totals import ItemWiseTaxDetail
+=======
+>>>>>>> version-15
 
 
 class POSInvoiceMergeLog(Document):
@@ -238,7 +242,11 @@ class POSInvoiceMergeLog(Document):
 				si_item.pos_invoice = doc.name
 				si_item.pos_invoice_item = item.name
 				if doc.is_return:
+<<<<<<< HEAD
 					si_item.sales_invoice_item = get_sales_invoice_item_from_consolidated_invoice(
+=======
+					si_item.sales_invoice_item = get_sales_invoice_item(
+>>>>>>> version-15
 						doc.return_against, item.pos_invoice_item
 					)
 				if item.serial_and_batch_bundle:
@@ -434,7 +442,11 @@ def update_item_wise_tax_detail(consolidate_tax_row, tax_row):
 		else:
 			consolidated_tax_detail.update({item_code: tax_data})
 
+<<<<<<< HEAD
 	consolidate_tax_row.item_wise_tax_detail = json.dumps(consolidated_tax_detail)
+=======
+	consolidate_tax_row.item_wise_tax_detail = json.dumps(consolidated_tax_detail, separators=(",", ":"))
+>>>>>>> version-15
 
 
 def get_all_unconsolidated_invoices():
@@ -660,7 +672,11 @@ def enqueue_job(job, **kwargs):
 			timeout=10000,
 			event="processing_merge_logs",
 			job_id=job_id,
+<<<<<<< HEAD
 			now=frappe.conf.developer_mode or frappe.in_test,
+=======
+			now=frappe.conf.developer_mode or frappe.flags.in_test,
+>>>>>>> version-15
 		)
 
 		if job == create_merge_logs:
@@ -681,3 +697,29 @@ def get_error_message(message) -> str:
 		return message["message"]
 	except Exception:
 		return str(message)
+<<<<<<< HEAD
+=======
+
+
+def get_sales_invoice_item(return_against_pos_invoice, pos_invoice_item):
+	try:
+		SalesInvoice = DocType("Sales Invoice")
+		SalesInvoiceItem = DocType("Sales Invoice Item")
+
+		query = (
+			frappe.qb.from_(SalesInvoice)
+			.from_(SalesInvoiceItem)
+			.select(SalesInvoiceItem.name)
+			.where(
+				(SalesInvoice.name == SalesInvoiceItem.parent)
+				& (SalesInvoice.is_return == 0)
+				& (SalesInvoiceItem.pos_invoice == return_against_pos_invoice)
+				& (SalesInvoiceItem.pos_invoice_item == pos_invoice_item)
+			)
+		)
+
+		result = query.run(as_dict=True)
+		return result[0].name if result else None
+	except Exception:
+		return None
+>>>>>>> version-15

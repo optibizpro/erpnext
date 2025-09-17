@@ -12,7 +12,11 @@ dependencies = [
     "Unidecode~=1.4.0",
     "barcodenumber~=0.5.0",
     "rapidfuzz~=3.12.2",
+<<<<<<< HEAD
     "holidays~=0.75",
+=======
+    "holidays~=0.28",
+>>>>>>> version-15
 
     # integration dependencies
     "googlemaps~=4.10.0",
@@ -30,6 +34,7 @@ dependencies = [
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
 
+<<<<<<< HEAD
 [tool.frappe.testing.function_type_validation]
 max_module_depth = 1
 skip_namespaces = [
@@ -40,6 +45,11 @@ skip_namespaces = [
 [tool.bench.frappe-dependencies]
 frappe = ">=16.0.0-dev,<17.0.0"
 
+=======
+[tool.bench.frappe-dependencies]
+frappe = ">=15.40.4,<16.0.0"
+
+>>>>>>> version-15
 [tool.ruff]
 line-length = 110
 target-version = "py310"

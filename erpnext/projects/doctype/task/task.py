@@ -41,8 +41,13 @@ class Task(NestedSet):
 		depends_on_tasks: DF.Code | None
 		description: DF.TextEditor | None
 		duration: DF.Int
+<<<<<<< HEAD
 		exp_end_date: DF.Datetime | None
 		exp_start_date: DF.Datetime | None
+=======
+		exp_end_date: DF.Date | None
+		exp_start_date: DF.Date | None
+>>>>>>> version-15
 		expected_time: DF.Float
 		is_group: DF.Check
 		is_milestone: DF.Check

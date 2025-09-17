@@ -749,7 +749,11 @@ def change_service_level_agreement_and_priority(self):
 		and frappe.db.exists("Issue", self.name)
 		and frappe.db.get_single_value("Support Settings", "track_service_level_agreement")
 	):
+<<<<<<< HEAD
 		if self.priority != frappe.db.get_value("Issue", self.name, "priority"):
+=======
+		if not self.priority == frappe.db.get_value("Issue", self.name, "priority"):
+>>>>>>> version-15
 			self.set_response_and_resolution_time(
 				priority=self.priority, service_level_agreement=self.service_level_agreement
 			)

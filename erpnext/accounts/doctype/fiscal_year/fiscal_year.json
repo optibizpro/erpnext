@@ -87,7 +87,11 @@
  "module": "Accounts",
  "name": "Fiscal Year",
  "naming_rule": "By fieldname",
+<<<<<<< HEAD
  "owner": "Administrator",
+=======
+  "owner": "Administrator",
+>>>>>>> version-15
  "permissions": [
   {
    "create": 1,

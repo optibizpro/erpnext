@@ -1,5 +1,9 @@
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import flt, nowdate
 
 from erpnext.accounts.utils import get_fiscal_year
@@ -9,7 +13,11 @@ from erpnext.selling.report.sales_person_target_variance_based_on_item_group.sal
 )
 
 
+<<<<<<< HEAD
 class TestSalesPersonTargetVarianceBasedOnItemGroup(IntegrationTestCase):
+=======
+class TestSalesPersonTargetVarianceBasedOnItemGroup(FrappeTestCase):
+>>>>>>> version-15
 	def setUp(self):
 		self.fiscal_year = get_fiscal_year(nowdate())[0]
 

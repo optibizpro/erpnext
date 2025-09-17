@@ -157,7 +157,7 @@
   {
    "fieldname": "raw_materials_consumption_section",
    "fieldtype": "Section Break",
-   "label": "Raw Materials Consumption"
+   "label": "Raw Materials Consumption "
   },
   {
    "fieldname": "column_break_16",
@@ -246,6 +246,7 @@
    "fieldname": "enforce_time_logs",
    "fieldtype": "Check",
    "label": "Enforce Time Logs"
+<<<<<<< HEAD
   },
   {
    "fieldname": "section_break_xhtl",
@@ -261,13 +262,19 @@
    "fieldname": "transfer_extra_materials_percentage",
    "fieldtype": "Percent",
    "label": "Transfer Extra Raw Materials to WIP (%)"
+=======
+>>>>>>> version-15
   }
  ],
  "icon": "icon-wrench",
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-09-08 19:48:31.726126",
+=======
+ "modified": "2025-05-16 11:23:16.916512",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "Manufacturing Settings",

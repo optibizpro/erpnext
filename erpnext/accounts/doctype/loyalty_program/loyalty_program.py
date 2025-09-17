@@ -37,6 +37,7 @@ class LoyaltyProgram(Document):
 		to_date: DF.Date | None
 	# end: auto-generated types
 
+<<<<<<< HEAD
 	def validate(self):
 		self.validate_lowest_tier()
 
@@ -48,6 +49,9 @@ class LoyaltyProgram(Document):
 					"The lowest tier must have a minimum spent amount of 0. Customers need to be part of a tier as soon as they are enrolled in the program."
 				)
 			)
+=======
+	pass
+>>>>>>> version-15
 
 
 def get_loyalty_details(

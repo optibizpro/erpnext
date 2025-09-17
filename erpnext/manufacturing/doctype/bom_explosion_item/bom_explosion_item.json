@@ -180,7 +180,11 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-12 20:02:32.694836",
+=======
+ "modified": "2024-01-02 13:49:36.211586",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "BOM Explosion Item",

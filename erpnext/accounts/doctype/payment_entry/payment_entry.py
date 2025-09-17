@@ -47,6 +47,10 @@ from erpnext.accounts.utils import (
 	cancel_exchange_gain_loss_journal,
 	get_account_currency,
 	get_advance_payment_doctypes,
+<<<<<<< HEAD
+=======
+	get_balance_on,
+>>>>>>> version-15
 	get_outstanding_invoices,
 	get_reconciliation_effect_date,
 )
@@ -530,12 +534,20 @@ class PaymentEntry(AccountsController):
 				self.contact_person = get_default_contact(self.party_type, self.party)
 
 			complete_contact_details(self)
+<<<<<<< HEAD
+=======
+			if not self.party_balance:
+				self.party_balance = get_balance_on(
+					party_type=self.party_type, party=self.party, date=self.posting_date, company=self.company
+				)
+>>>>>>> version-15
 
 			if not self.party_account:
 				party_account = get_party_account(self.party_type, self.party, self.company)
 				self.set(self.party_account_field, party_account)
 				self.party_account = party_account
 
+<<<<<<< HEAD
 		if self.paid_from and (not self.paid_from_account_currency or not self.paid_from_account_type):
 			acc = get_account_details(self.paid_from, self.posting_date, self.cost_center)
 			self.paid_from_account_currency = acc.account_currency
@@ -544,6 +556,26 @@ class PaymentEntry(AccountsController):
 		if self.paid_to and (not self.paid_to_account_currency or not self.paid_to_account_type):
 			acc = get_account_details(self.paid_to, self.posting_date, self.cost_center)
 			self.paid_to_account_currency = acc.account_currency
+=======
+		if self.paid_from and (
+			not self.paid_from_account_currency
+			or not self.paid_from_account_balance
+			or not self.paid_from_account_type
+		):
+			acc = get_account_details(self.paid_from, self.posting_date, self.cost_center)
+			self.paid_from_account_currency = acc.account_currency
+			self.paid_from_account_balance = acc.account_balance
+			self.paid_from_account_type = acc.account_type
+
+		if self.paid_to and (
+			not self.paid_to_account_currency
+			or not self.paid_to_account_balance
+			or not self.paid_to_account_type
+		):
+			acc = get_account_details(self.paid_to, self.posting_date, self.cost_center)
+			self.paid_to_account_currency = acc.account_currency
+			self.paid_to_account_balance = acc.account_balance
+>>>>>>> version-15
 			self.paid_to_account_type = acc.account_type
 
 		self.party_account_currency = (
@@ -562,9 +594,14 @@ class PaymentEntry(AccountsController):
 			if not d.allocated_amount:
 				continue
 
+<<<<<<< HEAD
 			if (
 				update_ref_details_only_for
 				and (d.reference_doctype, d.reference_name) not in update_ref_details_only_for
+=======
+			if update_ref_details_only_for and (
+				(d.reference_doctype, d.reference_name) not in update_ref_details_only_for
+>>>>>>> version-15
 			):
 				continue
 
@@ -593,10 +630,14 @@ class PaymentEntry(AccountsController):
 					continue
 
 				if field == "exchange_rate" or not d.get(field) or force:
+<<<<<<< HEAD
 					if self.get("_action") in ("submit", "cancel"):
 						d.db_set(field, value)
 					else:
 						d.set(field, value)
+=======
+					d.db_set(field, value)
+>>>>>>> version-15
 
 	def validate_payment_type(self):
 		if self.payment_type not in ("Receive", "Pay", "Internal Transfer"):
@@ -659,7 +700,11 @@ class PaymentEntry(AccountsController):
 				if not frappe.db.exists(d.reference_doctype, d.reference_name):
 					frappe.throw(_("{0} {1} does not exist").format(d.reference_doctype, d.reference_name))
 
+<<<<<<< HEAD
 				ref_doc = frappe.get_lazy_doc(d.reference_doctype, d.reference_name)
+=======
+				ref_doc = frappe.get_doc(d.reference_doctype, d.reference_name)
+>>>>>>> version-15
 
 				if d.reference_doctype != "Journal Entry":
 					if self.party != ref_doc.get(scrub(self.party_type)):
@@ -2565,7 +2610,11 @@ def get_split_invoice_rows(invoice: dict, payment_term_template: str, exc_rates:
 		"Payment Schedule", filters={"parent": invoice.voucher_no}, fields=["*"], order_by="due_date"
 	)
 	for payment_term in payment_schedule:
+<<<<<<< HEAD
 		if payment_term.outstanding <= 0.1:
+=======
+		if not payment_term.outstanding > 0.1:
+>>>>>>> version-15
 			continue
 
 		doc_details = exc_rates.get(payment_term.parent, None)
@@ -2759,7 +2808,13 @@ def get_party_details(company, party_type, party, date, cost_center=None):
 	account_currency = get_account_currency(party_account)
 	_party_name = "title" if party_type == "Shareholder" else party_type.lower() + "_name"
 	party_name = frappe.db.get_value(party_type, party, _party_name)
+<<<<<<< HEAD
 
+=======
+	party_balance = get_balance_on(
+		party_type=party_type, party=party, company=company, cost_center=cost_center
+	)
+>>>>>>> version-15
 	if party_type in ["Customer", "Supplier"]:
 		party_bank_account = get_party_bank_account(party_type, party)
 		bank_account = get_default_company_bank_account(company, party_type, party)
@@ -2768,6 +2823,11 @@ def get_party_details(company, party_type, party, date, cost_center=None):
 		"party_account": party_account,
 		"party_name": party_name,
 		"party_account_currency": account_currency,
+<<<<<<< HEAD
+=======
+		"party_balance": party_balance,
+		"account_balance": account_balance,
+>>>>>>> version-15
 		"party_bank_account": party_bank_account,
 		"bank_account": bank_account,
 	}
@@ -2785,6 +2845,11 @@ def get_account_details(account, date, cost_center=None):
 	if not account_list:
 		frappe.throw(_("Account: {0} is not permitted under Payment Entry").format(account))
 
+<<<<<<< HEAD
+=======
+	account_balance = get_balance_on(account, date, cost_center=cost_center, ignore_account_permission=True)
+
+>>>>>>> version-15
 	return frappe._dict(
 		{
 			"account_currency": get_account_currency(account),
@@ -2837,7 +2902,11 @@ def get_reference_details(
 ):
 	total_amount = outstanding_amount = exchange_rate = account = None
 
+<<<<<<< HEAD
 	ref_doc = frappe.get_lazy_doc(reference_doctype, reference_name)
+=======
+	ref_doc = frappe.get_doc(reference_doctype, reference_name)
+>>>>>>> version-15
 	company_currency = ref_doc.get("company_currency") or erpnext.get_company_currency(ref_doc.company)
 
 	# Only applies for Reverse Payment Entries
@@ -2932,10 +3001,18 @@ def get_payment_entry(
 	party_type=None,
 	payment_type=None,
 	reference_date=None,
+<<<<<<< HEAD
 	created_from_payment_request=False,
 ):
 	doc = frappe.get_doc(dt, dn)
 	over_billing_allowance = frappe.get_single_value("Accounts Settings", "over_billing_allowance")
+=======
+	ignore_permissions=False,
+	created_from_payment_request=False,
+):
+	doc = frappe.get_doc(dt, dn)
+	over_billing_allowance = frappe.db.get_single_value("Accounts Settings", "over_billing_allowance")
+>>>>>>> version-15
 	if dt in ("Sales Order", "Purchase Order") and flt(doc.per_billed, 2) >= (100.0 + over_billing_allowance):
 		frappe.throw(_("Can only make payment against unbilled {0}").format(_(dt)))
 

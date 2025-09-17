@@ -8,6 +8,7 @@ import frappe
 from frappe import _, scrub
 from frappe.model.document import Document
 from frappe.utils import cint, flt, round_based_on_smallest_currency_fraction
+from frappe.utils.deprecations import deprecated
 
 import erpnext
 from erpnext.accounts.doctype.journal_entry.journal_entry import get_exchange_rate
@@ -17,18 +18,30 @@ from erpnext.controllers.accounts_controller import (
 	validate_inclusive_tax,
 	validate_taxes_and_charges,
 )
+<<<<<<< HEAD
 from erpnext.deprecation_dumpster import deprecated
 from erpnext.stock.get_item_details import ItemDetailsCtx, _get_item_tax_template, get_item_tax_map
+=======
+from erpnext.stock.get_item_details import _get_item_tax_template, get_item_tax_map
+>>>>>>> version-15
 from erpnext.utilities.regional import temporary_flag
 
 ItemWiseTaxDetail = frappe._dict
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> version-15
 class calculate_taxes_and_totals:
 	def __init__(self, doc: Document):
 		self.doc = doc
 		frappe.flags.round_off_applicable_accounts = []
 		frappe.flags.round_row_wise_tax = frappe.get_single_value("Accounts Settings", "round_row_wise_tax")
+
+		if doc.get("round_off_applicable_accounts_for_tax_withholding"):
+			frappe.flags.round_off_applicable_accounts.append(
+				doc.round_off_applicable_accounts_for_tax_withholding
+			)
 
 		if doc.get("round_off_applicable_accounts_for_tax_withholding"):
 			frappe.flags.round_off_applicable_accounts.append(
@@ -105,6 +118,7 @@ class calculate_taxes_and_totals:
 		for item in self.doc.items:
 			if item.item_code and item.get("item_tax_template"):
 				item_doc = frappe.get_cached_doc("Item", item.item_code)
+<<<<<<< HEAD
 				ctx = ItemDetailsCtx(
 					{
 						"net_rate": item.net_rate or item.rate,
@@ -116,6 +130,17 @@ class calculate_taxes_and_totals:
 						"company": self.doc.get("company"),
 					}
 				)
+=======
+				args = {
+					"net_rate": item.net_rate or item.rate,
+					"base_net_rate": item.base_net_rate or item.base_rate,
+					"tax_category": self.doc.get("tax_category"),
+					"posting_date": self.doc.get("posting_date"),
+					"bill_date": self.doc.get("bill_date"),
+					"transaction_date": self.doc.get("transaction_date"),
+					"company": self.doc.get("company"),
+				}
+>>>>>>> version-15
 
 				item_group = item_doc.item_group
 				item_group_taxes = []
@@ -145,8 +170,13 @@ class calculate_taxes_and_totals:
 	def update_item_tax_map(self):
 		for item in self.doc.items:
 			item.item_tax_rate = get_item_tax_map(
+<<<<<<< HEAD
 				doc=self.doc,
 				tax_template=item.item_tax_template,
+=======
+				company=self.doc.get("company"),
+				item_tax_template=item.item_tax_template,
+>>>>>>> version-15
 				as_json=True,
 			)
 
@@ -461,9 +491,13 @@ class calculate_taxes_and_totals:
 
 		for i, tax in enumerate(doc.taxes):
 			self.round_off_totals(tax)
+<<<<<<< HEAD
 			self._set_in_company_currency(
 				tax, ["tax_amount", "tax_amount_after_discount_amount", "net_amount"]
 			)
+=======
+			self._set_in_company_currency(tax, ["tax_amount", "tax_amount_after_discount_amount"])
+>>>>>>> version-15
 
 			self.round_off_base_values(tax)
 			self.set_cumulative_total(i, tax)
@@ -580,12 +614,16 @@ class calculate_taxes_and_totals:
 			tax.base_tax_amount = round(tax.base_tax_amount, 0)
 			tax.base_tax_amount_after_discount_amount = round(tax.base_tax_amount_after_discount_amount, 0)
 
+<<<<<<< HEAD
 	@deprecated(
 		f"{__name__}.calculate_taxes_and_totals.manipulate_grand_total_for_inclusive_tax",
 		"unknown",
 		"v16",
 		"No known instructions.",
 	)
+=======
+	@deprecated
+>>>>>>> version-15
 	def manipulate_grand_total_for_inclusive_tax(self):
 		# for backward compatablility - if in case used by an external application
 		return self.adjust_grand_total_for_inclusive_tax()
@@ -1128,8 +1166,16 @@ def get_itemised_tax_breakup_data(doc):
 	itemised_tax = get_itemised_tax(doc.taxes)
 	itemised_tax_data = []
 	for item_code, taxes in itemised_tax.items():
+<<<<<<< HEAD
 		taxable_amount = next(iter(taxes.values())).get("net_amount")
 		itemised_tax_data.append(frappe._dict({"item": item_code, "taxable_amount": taxable_amount, **taxes}))
+=======
+		itemised_tax_data.append(
+			frappe._dict(
+				{"item": item_code, "taxable_amount": itemised_taxable_amount.get(item_code, 0), **taxes}
+			)
+		)
+>>>>>>> version-15
 
 	return itemised_tax_data
 
@@ -1168,7 +1214,11 @@ def get_rounded_tax_amount(itemised_tax, precision):
 
 @frappe.whitelist()
 def get_rounding_tax_settings():
+<<<<<<< HEAD
 	return frappe.get_single_value("Accounts Settings", "round_row_wise_tax")
+=======
+	return frappe.db.get_single_value("Accounts Settings", "round_row_wise_tax")
+>>>>>>> version-15
 
 
 class init_landed_taxes_and_totals:

@@ -135,6 +135,10 @@ class RepostItemValuation(Document):
 		if self.recreate_stock_ledgers and self.based_on != "Transaction":
 			self.recreate_stock_ledgers = 0
 
+	def reset_recreate_stock_ledgers(self):
+		if self.recreate_stock_ledgers and self.based_on != "Transaction":
+			self.recreate_stock_ledgers = 0
+
 	def get_closing_stock_balance(self):
 		filters = {
 			"company": self.company,
@@ -142,9 +146,17 @@ class RepostItemValuation(Document):
 			"status": "Completed",
 		}
 
+<<<<<<< HEAD
 		return frappe.get_all(
 			"Stock Closing Entry", fields=["name", "to_date as posting_date"], filters=filters, limit=1
 		)
+=======
+		for field in ["warehouse", "item_code"]:
+			if self.get(field):
+				filters.update({field: ("in", ["", self.get(field)])})
+
+		return frappe.get_all("Closing Stock Balance", fields=["name", "to_date"], filters=filters)
+>>>>>>> version-15
 
 	@staticmethod
 	def get_max_period_closing_date(company):

@@ -22,8 +22,11 @@ frappe.listview_settings["Work Order"] = {
 					"Not Started": "red",
 					"In Process": "orange",
 					Completed: "green",
+<<<<<<< HEAD
 					"Stock Reserved": "blue",
 					"Stock Partially Reserved": "orange",
+=======
+>>>>>>> version-15
 					Cancelled: "gray",
 				}[doc.status],
 				"status,=," + doc.status,

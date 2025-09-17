@@ -53,6 +53,7 @@ frappe.ui.form.on("Material Request", {
 		});
 	},
 
+<<<<<<< HEAD
 	schedule_date(frm) {
 		if (frm.doc.schedule_date) {
 			frm.doc.items.forEach((d) => {
@@ -61,6 +62,8 @@ frappe.ui.form.on("Material Request", {
 		}
 	},
 
+=======
+>>>>>>> version-15
 	onload: function (frm) {
 		// add item, if previous view was item
 		erpnext.utils.add_item(frm);
@@ -102,6 +105,7 @@ frappe.ui.form.on("Material Request", {
 	refresh: function (frm) {
 		frm.events.make_custom_buttons(frm);
 		frm.toggle_reqd("customer", frm.doc.material_request_type == "Customer Provided");
+<<<<<<< HEAD
 		prevent_past_schedule_dates(frm);
 	},
 
@@ -110,6 +114,10 @@ frappe.ui.form.on("Material Request", {
 		frm.set_value("schedule_date", "");
 	},
 
+=======
+	},
+
+>>>>>>> version-15
 	set_from_warehouse: function (frm) {
 		if (frm.doc.material_request_type == "Material Transfer" && frm.doc.set_from_warehouse) {
 			frm.doc.items.forEach((d) => {
@@ -627,6 +635,13 @@ erpnext.buying.MaterialRequestController = class MaterialRequestController exten
 		frappe.model.set_value(cdt, cdn, "amount", row.amount);
 		refresh_field("amount", row.name, row.parentfield);
 	}
+
+	qty(doc, cdt, cdn) {
+		var row = frappe.get_doc(cdt, cdn);
+		row.amount = flt(row.qty) * flt(row.rate);
+		frappe.model.set_value(cdt, cdn, "amount", row.amount);
+		refresh_field("amount", row.name, row.parentfield);
+	}
 };
 
 // for backward compatibility: combine new and previous states
@@ -641,6 +656,7 @@ function set_schedule_date(frm) {
 			"items",
 			"schedule_date"
 		);
+<<<<<<< HEAD
 	}
 }
 
@@ -649,5 +665,7 @@ function prevent_past_schedule_dates(frm) {
 		frm.fields_dict["schedule_date"].datepicker.update({
 			minDate: new Date(frm.doc.transaction_date),
 		});
+=======
+>>>>>>> version-15
 	}
 }

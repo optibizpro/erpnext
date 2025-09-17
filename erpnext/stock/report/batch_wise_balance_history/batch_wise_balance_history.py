@@ -5,6 +5,10 @@
 import frappe
 from frappe import _
 from frappe.utils import add_to_date, cint, flt, get_datetime, get_table_name, getdate
+<<<<<<< HEAD
+=======
+from frappe.utils.deprecations import deprecated
+>>>>>>> version-15
 from pypika import functions as fn
 
 from erpnext.deprecation_dumpster import deprecated
@@ -175,7 +179,11 @@ def get_stock_ledger_entries_for_batch_bundle(filters):
 	sle = frappe.qb.DocType("Stock Ledger Entry")
 	batch_package = frappe.qb.DocType("Serial and Batch Entry")
 
+<<<<<<< HEAD
 	to_date = get_datetime(str(filters.to_date) + " 23:59:59")
+=======
+	to_date = get_datetime(filters.to_date + " 23:59:59")
+>>>>>>> version-15
 
 	query = (
 		frappe.qb.from_(sle)

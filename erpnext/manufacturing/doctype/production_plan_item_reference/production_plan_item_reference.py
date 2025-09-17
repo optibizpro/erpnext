@@ -19,7 +19,11 @@ class ProductionPlanItemReference(Document):
 		parent: DF.Data
 		parentfield: DF.Data
 		parenttype: DF.Data
+<<<<<<< HEAD
 		qty: DF.Float
+=======
+		qty: DF.Data | None
+>>>>>>> version-15
 		sales_order: DF.Link | None
 		sales_order_item: DF.Data | None
 	# end: auto-generated types

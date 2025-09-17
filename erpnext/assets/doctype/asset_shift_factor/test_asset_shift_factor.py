@@ -2,8 +2,15 @@
 # See license.txt
 
 # import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
 
 
 class TestAssetShiftFactor(IntegrationTestCase):
+=======
+from frappe.tests.utils import FrappeTestCase
+
+
+class TestAssetShiftFactor(FrappeTestCase):
+>>>>>>> version-15
 	pass

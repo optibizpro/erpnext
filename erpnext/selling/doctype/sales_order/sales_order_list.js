@@ -7,7 +7,10 @@ frappe.listview_settings["Sales Order"] = {
 		"per_delivered",
 		"per_billed",
 		"status",
+<<<<<<< HEAD
 		"advance_payment_status",
+=======
+>>>>>>> version-15
 		"order_type",
 		"name",
 		"skip_delivery_note",
@@ -21,8 +24,11 @@ frappe.listview_settings["Sales Order"] = {
 			return [__("On Hold"), "orange", "status,=,On Hold"];
 		} else if (doc.status === "Completed") {
 			return [__("Completed"), "green", "status,=,Completed"];
+<<<<<<< HEAD
 		} else if (doc.advance_payment_status === "Requested") {
 			return [__("To Pay"), "gray", "advance_payment_status,=,Requested"];
+=======
+>>>>>>> version-15
 		} else if (!doc.skip_delivery_note && flt(doc.per_delivered) < 100) {
 			if (frappe.datetime.get_diff(doc.delivery_date) < 0) {
 				// not delivered & overdue
@@ -79,6 +85,7 @@ frappe.listview_settings["Sales Order"] = {
 
 		if (frappe.model.can_create("Delivery Note")) {
 			listview.page.add_action_item(__("Delivery Note"), () => {
+<<<<<<< HEAD
 				frappe.call({
 					method: "erpnext.selling.doctype.sales_order.sales_order.is_enable_cutoff_date_on_bulk_delivery_note_creation",
 					callback: (r) => {
@@ -115,6 +122,9 @@ frappe.listview_settings["Sales Order"] = {
 						}
 					},
 				});
+=======
+				erpnext.bulk_transaction_processing.create(listview, "Sales Order", "Delivery Note");
+>>>>>>> version-15
 			});
 		}
 

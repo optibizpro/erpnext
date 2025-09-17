@@ -302,7 +302,11 @@
    "link_fieldname": "bom_creator"
   }
  ],
+<<<<<<< HEAD
  "modified": "2024-11-25 16:41:03.047835",
+=======
+ "modified": "2024-09-21 09:05:52.945112",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "BOM Creator",

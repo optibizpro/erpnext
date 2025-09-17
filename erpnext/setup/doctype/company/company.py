@@ -91,7 +91,10 @@ class Company(NestedSet):
 			"Advance Payment Date", "Oldest Of Invoice Or Advance", "Reconciliation Date"
 		]
 		registration_details: DF.Code | None
+<<<<<<< HEAD
 		reporting_currency: DF.Link | None
+=======
+>>>>>>> version-15
 		rgt: DF.Int
 		round_off_account: DF.Link | None
 		round_off_cost_center: DF.Link | None
@@ -691,7 +694,11 @@ class Company(NestedSet):
 			frappe.db.sql("delete from tabBOM where company=%s", self.name)
 			for dt in ("BOM Operation", "BOM Item", "BOM Scrap Item", "BOM Explosion Item"):
 				frappe.db.sql(
+<<<<<<< HEAD
 					"delete from `tab{}` where parent in ({})".format(dt, ", ".join(["%s"] * len(boms))),
+=======
+					"delete from `tab{}` where parent in ({})" "".format(dt, ", ".join(["%s"] * len(boms))),
+>>>>>>> version-15
 					tuple(boms),
 				)
 

@@ -72,6 +72,7 @@ frappe.query_reports["Item-wise Sales Register"] = {
 			fieldtype: "Select",
 			options: ["", "Customer Group", "Customer", "Item Group", "Item", "Territory", "Invoice"],
 		},
+<<<<<<< HEAD
 		{
 			fieldname: "income_account",
 			label: __("Income Account"),
@@ -86,6 +87,8 @@ frappe.query_reports["Item-wise Sales Register"] = {
 				};
 			},
 		},
+=======
+>>>>>>> version-15
 	],
 	formatter: function (value, row, column, data, default_formatter) {
 		value = default_formatter(value, row, column, data);

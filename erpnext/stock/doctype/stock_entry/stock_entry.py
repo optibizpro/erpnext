@@ -23,7 +23,10 @@ from frappe.utils import (
 
 import erpnext
 from erpnext.accounts.general_ledger import process_gl_map
+<<<<<<< HEAD
 from erpnext.accounts.utils import get_account_currency
+=======
+>>>>>>> version-15
 from erpnext.buying.utils import check_on_hold_or_closed_status
 from erpnext.controllers.taxes_and_totals import init_landed_taxes_and_totals
 from erpnext.manufacturing.doctype.bom.bom import (
@@ -42,7 +45,10 @@ from erpnext.stock.doctype.stock_reconciliation.stock_reconciliation import (
 	OpeningEntryAccountError,
 )
 from erpnext.stock.get_item_details import (
+<<<<<<< HEAD
 	ItemDetailsCtx,
+=======
+>>>>>>> version-15
 	get_barcode_data,
 	get_bin_details,
 	get_conversion_factor,
@@ -98,7 +104,11 @@ class StockEntry(StockController):
 
 		add_to_transit: DF.Check
 		additional_costs: DF.Table[LandedCostTaxesandCharges]
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		amended_from: DF.Link | None
 		apply_putaway_rule: DF.Check
 		asset_repair: DF.Link | None
@@ -142,14 +152,22 @@ class StockEntry(StockController):
 		scan_barcode: DF.Data | None
 		select_print_heading: DF.Link | None
 		set_posting_time: DF.Check
+<<<<<<< HEAD
 		source_address_display: DF.TextEditor | None
+=======
+		source_address_display: DF.SmallText | None
+>>>>>>> version-15
 		source_warehouse_address: DF.Link | None
 		stock_entry_type: DF.Link
 		subcontracting_order: DF.Link | None
 		supplier: DF.Link | None
 		supplier_address: DF.Link | None
 		supplier_name: DF.Data | None
+<<<<<<< HEAD
 		target_address_display: DF.TextEditor | None
+=======
+		target_address_display: DF.SmallText | None
+>>>>>>> version-15
 		target_warehouse_address: DF.Link | None
 		to_warehouse: DF.Link | None
 		total_additional_costs: DF.Currency
@@ -249,6 +267,11 @@ class StockEntry(StockController):
 	def on_submit(self):
 		self.validate_closed_subcontracting_order()
 		self.make_bundle_using_old_serial_batch_fields()
+<<<<<<< HEAD
+=======
+		self.update_disassembled_order()
+		self.update_stock_ledger()
+>>>>>>> version-15
 		self.update_work_order()
 		self.update_disassembled_order()
 		self.update_stock_ledger()
@@ -529,6 +552,7 @@ class StockEntry(StockController):
 			if (fg_completed_qty - fg_item_qty) > 0:
 				self.process_loss_qty = fg_completed_qty - fg_item_qty
 
+<<<<<<< HEAD
 			if not self.process_loss_qty:
 				continue
 
@@ -537,6 +561,13 @@ class StockEntry(StockController):
 					_(
 						"Since there is a process loss of {0} units for the finished good {1}, you should reduce the quantity by {0} units for the finished good {1} in the Items Table."
 					).format(frappe.bold(self.process_loss_qty), frappe.bold(d.item_code))
+=======
+			if self.fg_completed_qty != flt(total, precision):
+				frappe.throw(
+					_(
+						"The finished product {0} quantity {1} and For Quantity {2} cannot be different"
+					).format(frappe.bold(item_code), frappe.bold(total), frappe.bold(self.fg_completed_qty))
+>>>>>>> version-15
 				)
 
 	def validate_difference_account(self):
@@ -1427,7 +1458,11 @@ class StockEntry(StockController):
 					)
 				)
 
+<<<<<<< HEAD
 	def update_stock_ledger(self, allow_negative_stock=False, via_landed_cost_voucher=False):
+=======
+	def update_stock_ledger(self, allow_negative_stock=False):
+>>>>>>> version-15
 		sl_entries = []
 		finished_item_row = self.get_finished_item_row()
 
@@ -1441,11 +1476,15 @@ class StockEntry(StockController):
 		if self.docstatus == 2:
 			sl_entries.reverse()
 
+<<<<<<< HEAD
 		self.make_sl_entries(
 			sl_entries,
 			allow_negative_stock=allow_negative_stock,
 			via_landed_cost_voucher=via_landed_cost_voucher,
 		)
+=======
+		self.make_sl_entries(sl_entries, allow_negative_stock=allow_negative_stock)
+>>>>>>> version-15
 
 	def get_finished_item_row(self):
 		finished_item_row = None
@@ -1648,6 +1687,7 @@ class StockEntry(StockController):
 						)
 					)
 
+<<<<<<< HEAD
 		self.set_gl_entries_for_landed_cost_voucher(gl_entries, warehouse_account)
 
 		return process_gl_map(gl_entries, from_repost=frappe.flags.through_repost_item_valuation)
@@ -1706,6 +1746,9 @@ class StockEntry(StockController):
 							item=item,
 						)
 					)
+=======
+		return process_gl_map(gl_entries, from_repost=frappe.flags.through_repost_item_valuation)
+>>>>>>> version-15
 
 	def update_work_order(self):
 		def _validate_work_order(pro_doc):
@@ -1752,6 +1795,7 @@ class StockEntry(StockController):
 			pro_doc = frappe.get_doc("Work Order", self.work_order)
 			pro_doc.run_method("update_disassembled_qty", self.fg_completed_qty, is_cancel)
 
+<<<<<<< HEAD
 	def make_stock_reserve_for_wip_and_fg(self):
 		if self.is_stock_reserve_for_work_order():
 			pro_doc = frappe.get_doc("Work Order", self.work_order)
@@ -1788,6 +1832,10 @@ class StockEntry(StockController):
 
 	@frappe.whitelist()
 	def get_item_details(self, args: ItemDetailsCtx = None, for_update=False):
+=======
+	@frappe.whitelist()
+	def get_item_details(self, args=None, for_update=False):
+>>>>>>> version-15
 		item = frappe.qb.DocType("Item")
 		item_default = frappe.qb.DocType("Item Default")
 
@@ -2579,7 +2627,11 @@ class StockEntry(StockController):
 		if not qty:
 			return
 
+<<<<<<< HEAD
 		use_serial_batch_fields = frappe.get_single_value("Stock Settings", "use_serial_batch_fields")
+=======
+		use_serial_batch_fields = frappe.db.get_single_value("Stock Settings", "use_serial_batch_fields")
+>>>>>>> version-15
 
 		ste_item_details = {
 			"from_warehouse": item.warehouse,
@@ -2712,9 +2764,12 @@ class StockEntry(StockController):
 				additional_qty = transfer_extra_materials_percentage * flt(d.required_qty) / 100
 
 			transfer_pending = flt(d.required_qty) > flt(d.transferred_qty)
+<<<<<<< HEAD
 			if additional_qty:
 				transfer_pending = (flt(d.required_qty) + additional_qty) > flt(d.transferred_qty)
 
+=======
+>>>>>>> version-15
 			can_transfer = transfer_pending or (backflush_based_on == "Material Transferred for Manufacture")
 
 			if not can_transfer:
@@ -3125,7 +3180,11 @@ def make_stock_in_entry(source_name, target_doc=None):
 		target.stock_entry_type = "Material Transfer"
 		target.set_missing_values()
 
+<<<<<<< HEAD
 		if not frappe.get_single_value("Stock Settings", "use_serial_batch_fields"):
+=======
+		if not frappe.db.get_single_value("Stock Settings", "use_serial_batch_fields"):
+>>>>>>> version-15
 			target.make_serial_and_batch_bundle_for_transfer()
 
 	def update_item(source_doc, target_doc, source_parent):
@@ -3193,7 +3252,11 @@ def get_operating_cost_per_unit(work_order=None, bom_no=None):
 			and frappe.db.get_single_value(
 				"Manufacturing Settings", "set_op_cost_and_scrap_from_sub_assemblies"
 			)
+<<<<<<< HEAD
 			and frappe.get_cached_value("Work Order", work_order.name, "use_multi_level_bom")
+=======
+			and frappe.get_cached_value("Work Order", work_order, "use_multi_level_bom")
+>>>>>>> version-15
 		):
 			return get_op_cost_from_sub_assemblies(bom_no)
 

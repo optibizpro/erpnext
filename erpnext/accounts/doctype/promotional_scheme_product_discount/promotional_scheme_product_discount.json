@@ -199,7 +199,11 @@
  "name": "Promotional Scheme Product Discount",
  "owner": "Administrator",
  "permissions": [],
+<<<<<<< HEAD
  "sort_field": "creation",
+=======
+ "sort_field": "modified",
+>>>>>>> version-15
  "sort_order": "DESC",
  "states": []
 }

@@ -260,7 +260,11 @@
  "permissions": [],
  "quick_entry": 1,
  "row_format": "Dynamic",
+<<<<<<< HEAD
  "sort_field": "creation",
+=======
+ "sort_field": "modified",
+>>>>>>> version-15
  "sort_order": "DESC",
  "states": [],
  "track_changes": 1

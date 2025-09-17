@@ -74,6 +74,7 @@ frappe.query_reports["Supplier Ledger Summary"] = {
 			fieldtype: "Data",
 			hidden: 1,
 		},
+<<<<<<< HEAD
 		{
 			fieldname: "cost_center",
 			label: __("Cost Center"),
@@ -96,6 +97,8 @@ frappe.query_reports["Supplier Ledger Summary"] = {
 				});
 			},
 		},
+=======
+>>>>>>> version-15
 	],
 };
 

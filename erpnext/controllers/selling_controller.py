@@ -21,11 +21,15 @@ class SellingController(StockController):
 
 	def onload(self):
 		super().onload()
+<<<<<<< HEAD
 		if (
 			self.doctype in ("Sales Order", "Delivery Note", "Sales Invoice", "Quotation")
 			and self.docstatus.is_draft()
 			and not hasattr(self, "_action")
 		):
+=======
+		if self.doctype in ("Sales Order", "Delivery Note", "Sales Invoice", "Quotation"):
+>>>>>>> version-15
 			for item in self.get("items") + (self.get("packed_items") or []):
 				company = self.company
 
@@ -38,7 +42,11 @@ class SellingController(StockController):
 		if self.docstatus == 1 and self.doctype in ["Delivery Note", "Sales Invoice"]:
 			self.set_onload(
 				"allow_to_make_qc_after_submission",
+<<<<<<< HEAD
 				frappe.get_single_value(
+=======
+				frappe.db.get_single_value(
+>>>>>>> version-15
 					"Stock Settings", "allow_to_make_quality_inspection_after_purchase_or_delivery"
 				),
 			)
@@ -843,6 +851,12 @@ class SellingController(StockController):
 	def update_stock_reservation_entries(self) -> None:
 		"""Updates Delivered Qty in Stock Reservation Entries."""
 
+<<<<<<< HEAD
+=======
+		if not frappe.db.get_single_value("Stock Settings", "enable_stock_reservation"):
+			return
+
+>>>>>>> version-15
 		# Don't update Delivered Qty on Return.
 		if self.is_return:
 			return
@@ -855,6 +869,7 @@ class SellingController(StockController):
 				if not item.get(so_field) or not item.so_detail:
 					continue
 
+<<<<<<< HEAD
 				table = frappe.qb.DocType("Stock Reservation Entry")
 				query = (
 					frappe.qb.from_(table)
@@ -870,6 +885,20 @@ class SellingController(StockController):
 					.orderby(table.creation)
 				)
 				sre_list = query.run(pluck="name")
+=======
+				sre_list = frappe.db.get_all(
+					"Stock Reservation Entry",
+					{
+						"docstatus": 1,
+						"voucher_type": "Sales Order",
+						"voucher_no": item.get(so_field),
+						"voucher_detail_no": item.so_detail,
+						"warehouse": item.warehouse,
+						"status": ["not in", ["Delivered", "Cancelled"]],
+					},
+					order_by="creation",
+				)
+>>>>>>> version-15
 
 				# Skip if no Stock Reservation Entries.
 				if not sre_list:
@@ -883,7 +912,11 @@ class SellingController(StockController):
 					sre_doc = frappe.get_doc("Stock Reservation Entry", sre)
 
 					qty_can_be_deliver = 0
+<<<<<<< HEAD
 					if sre_doc.reservation_based_on == "Serial and Batch":
+=======
+					if sre_doc.reservation_based_on == "Serial and Batch" and item.serial_and_batch_bundle:
+>>>>>>> version-15
 						sbb = frappe.get_doc("Serial and Batch Bundle", item.serial_and_batch_bundle)
 						if sre_doc.has_serial_no:
 							delivered_serial_nos = [d.serial_no for d in sbb.entries]
@@ -935,7 +968,11 @@ class SellingController(StockController):
 						"voucher_no": item.get(so_field),
 						"voucher_detail_no": item.so_detail,
 						"warehouse": item.warehouse,
+<<<<<<< HEAD
 						"status": ["in", ["Partially Delivered", "Delivered", "Partially Used", "Closed"]],
+=======
+						"status": ["in", ["Partially Delivered", "Delivered"]],
+>>>>>>> version-15
 					},
 					order_by="creation",
 				)
@@ -952,7 +989,11 @@ class SellingController(StockController):
 					sre_doc = frappe.get_doc("Stock Reservation Entry", sre)
 
 					qty_can_be_undelivered = 0
+<<<<<<< HEAD
 					if sre_doc.reservation_based_on == "Serial and Batch":
+=======
+					if sre_doc.reservation_based_on == "Serial and Batch" and item.serial_and_batch_bundle:
+>>>>>>> version-15
 						sbb = frappe.get_doc("Serial and Batch Bundle", item.serial_and_batch_bundle)
 						if sre_doc.has_serial_no:
 							serial_nos_to_undelivered = [d.serial_no for d in sbb.entries]
@@ -1002,7 +1043,11 @@ def get_serial_and_batch_bundle(child, parent, delivery_note_child=None):
 	if child.get("use_serial_batch_fields"):
 		return
 
+<<<<<<< HEAD
 	if not frappe.get_single_value("Stock Settings", "auto_create_serial_and_batch_bundle_for_outward"):
+=======
+	if not frappe.db.get_single_value("Stock Settings", "auto_create_serial_and_batch_bundle_for_outward"):
+>>>>>>> version-15
 		return
 
 	item_details = frappe.db.get_value("Item", child.item_code, ["has_serial_no", "has_batch_no"], as_dict=1)

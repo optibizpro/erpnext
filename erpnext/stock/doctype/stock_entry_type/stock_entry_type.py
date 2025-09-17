@@ -52,6 +52,7 @@ class StockEntryType(Document):
 			"Disassemble",
 		]:
 			frappe.throw(f"Stock Entry Type {self.name} cannot be set as standard")
+<<<<<<< HEAD
 
 
 class ManufactureEntry:
@@ -167,3 +168,5 @@ class ManufactureEntry:
 		}
 
 		self.stock_entry.add_to_stock_entry_detail({self.production_item: args}, bom_no=self.bom_no)
+=======
+>>>>>>> version-15

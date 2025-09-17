@@ -2,7 +2,11 @@
 # License: GNU General Public License v3. See license.txt
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 from frappe.utils import add_days, cint, cstr, flt, get_datetime, getdate, nowtime, today
 from pypika import functions as fn
 
@@ -1016,11 +1020,14 @@ class TestPurchaseReceipt(IntegrationTestCase):
 	def test_stock_transfer_from_purchase_receipt_with_valuation(self):
 		from erpnext.stock.doctype.delivery_note.delivery_note import make_inter_company_purchase_receipt
 		from erpnext.stock.doctype.delivery_note.test_delivery_note import create_delivery_note
+<<<<<<< HEAD
 		from erpnext.stock.doctype.stock_reconciliation.test_stock_reconciliation import (
 			create_stock_reconciliation,
 		)
 		from erpnext.stock.get_item_details import get_valuation_rate
 		from erpnext.stock.utils import get_stock_balance
+=======
+>>>>>>> version-15
 
 		prepare_data_for_internal_transfer()
 
@@ -1035,6 +1042,7 @@ class TestPurchaseReceipt(IntegrationTestCase):
 			company="_Test Company with perpetual inventory",
 		)
 
+<<<<<<< HEAD
 		if (
 			get_valuation_rate(
 				pr1.items[0].item_code, "_Test Company with perpetual inventory", warehouse="Stores - TCP1"
@@ -1051,6 +1059,8 @@ class TestPurchaseReceipt(IntegrationTestCase):
 				do_not_save=True,
 			)
 
+=======
+>>>>>>> version-15
 		customer = "_Test Internal Customer 2"
 		company = "_Test Company with perpetual inventory"
 
@@ -2234,7 +2244,10 @@ class TestPurchaseReceipt(IntegrationTestCase):
 
 	def test_use_serial_batch_fields_for_serial_nos(self):
 		from erpnext.stock.doctype.delivery_note.test_delivery_note import create_delivery_note
+<<<<<<< HEAD
 		from erpnext.stock.doctype.serial_no.serial_no import get_serial_nos
+=======
+>>>>>>> version-15
 		from erpnext.stock.doctype.stock_reconciliation.test_stock_reconciliation import (
 			create_stock_reconciliation,
 		)
@@ -2479,6 +2492,7 @@ class TestPurchaseReceipt(IntegrationTestCase):
 		pr.reload()
 		self.assertEqual(pr.per_billed, 100)
 
+<<<<<<< HEAD
 	def test_valuation_taxes_lcv_repost_after_billing(self):
 		from erpnext.stock.doctype.landed_cost_voucher.test_landed_cost_voucher import (
 			make_landed_cost_voucher,
@@ -2527,6 +2541,8 @@ class TestPurchaseReceipt(IntegrationTestCase):
 		self.assertSequenceEqual(expected_gle, gl_entries)
 		frappe.local.enable_perpetual_inventory["_Test Company"] = old_perpetual_inventory
 
+=======
+>>>>>>> version-15
 	def test_purchase_receipt_with_use_serial_batch_field_for_rejected_qty(self):
 		batch_item = make_item(
 			"_Test Purchase Receipt Batch Item For Rejected Qty",
@@ -3014,6 +3030,57 @@ class TestPurchaseReceipt(IntegrationTestCase):
 			),
 		)
 
+<<<<<<< HEAD
+=======
+	def test_valuation_taxes_lcv_repost_after_billing(self):
+		from erpnext.stock.doctype.landed_cost_voucher.test_landed_cost_voucher import (
+			make_landed_cost_voucher,
+		)
+
+		old_perpetual_inventory = erpnext.is_perpetual_inventory_enabled("_Test Company")
+		frappe.local.enable_perpetual_inventory["_Test Company"] = 1
+		frappe.db.set_value(
+			"Company",
+			"_Test Company",
+			"stock_received_but_not_billed",
+			"Stock Received But Not Billed - _TC",
+		)
+
+		pr = make_purchase_receipt(qty=10, rate=1000, do_not_submit=1)
+		pr.append(
+			"taxes",
+			{
+				"category": "Valuation and Total",
+				"charge_type": "Actual",
+				"account_head": "Freight and Forwarding Charges - _TC",
+				"tax_amount": 2000,
+				"description": "Test",
+			},
+		)
+		pr.submit()
+		pi = make_purchase_invoice(pr.name)
+		pi.submit()
+		make_landed_cost_voucher(
+			company=pr.company,
+			receipt_document_type="Purchase Receipt",
+			receipt_document=pr.name,
+			charges=2000,
+			distribute_charges_based_on="Qty",
+			expense_account="Expenses Included In Valuation - _TC",
+		)
+
+		gl_entries = get_gl_entries("Purchase Receipt", pr.name, skip_cancelled=True, as_dict=False)
+		warehouse_account = get_warehouse_account_map("_Test Company")
+		expected_gle = (
+			("Stock Received But Not Billed - _TC", 0, 10000, "Main - _TC"),
+			("Freight and Forwarding Charges - _TC", 0, 2000, "Main - _TC"),
+			("Expenses Included In Valuation - _TC", 0, 2000, "Main - _TC"),
+			(warehouse_account[pr.items[0].warehouse]["account"], 14000, 0, "Main - _TC"),
+		)
+		self.assertSequenceEqual(expected_gle, gl_entries)
+		frappe.local.enable_perpetual_inventory["_Test Company"] = old_perpetual_inventory
+
+>>>>>>> version-15
 	def test_manufacturing_and_expiry_date_for_batch(self):
 		item = make_item(
 			"_Test Manufacturing and Expiry Date For Batch",
@@ -3403,7 +3470,10 @@ class TestPurchaseReceipt(IntegrationTestCase):
 		self.assertEqual(pr.status, "Completed")
 
 	def test_internal_transfer_for_batch_items_with_cancel(self):
+<<<<<<< HEAD
 		from erpnext.controllers.sales_and_purchase_return import make_return_doc
+=======
+>>>>>>> version-15
 		from erpnext.stock.doctype.delivery_note.delivery_note import make_inter_company_purchase_receipt
 		from erpnext.stock.doctype.delivery_note.test_delivery_note import create_delivery_note
 
@@ -3519,7 +3589,10 @@ class TestPurchaseReceipt(IntegrationTestCase):
 		frappe.db.set_single_value("Stock Settings", "use_serial_batch_fields", 1)
 
 	def test_internal_transfer_for_batch_items_with_cancel_use_serial_batch_fields(self):
+<<<<<<< HEAD
 		from erpnext.controllers.sales_and_purchase_return import make_return_doc
+=======
+>>>>>>> version-15
 		from erpnext.stock.doctype.delivery_note.delivery_note import make_inter_company_purchase_receipt
 		from erpnext.stock.doctype.delivery_note.test_delivery_note import create_delivery_note
 
@@ -4101,7 +4174,10 @@ class TestPurchaseReceipt(IntegrationTestCase):
 			make_purchase_receipt as _make_purchase_receipt,
 		)
 		from erpnext.buying.doctype.purchase_order.test_purchase_order import (
+<<<<<<< HEAD
 			create_pr_against_po,
+=======
+>>>>>>> version-15
 			create_purchase_order,
 		)
 

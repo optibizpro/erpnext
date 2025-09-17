@@ -440,7 +440,11 @@ class TestJobCard(ERPNextTestSuite):
 		cost_after_cancel = self.work_order.total_operating_cost
 		self.assertEqual(cost_after_cancel, original_cost)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
+=======
+	@change_settings(
+>>>>>>> version-15
 		"Manufacturing Settings", {"add_corrective_operation_cost_in_finished_good_valuation": 1}
 	)
 	def test_if_corrective_jc_ops_cost_is_added_to_manufacture_stock_entry(self):
@@ -493,8 +497,15 @@ class TestJobCard(ERPNextTestSuite):
 			wo.name,
 			[{"name": wo.operations[0].name, "operation": "_Test Operation 1", "qty": 3, "pending_qty": 3}],
 		)
+<<<<<<< HEAD
 		job_card = frappe.get_last_doc("Job Card", {"work_order": wo.name})
 		job_card.update({"for_quantity": 3})
+=======
+		workstation = job_card.workstation
+		job_card = frappe.get_last_doc("Job Card", {"work_order": wo.name})
+		job_card.update({"for_quantity": 3})
+		job_card.workstation = workstation
+>>>>>>> version-15
 		job_card.append(
 			"time_logs",
 			{
@@ -621,6 +632,7 @@ class TestJobCard(ERPNextTestSuite):
 			production_item=item_code,
 			bom_no=bom_doc.name,
 			skip_transfer=1,
+			from_wip_warehouse=1,
 			wip_warehouse=warehouse,
 			source_warehouse=warehouse,
 		)

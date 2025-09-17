@@ -197,12 +197,16 @@ def item_query(doctype, txt, searchfield, start, page_len, filters, as_dict=Fals
 
 	searchfields = searchfields + [
 		field
+<<<<<<< HEAD
 		for field in [
 			searchfield or "name",
 			"item_code",
 			"item_group",
 			"item_name",
 		]
+=======
+		for field in [searchfield or "name", "item_code", "item_group", "item_name"]
+>>>>>>> version-15
 		if field not in searchfields
 	]
 	searchfields = " or ".join([field + " like %(txt)s" for field in searchfields])
@@ -886,6 +890,7 @@ def get_tax_template(doctype, txt, searchfield, start, page_len, filters):
 		valid_from = filters.get("valid_from")
 		valid_from = valid_from[1] if isinstance(valid_from, list) else valid_from
 
+<<<<<<< HEAD
 		ctx = ItemDetailsCtx(
 			{
 				"item_code": filters.get("item_code"),
@@ -897,6 +902,17 @@ def get_tax_template(doctype, txt, searchfield, start, page_len, filters):
 		)
 
 		taxes = _get_item_tax_template(ctx, taxes, for_validate=True)
+=======
+		args = {
+			"item_code": filters.get("item_code"),
+			"posting_date": valid_from,
+			"tax_category": filters.get("tax_category"),
+			"company": company,
+			"base_net_rate": filters.get("base_net_rate"),
+		}
+
+		taxes = _get_item_tax_template(args, taxes, for_validate=True)
+>>>>>>> version-15
 		txt = txt.lower()
 		return [(d,) for d in set(taxes) if not txt or txt in d.lower()]
 
@@ -959,7 +975,11 @@ def get_filtered_child_rows(doctype, txt, searchfield, start, page_len, filters)
 @frappe.whitelist()
 @frappe.validate_and_sanitize_search_inputs
 def get_item_uom_query(doctype, txt, searchfield, start, page_len, filters):
+<<<<<<< HEAD
 	if frappe.get_single_value("Stock Settings", "allow_uom_with_conversion_rate_defined_in_item"):
+=======
+	if frappe.db.get_single_value("Stock Settings", "allow_uom_with_conversion_rate_defined_in_item"):
+>>>>>>> version-15
 		query_filters = {"parent": filters.get("item_code")}
 
 		if txt:

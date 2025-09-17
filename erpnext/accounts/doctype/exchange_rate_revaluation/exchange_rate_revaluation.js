@@ -63,7 +63,11 @@ frappe.ui.form.on("Exchange Rate Revaluation", {
 				frappe.model.clear_table(frm.doc, "accounts");
 				if (r.message) {
 					r.message.forEach((d) => {
+<<<<<<< HEAD
 						frm.add_child("accounts", d);
+=======
+						cur_frm.add_child("accounts", d);
+>>>>>>> version-15
 					});
 					frm.events.get_total_gain_loss(frm);
 					refresh_field("accounts");

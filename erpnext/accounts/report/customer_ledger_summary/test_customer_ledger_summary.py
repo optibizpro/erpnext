@@ -1,16 +1,26 @@
 import frappe
 from frappe import qb
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import add_days, flt, getdate, today
 
 from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
 from erpnext.accounts.doctype.sales_invoice.test_sales_invoice import create_sales_invoice
 from erpnext.accounts.report.customer_ledger_summary.customer_ledger_summary import execute
 from erpnext.accounts.test.accounts_mixin import AccountsTestMixin
+<<<<<<< HEAD
 from erpnext.controllers.sales_and_purchase_return import make_return_doc
 
 
 class TestCustomerLedgerSummary(AccountsTestMixin, IntegrationTestCase):
+=======
+
+
+class TestCustomerLedgerSummary(FrappeTestCase, AccountsTestMixin):
+>>>>>>> version-15
 	def setUp(self):
 		self.create_company()
 		self.create_customer()
@@ -152,6 +162,7 @@ class TestCustomerLedgerSummary(AccountsTestMixin, IntegrationTestCase):
 			with self.subTest(field=field):
 				self.assertEqual(report[0].get(field), expected_after_cr_and_payment.get(field))
 
+<<<<<<< HEAD
 	def test_customer_ledger_ignore_cr_dr_filter(self):
 		si = create_sales_invoice()
 
@@ -235,6 +246,8 @@ class TestCustomerLedgerSummary(AccountsTestMixin, IntegrationTestCase):
 		self.assertEqual(len(data), 1)
 		self.assertEqual(expected, data[0])
 
+=======
+>>>>>>> version-15
 	def test_journal_voucher_against_return_invoice(self):
 		filters = {"company": self.company, "from_date": today(), "to_date": today()}
 

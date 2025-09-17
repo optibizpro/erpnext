@@ -81,7 +81,11 @@
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-03-27 13:06:43.240040",
+=======
+ "modified": "2023-11-10 11:44:10.758342",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Bulk Transaction",
  "name": "Bulk Transaction Log Detail",
@@ -100,7 +104,11 @@
    "write": 1
   }
  ],
+<<<<<<< HEAD
  "sort_field": "creation",
+=======
+ "sort_field": "modified",
+>>>>>>> version-15
  "sort_order": "DESC",
  "states": [],
  "track_changes": 1

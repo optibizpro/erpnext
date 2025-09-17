@@ -2,7 +2,10 @@
 // For license information, please see license.txt
 
 frappe.listview_settings["Stock Reservation Entry"] = {
+<<<<<<< HEAD
 	filters: [["status", "!=", "Cancelled"]],
+=======
+>>>>>>> version-15
 	get_indicator: function (doc) {
 		const status_colors = {
 			Draft: "red",

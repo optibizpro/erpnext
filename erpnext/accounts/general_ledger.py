@@ -8,8 +8,11 @@ import frappe
 from frappe import _
 from frappe.model.meta import get_field_precision
 from frappe.utils import cint, flt, formatdate, get_link_to_form, getdate, now
+<<<<<<< HEAD
 from frappe.utils.caching import request_cache
 from frappe.utils.dashboard import cache_source
+=======
+>>>>>>> version-15
 
 import erpnext
 from erpnext.accounts.doctype.accounting_dimension.accounting_dimension import (
@@ -21,7 +24,10 @@ from erpnext.accounts.doctype.accounting_dimension_filter.accounting_dimension_f
 from erpnext.accounts.doctype.accounting_period.accounting_period import ClosedAccountingPeriod
 from erpnext.accounts.doctype.budget.budget import validate_expense_against_budget
 from erpnext.accounts.utils import create_payment_ledger_entry, is_immutable_ledger_enabled
+<<<<<<< HEAD
 from erpnext.controllers.budget_controller import BudgetValidation
+=======
+>>>>>>> version-15
 from erpnext.exceptions import InvalidAccountDimensionError, MandatoryAccountDimensionError
 
 
@@ -237,7 +243,10 @@ def distribute_gl_based_on_cost_center_allocation(gl_map, precision=None, from_r
 	return new_gl_map
 
 
+<<<<<<< HEAD
 @request_cache
+=======
+>>>>>>> version-15
 def get_cost_center_allocation_data(company, posting_date, cost_center):
 	cost_center_allocation = frappe.db.get_value(
 		"Cost Center Allocation",
@@ -247,7 +256,11 @@ def get_cost_center_allocation_data(company, posting_date, cost_center):
 			"valid_from": ("<=", posting_date),
 			"main_cost_center": cost_center,
 		},
+<<<<<<< HEAD
 		pluck=True,
+=======
+		pluck="name",
+>>>>>>> version-15
 		order_by="valid_from desc",
 	)
 
@@ -793,7 +806,11 @@ def validate_against_pcv(is_opening, posting_date, company):
 		)
 
 	last_pcv_date = frappe.db.get_value(
+<<<<<<< HEAD
 		"Period Closing Voucher", {"docstatus": 1, "company": company}, [{"MAX": "period_end_date"}]
+=======
+		"Period Closing Voucher", {"docstatus": 1, "company": company}, "max(period_end_date)"
+>>>>>>> version-15
 	)
 
 	if last_pcv_date and getdate(posting_date) <= getdate(last_pcv_date):

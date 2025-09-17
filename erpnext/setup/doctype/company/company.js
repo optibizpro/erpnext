@@ -17,9 +17,12 @@ frappe.ui.form.on("Company", {
 				frm.toggle_enable("default_currency", !r.message);
 			});
 		}
+<<<<<<< HEAD
 		if (frm.doc.__islocal) {
 			frm.set_value("reporting_currency", "");
 		}
+=======
+>>>>>>> version-15
 	},
 	setup: function (frm) {
 		frm.__rename_queue = "long";
@@ -281,6 +284,13 @@ erpnext.company.setup_queries = function (frm) {
 			["cost_center", {}],
 			["round_off_cost_center", {}],
 			["depreciation_cost_center", {}],
+<<<<<<< HEAD
+=======
+			[
+				"expenses_included_in_asset_valuation",
+				{ account_type: "Expenses Included In Asset Valuation" },
+			],
+>>>>>>> version-15
 			["capital_work_in_progress_account", { account_type: "Capital Work in Progress" }],
 			["asset_received_but_not_billed", { account_type: "Asset Received But Not Billed" }],
 			["unrealized_profit_loss_account", { root_type: ["in", ["Liability", "Asset"]] }],
@@ -298,6 +308,13 @@ erpnext.company.setup_queries = function (frm) {
 			[
 				["stock_adjustment_account", { root_type: "Expense", account_type: "Stock Adjustment" }],
 				[
+<<<<<<< HEAD
+=======
+					"expenses_included_in_valuation",
+					{ root_type: "Expense", account_type: "Expenses Included in Valuation" },
+				],
+				[
+>>>>>>> version-15
 					"stock_received_but_not_billed",
 					{ root_type: "Liability", account_type: "Stock Received But Not Billed" },
 				],

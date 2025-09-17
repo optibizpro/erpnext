@@ -1,5 +1,9 @@
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 
 INDEXED_FIELDS = {
 	"Bin": ["item_code"],
@@ -8,7 +12,11 @@ INDEXED_FIELDS = {
 }
 
 
+<<<<<<< HEAD
 class TestPerformance(IntegrationTestCase):
+=======
+class TestPerformance(FrappeTestCase):
+>>>>>>> version-15
 	def test_ensure_indexes(self):
 		# These fields are not explicitly indexed BUT they are prefix in some
 		# other composite index. If those are removed this test should be

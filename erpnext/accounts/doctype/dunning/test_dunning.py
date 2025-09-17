@@ -4,7 +4,11 @@ import json
 
 import frappe
 from frappe.model import mapper
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import add_days, nowdate, today
 
 from erpnext import get_default_cost_center

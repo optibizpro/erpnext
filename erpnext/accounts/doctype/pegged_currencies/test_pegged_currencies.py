@@ -2,6 +2,7 @@
 # See license.txt
 
 # import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase, UnitTestCase
 
 # On IntegrationTestCase, the doctype test records and all
@@ -26,4 +27,10 @@ class IntegrationTestPeggedCurrencies(IntegrationTestCase):
 	Use this class for testing interactions between multiple components.
 	"""
 
+=======
+from frappe.tests.utils import FrappeTestCase
+
+
+class TestPeggedCurrencies(FrappeTestCase):
+>>>>>>> version-15
 	pass

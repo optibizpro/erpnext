@@ -6,7 +6,11 @@ import unittest
 from unittest.mock import patch
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 
 from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
 from erpnext.accounts.doctype.payment_entry.test_payment_entry import create_payment_terms_template
@@ -19,6 +23,7 @@ from erpnext.setup.utils import get_exchange_rate
 
 EXTRA_TEST_RECORD_DEPENDENCIES = ["Currency Exchange", "Journal Entry", "Contact", "Address"]
 
+<<<<<<< HEAD
 PAYMENT_URL = "https://example.com/payment"
 
 payment_gateways = [
@@ -26,6 +31,10 @@ payment_gateways = [
 	{"doctype": "Payment Gateway", "gateway": "_Test Gateway Phone"},
 	{"doctype": "Payment Gateway", "gateway": "_Test Gateway Other"},
 ]
+=======
+
+payment_gateway = {"doctype": "Payment Gateway", "gateway": "_Test Gateway"}
+>>>>>>> version-15
 
 payment_method = [
 	{
@@ -42,6 +51,7 @@ payment_method = [
 		"payment_account": "_Test Bank USD - _TC",
 		"currency": "USD",
 		"company": "_Test Company",
+<<<<<<< HEAD
 	},
 	{
 		"doctype": "Payment Gateway Account",
@@ -58,11 +68,17 @@ payment_method = [
 		"payment_channel": "Phone",
 		"currency": "USD",
 		"company": "_Test Company",
+=======
+>>>>>>> version-15
 	},
 ]
 
 
+<<<<<<< HEAD
 class TestPaymentRequest(IntegrationTestCase):
+=======
+class TestPaymentRequest(FrappeTestCase):
+>>>>>>> version-15
 	def setUp(self):
 		for payment_gateway in payment_gateways:
 			if not frappe.db.get_value("Payment Gateway", payment_gateway["gateway"], "name"):
@@ -228,7 +244,10 @@ class TestPaymentRequest(IntegrationTestCase):
 	def test_payment_entry_against_purchase_invoice(self):
 		si_usd = make_purchase_invoice(
 			supplier="_Test Supplier USD",
+<<<<<<< HEAD
 			debit_to="_Test Payable USD - _TC",
+=======
+>>>>>>> version-15
 			currency="USD",
 			conversion_rate=50,
 		)
@@ -253,7 +272,10 @@ class TestPaymentRequest(IntegrationTestCase):
 	def test_multiple_payment_entry_against_purchase_invoice(self):
 		purchase_invoice = make_purchase_invoice(
 			supplier="_Test Supplier USD",
+<<<<<<< HEAD
 			debit_to="_Test Payable USD - _TC",
+=======
+>>>>>>> version-15
 			currency="USD",
 			conversion_rate=50,
 		)
@@ -430,8 +452,11 @@ class TestPaymentRequest(IntegrationTestCase):
 	def test_multiple_payment_if_partially_paid_for_same_currency(self):
 		so = make_sales_order(currency="INR", qty=1, rate=1000)
 
+<<<<<<< HEAD
 		self.assertEqual(so.advance_payment_status, "Not Requested")
 
+=======
+>>>>>>> version-15
 		pr = make_payment_request(
 			dt="Sales Order",
 			dn=so.name,
@@ -443,10 +468,15 @@ class TestPaymentRequest(IntegrationTestCase):
 		self.assertEqual(pr.grand_total, 1000)
 		self.assertEqual(pr.outstanding_amount, pr.grand_total)
 		self.assertEqual(pr.party_account_currency, pr.currency)  # INR
+<<<<<<< HEAD
 		self.assertEqual(pr.status, "Requested")
 
 		so.load_from_db()
 		self.assertEqual(so.advance_payment_status, "Requested")
+=======
+
+		so.load_from_db()
+>>>>>>> version-15
 
 		# to make partial payment
 		pe = pr.create_payment_entry(submit=False)
@@ -457,7 +487,10 @@ class TestPaymentRequest(IntegrationTestCase):
 		self.assertEqual(pe.references[0].payment_request, pr.name)
 
 		so.load_from_db()
+<<<<<<< HEAD
 		self.assertEqual(so.advance_payment_status, "Partially Paid")
+=======
+>>>>>>> version-15
 
 		pr.load_from_db()
 		self.assertEqual(pr.status, "Partially Paid")
@@ -483,7 +516,10 @@ class TestPaymentRequest(IntegrationTestCase):
 		self.assertEqual(pe.references[0].payment_request, pr.name)
 
 		so.load_from_db()
+<<<<<<< HEAD
 		self.assertEqual(so.advance_payment_status, "Fully Paid")
+=======
+>>>>>>> version-15
 
 		pr.load_from_db()
 		self.assertEqual(pr.status, "Paid")
@@ -502,9 +538,13 @@ class TestPaymentRequest(IntegrationTestCase):
 			return_doc=1,
 		)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
 		"Accounts Settings", {"allow_multi_currency_invoices_against_single_party_account": 1}
 	)
+=======
+	@change_settings("Accounts Settings", {"allow_multi_currency_invoices_against_single_party_account": 1})
+>>>>>>> version-15
 	def test_multiple_payment_if_partially_paid_for_multi_currency(self):
 		pi = make_purchase_invoice(currency="USD", conversion_rate=50, qty=1, rate=100, do_not_save=1)
 		pi.credit_to = "Creditors - _TC"
@@ -581,8 +621,11 @@ class TestPaymentRequest(IntegrationTestCase):
 		po.save()
 		po.submit()
 
+<<<<<<< HEAD
 		self.assertEqual(po.advance_payment_status, "Not Initiated")
 
+=======
+>>>>>>> version-15
 		pr = make_payment_request(
 			dt="Purchase Order",
 			dn=po.name,
@@ -597,7 +640,10 @@ class TestPaymentRequest(IntegrationTestCase):
 		self.assertEqual(pr.status, "Initiated")
 
 		po.load_from_db()
+<<<<<<< HEAD
 		self.assertEqual(po.advance_payment_status, "Initiated")
+=======
+>>>>>>> version-15
 
 		pe = pr.create_payment_entry()
 
@@ -613,16 +659,23 @@ class TestPaymentRequest(IntegrationTestCase):
 		self.assertEqual(pe.references[1].payment_request, pr.name)
 
 		po.load_from_db()
+<<<<<<< HEAD
 		self.assertEqual(po.advance_payment_status, "Fully Paid")
+=======
+>>>>>>> version-15
 
 		pr.load_from_db()
 		self.assertEqual(pr.status, "Paid")
 		self.assertEqual(pr.outstanding_amount, 0)
 		self.assertEqual(pr.grand_total, 20000)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
 		"Accounts Settings", {"allow_multi_currency_invoices_against_single_party_account": 1}
 	)
+=======
+	@change_settings("Accounts Settings", {"allow_multi_currency_invoices_against_single_party_account": 1})
+>>>>>>> version-15
 	def test_single_payment_with_payment_term_for_multi_currency(self):
 		create_payment_terms_template()
 
@@ -646,7 +699,10 @@ class TestPaymentRequest(IntegrationTestCase):
 		self.assertEqual(pr.outstanding_amount, 10000)
 		self.assertEqual(pr.currency, "USD")
 		self.assertEqual(pr.party_account_currency, "INR")
+<<<<<<< HEAD
 		self.assertEqual(pr.status, "Requested")
+=======
+>>>>>>> version-15
 
 		pe = pr.create_payment_entry()
 		self.assertEqual(len(pe.references), 2)
@@ -668,7 +724,10 @@ class TestPaymentRequest(IntegrationTestCase):
 
 	def test_payment_cancel_process(self):
 		so = make_sales_order(currency="INR", qty=1, rate=1000)
+<<<<<<< HEAD
 		self.assertEqual(so.advance_payment_status, "Not Requested")
+=======
+>>>>>>> version-15
 
 		pr = make_payment_request(
 			dt="Sales Order",
@@ -678,12 +737,18 @@ class TestPaymentRequest(IntegrationTestCase):
 			return_doc=1,
 		)
 
+<<<<<<< HEAD
 		self.assertEqual(pr.status, "Requested")
+=======
+>>>>>>> version-15
 		self.assertEqual(pr.grand_total, 1000)
 		self.assertEqual(pr.outstanding_amount, pr.grand_total)
 
 		so.load_from_db()
+<<<<<<< HEAD
 		self.assertEqual(so.advance_payment_status, "Requested")
+=======
+>>>>>>> version-15
 
 		pe = pr.create_payment_entry(submit=False)
 		pe.paid_amount = 800
@@ -693,7 +758,10 @@ class TestPaymentRequest(IntegrationTestCase):
 		self.assertEqual(pe.references[0].payment_request, pr.name)
 
 		so.load_from_db()
+<<<<<<< HEAD
 		self.assertEqual(so.advance_payment_status, "Partially Paid")
+=======
+>>>>>>> version-15
 
 		pr.load_from_db()
 		self.assertEqual(pr.status, "Partially Paid")
@@ -709,7 +777,10 @@ class TestPaymentRequest(IntegrationTestCase):
 		self.assertEqual(pr.grand_total, 1000)
 
 		so.load_from_db()
+<<<<<<< HEAD
 		self.assertEqual(so.advance_payment_status, "Requested")
+=======
+>>>>>>> version-15
 
 	def test_partial_paid_invoice_with_payment_request(self):
 		si = create_sales_invoice(currency="INR", qty=1, rate=5000)

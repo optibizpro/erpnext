@@ -195,7 +195,11 @@
  "idx": 1,
  "is_tree": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-01-22 10:40:35.766017",
+=======
+ "modified": "2024-08-19 15:19:11.095045",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Account",

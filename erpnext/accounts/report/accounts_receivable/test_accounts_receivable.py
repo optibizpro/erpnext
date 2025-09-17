@@ -935,7 +935,11 @@ class TestAccountsReceivable(AccountsTestMixin, IntegrationTestCase):
 
 		si = self.create_sales_invoice(do_not_submit=True)
 		si.posting_date = add_days(today(), -1)
+<<<<<<< HEAD
 		si.customer = self.customer2.name
+=======
+		si.customer = self.customer2
+>>>>>>> version-15
 		si.currency = "USD"
 		si.conversion_rate = 80
 		si.debit_to = self.debtors_usd

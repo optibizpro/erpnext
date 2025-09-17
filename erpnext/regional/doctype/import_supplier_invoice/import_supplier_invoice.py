@@ -100,6 +100,7 @@ class ImportSupplierInvoice(Document):
 			self.file_count += 1
 			if pi_name:
 				self.purchase_invoices_count += 1
+<<<<<<< HEAD
 
 				file_doc = frappe.new_doc("File")
 				file_doc.file_name = file_name
@@ -109,6 +110,18 @@ class ImportSupplierInvoice(Document):
 				file_doc.decode = False
 				file_doc.is_private = False
 				file_doc.insert(ignore_permissions=True)
+=======
+				save_file(
+					file_name,
+					encoded_content,
+					"Purchase Invoice",
+					pi_name,
+					folder=None,
+					decode=False,
+					is_private=0,
+					df=None,
+				)
+>>>>>>> version-15
 
 	def prepare_items_for_invoice(self, file_content, invoices_args):
 		qty = 1

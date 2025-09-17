@@ -61,14 +61,28 @@
    "no_copy": 1,
    "options": "Stock Closing Entry",
    "print_hide": 1,
+<<<<<<< HEAD:erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.json
    "read_only": 1,
    "search_index": 1
+=======
+   "read_only": 1
+  },
+  {
+   "fieldname": "include_uom",
+   "fieldtype": "Link",
+   "label": "Include UOM",
+   "options": "UOM"
+>>>>>>> version-15:erpnext/stock/doctype/closing_stock_balance/closing_stock_balance.json
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
+<<<<<<< HEAD:erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.json
  "modified": "2024-12-20 13:48:46.618066",
+=======
+ "modified": "2024-12-19 13:48:46.618066",
+>>>>>>> version-15:erpnext/stock/doctype/closing_stock_balance/closing_stock_balance.json
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Stock Closing Entry",
@@ -76,7 +90,10 @@
  "owner": "Administrator",
  "permissions": [
   {
+<<<<<<< HEAD:erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.json
    "amend": 1,
+=======
+>>>>>>> version-15:erpnext/stock/doctype/closing_stock_balance/closing_stock_balance.json
    "cancel": 1,
    "create": 1,
    "delete": 1,
@@ -91,6 +108,7 @@
    "write": 1
   },
   {
+<<<<<<< HEAD:erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.json
    "amend": 1,
    "cancel": 1,
    "create": 1,
@@ -107,6 +125,8 @@
   },
   {
    "amend": 1,
+=======
+>>>>>>> version-15:erpnext/stock/doctype/closing_stock_balance/closing_stock_balance.json
    "cancel": 1,
    "create": 1,
    "delete": 1,
@@ -118,6 +138,23 @@
    "role": "Stock Manager",
    "share": 1,
    "submit": 1,
+<<<<<<< HEAD:erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.json
+=======
+   "write": 1
+  },
+  {
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Stock User",
+   "share": 1,
+   "submit": 1,
+>>>>>>> version-15:erpnext/stock/doctype/closing_stock_balance/closing_stock_balance.json
    "write": 1
   }
  ],

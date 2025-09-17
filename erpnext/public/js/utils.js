@@ -20,11 +20,15 @@ $.extend(erpnext, {
 	},
 
 	toggle_naming_series: function () {
+<<<<<<< HEAD
 		if (
 			cur_frm &&
 			cur_frm.fields_dict.naming_series &&
 			cur_frm.meta.naming_rule == 'By "Naming Series" field'
 		) {
+=======
+		if (cur_frm && cur_frm.fields_dict.naming_series) {
+>>>>>>> version-15
 			cur_frm.toggle_display("naming_series", cur_frm.doc.__islocal ? true : false);
 		}
 	},
@@ -289,7 +293,25 @@ $.extend(erpnext.utils, {
 			callback: function (r) {
 				var doclist = frappe.model.sync(r.message);
 				frappe.set_route("Form", doclist[0].doctype, doclist[0].name);
+<<<<<<< HEAD
 			},
+=======
+			},
+		});
+	},
+
+	make_pricing_rule: function (doctype, docname) {
+		frappe.call({
+			method: "erpnext.accounts.doctype.pricing_rule.pricing_rule.make_pricing_rule",
+			args: {
+				doctype: doctype,
+				docname: docname,
+			},
+			callback: function (r) {
+				var doclist = frappe.model.sync(r.message);
+				frappe.set_route("Form", doclist[0].doctype, doclist[0].name);
+			},
+>>>>>>> version-15
 		});
 	},
 
@@ -406,6 +428,7 @@ $.extend(erpnext.utils, {
 		});
 	},
 
+<<<<<<< HEAD
 	get_fiscal_year: function (date, with_dates = false, raise_on_missing = true) {
 		if (!frappe.boot.setup_complete) {
 			return;
@@ -440,6 +463,31 @@ $.extend(erpnext.utils, {
 				},
 			});
 		}
+=======
+	get_fiscal_year: function (date, with_dates = false, boolean = false) {
+		if (!frappe.boot.setup_complete) {
+			return;
+		}
+		if (!date) {
+			date = frappe.datetime.get_today();
+		}
+
+		let fiscal_year = "";
+		frappe.call({
+			method: "erpnext.accounts.utils.get_fiscal_year",
+			args: {
+				date: date,
+				boolean: boolean,
+			},
+			async: false,
+			callback: function (r) {
+				if (r.message) {
+					if (with_dates) fiscal_year = r.message;
+					else fiscal_year = r.message[0];
+				}
+			},
+		});
+>>>>>>> version-15
 		return fiscal_year;
 	},
 
@@ -615,7 +663,10 @@ erpnext.utils.update_child_items = function (opts) {
 			docname: d.name,
 			name: d.name,
 			item_code: d.item_code,
+<<<<<<< HEAD
 			item_name: d.item_name,
+=======
+>>>>>>> version-15
 			delivery_date: d.delivery_date,
 			schedule_date: d.schedule_date,
 			conversion_factor: d.conversion_factor,
@@ -669,7 +720,11 @@ erpnext.utils.update_child_items = function (opts) {
 					method: "erpnext.stock.get_item_details.get_item_details",
 					args: {
 						doc: frm.doc,
+<<<<<<< HEAD
 						ctx: {
+=======
+						args: {
+>>>>>>> version-15
 							item_code: this.value,
 							set_warehouse: frm.doc.set_warehouse,
 							customer: frm.doc.customer || frm.doc.party_name,
@@ -700,6 +755,7 @@ erpnext.utils.update_child_items = function (opts) {
 					},
 					callback: function (r) {
 						if (r.message) {
+<<<<<<< HEAD
 							const {
 								qty,
 								price_list_rate: rate,
@@ -711,6 +767,12 @@ erpnext.utils.update_child_items = function (opts) {
 
 							const row = dialog.fields_dict.trans_items.df.data.find(
 								(row) => row.name == me.doc.name
+=======
+							const { qty, price_list_rate: rate, uom, conversion_factor, bom_no } = r.message;
+
+							const row = dialog.fields_dict.trans_items.df.data.find(
+								(doc) => doc.idx == me.doc.idx
+>>>>>>> version-15
 							);
 							if (row) {
 								Object.assign(row, {
@@ -718,7 +780,10 @@ erpnext.utils.update_child_items = function (opts) {
 									uom: me.doc.uom || uom,
 									qty: me.doc.qty || qty,
 									rate: me.doc.rate || rate,
+<<<<<<< HEAD
 									item_name: item_name,
+=======
+>>>>>>> version-15
 									bom_no: bom_no,
 								});
 								dialog.fields_dict.trans_items.grid.refresh();
@@ -729,12 +794,15 @@ erpnext.utils.update_child_items = function (opts) {
 			},
 		},
 		{
+<<<<<<< HEAD
 			fieldtype: "Data",
 			fieldname: "item_name",
 			label: __("Item Name"),
 			read_only: 1,
 		},
 		{
+=======
+>>>>>>> version-15
 			fieldtype: "Link",
 			fieldname: "uom",
 			options: "UOM",
@@ -789,7 +857,10 @@ erpnext.utils.update_child_items = function (opts) {
 			fieldname: frm.doc.doctype == "Sales Order" ? "delivery_date" : "schedule_date",
 			in_list_view: 1,
 			label: frm.doc.doctype == "Sales Order" ? __("Delivery Date") : __("Reqd by date"),
+<<<<<<< HEAD
 			default: frm.doc.doctype == "Sales Order" ? frm.doc.delivery_date : frm.doc.schedule_date,
+=======
+>>>>>>> version-15
 			reqd: 1,
 		});
 		fields.splice(3, 0, {
@@ -1015,7 +1086,15 @@ erpnext.utils.map_current_doc = function (opts) {
 					return;
 				}
 
+<<<<<<< HEAD
 				opts.source_name = Array.isArray(values) ? [...new Set(values)] : values;
+=======
+				if (values.constructor === Array) {
+					opts.source_name = [...new Set(values)];
+				} else {
+					opts.source_name = values;
+				}
+>>>>>>> version-15
 
 				if (
 					opts.allow_child_item_selection ||
@@ -1036,6 +1115,45 @@ erpnext.utils.map_current_doc = function (opts) {
 		opts.source_name = [opts.source_name];
 		_map();
 	}
+<<<<<<< HEAD
+=======
+};
+
+frappe.form.link_formatters["Item"] = function (value, doc) {
+	if (doc && value && doc.item_name && doc.item_name !== value && doc.item_code === value) {
+		return value + ": " + doc.item_name;
+	} else if (!value && doc.doctype && doc.item_name) {
+		// format blank value in child table
+		return doc.item_name;
+	} else {
+		// if value is blank in report view or item code and name are the same, return as is
+		return value;
+	}
+};
+
+frappe.form.link_formatters["Employee"] = function (value, doc) {
+	if (doc && value && doc.employee_name && doc.employee_name !== value && doc.employee === value) {
+		return value + ": " + doc.employee_name;
+	} else if (!value && doc.doctype && doc.employee_name) {
+		// format blank value in child table
+		return doc.employee;
+	} else {
+		// if value is blank in report view or project name and name are the same, return as is
+		return value;
+	}
+};
+
+frappe.form.link_formatters["Project"] = function (value, doc) {
+	if (doc && value && doc.project_name && doc.project_name !== value && doc.project === value) {
+		return value + ": " + doc.project_name;
+	} else if (!value && doc.doctype && doc.project_name) {
+		// format blank value in child table
+		return doc.project;
+	} else {
+		// if value is blank in report view or project name and name are the same, return as is
+		return value;
+	}
+>>>>>>> version-15
 };
 
 frappe.form.link_formatters["Item"] = function (value, doc, df) {

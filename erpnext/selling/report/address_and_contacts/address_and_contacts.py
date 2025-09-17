@@ -28,7 +28,11 @@ def execute(filters=None):
 def get_columns(filters):
 	party_type = filters.get("party_type")
 	party_type_value = get_party_group(party_type)
+<<<<<<< HEAD
 	columns = [
+=======
+	return [
+>>>>>>> version-15
 		f"{party_type}:Link/{party_type}",
 		f"{frappe.unscrub(str(party_type_value))}::150",
 		{

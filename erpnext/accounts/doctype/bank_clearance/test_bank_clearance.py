@@ -21,7 +21,10 @@ from erpnext.tests.utils import if_lending_app_installed, if_lending_app_not_ins
 class TestBankClearance(IntegrationTestCase):
 	@classmethod
 	def setUpClass(cls):
+<<<<<<< HEAD
 		super().setUpClass()
+=======
+>>>>>>> version-15
 		create_warehouse(
 			warehouse_name="_Test Warehouse",
 			properties={"parent_warehouse": "All Warehouses - _TC"},
@@ -30,6 +33,12 @@ class TestBankClearance(IntegrationTestCase):
 		create_item("_Test Item")
 		create_cost_center(cost_center_name="_Test Cost Center", company="_Test Company")
 
+<<<<<<< HEAD
+=======
+		clear_payment_entries()
+		clear_loan_transactions()
+		clear_pos_sales_invoices()
+>>>>>>> version-15
 		make_bank_account()
 		add_transactions()
 
@@ -99,6 +108,8 @@ class TestBankClearance(IntegrationTestCase):
 
 	def test_update_clearance_date_on_si(self):
 		sales_invoice = make_pos_sales_invoice()
+<<<<<<< HEAD
+=======
 
 		date = getdate()
 		bank_clearance = frappe.get_doc("Bank Clearance")
@@ -123,6 +134,45 @@ class TestBankClearance(IntegrationTestCase):
 
 		self.assertEqual(si_clearance_date, date)
 
+>>>>>>> version-15
+
+		date = getdate()
+		bank_clearance = frappe.get_doc("Bank Clearance")
+		bank_clearance.account = "_Test Bank Clearance - _TC"
+		bank_clearance.from_date = add_months(date, -1)
+		bank_clearance.to_date = date
+		bank_clearance.include_pos_transactions = 1
+		bank_clearance.get_payment_entries()
+
+		self.assertNotEqual(len(bank_clearance.payment_entries), 0)
+		for payment in bank_clearance.payment_entries:
+			if payment.payment_entry == sales_invoice.name:
+				payment.clearance_date = date
+
+<<<<<<< HEAD
+		bank_clearance.update_clearance_date()
+
+		si_clearance_date = frappe.db.get_value(
+			"Sales Invoice Payment",
+			{"parent": sales_invoice.name, "account": bank_clearance.account},
+			"clearance_date",
+		)
+
+		self.assertEqual(si_clearance_date, date)
+=======
+def clear_pos_sales_invoices():
+	frappe.db.delete("Sales Invoice", {"is_pos": 1})
+
+
+@if_lending_app_installed
+def clear_loan_transactions():
+	for dt in [
+		"Loan Disbursement",
+		"Loan Repayment",
+	]:
+		frappe.db.delete(dt)
+>>>>>>> version-15
+
 
 def make_bank_account():
 	if not frappe.db.get_value("Account", "_Test Bank Clearance - _TC"):
@@ -146,7 +196,11 @@ def make_payment_entry():
 
 	supplier = create_supplier(supplier_name="_Test Supplier")
 	pi = make_purchase_invoice(
+<<<<<<< HEAD
 		supplier=supplier.name,
+=======
+		supplier=supplier,
+>>>>>>> version-15
 		supplier_warehouse="_Test Warehouse - _TC",
 		expense_account="Cost of Goods Sold - _TC",
 		uom="Nos",

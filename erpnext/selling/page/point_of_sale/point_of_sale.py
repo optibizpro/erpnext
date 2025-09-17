@@ -268,8 +268,11 @@ def add_search_fields_condition(search_term):
 	search_fields = frappe.get_all("POS Search Fields", fields=["fieldname"])
 	if search_fields:
 		for field in search_fields:
+<<<<<<< HEAD
 			if not field.get("fieldname"):
 				continue
+=======
+>>>>>>> version-15
 			condition += " or item.`{}` like {}".format(
 				field["fieldname"], frappe.db.escape("%" + search_term + "%")
 			)
@@ -344,22 +347,44 @@ def get_past_order_list(search_term, status, limit=20):
 	invoice_list = []
 
 	if search_term and status:
+<<<<<<< HEAD
 		pos_invoices_by_customer = frappe.db.get_list(
 			"POS Invoice",
 			filters=get_invoice_filters("POS Invoice", status),
+=======
+		invoices_by_customer = frappe.db.get_list(
+			"POS Invoice",
+			filters={"status": status},
+>>>>>>> version-15
 			or_filters={
 				"customer_name": ["like", f"%{search_term}%"],
 				"customer": ["like", f"%{search_term}%"],
 			},
+<<<<<<< HEAD
+=======
+			fields=fields,
+			page_length=limit,
+		)
+		invoices_by_name = frappe.db.get_list(
+			"POS Invoice",
+			filters={"name": ["like", f"%{search_term}%"], "status": status},
+>>>>>>> version-15
 			fields=fields,
 			page_length=limit,
 		)
 
+<<<<<<< HEAD
 		pos_invoices_by_name = frappe.db.get_list(
 			"POS Invoice",
 			filters=get_invoice_filters("POS Invoice", status, name=search_term),
 			fields=fields,
 			page_length=limit,
+=======
+		invoice_list = invoices_by_customer + invoices_by_name
+	elif status:
+		invoice_list = frappe.db.get_list(
+			"POS Invoice", filters={"status": status}, fields=fields, page_length=limit
+>>>>>>> version-15
 		)
 
 		pos_invoice_list = add_doctype_to_results(

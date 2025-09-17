@@ -49,8 +49,35 @@ def book_depreciation_entries(date):
 	depreciable_assets_data = get_depreciable_assets_data(date)
 	accounting_dimensions = get_checks_for_pl_and_bs_accounts()
 
+<<<<<<< HEAD
 	for data in depreciable_assets_data:
 		(depr_schedule_name, asset_name, sch_start_idx, sch_end_idx) = data
+=======
+	for asset_depr_schedule_data in depreciable_asset_depr_schedules_data:
+		(
+			asset_depr_schedule_name,
+			asset_name,
+			asset_category,
+			asset_company,
+			sch_start_idx,
+			sch_end_idx,
+		) = asset_depr_schedule_data
+
+		if (
+			asset_category,
+			asset_company,
+		) not in credit_and_debit_accounts_for_asset_category_and_company:
+			credit_and_debit_accounts_for_asset_category_and_company.update(
+				{
+					(
+						asset_category,
+						asset_company,
+					): get_credit_and_debit_accounts_for_asset_category_and_company(
+						asset_category, asset_company
+					),
+				}
+			)
+>>>>>>> version-15
 
 		try:
 			make_depreciation_entry(
@@ -107,8 +134,13 @@ def get_depreciable_assets_data(date):
 
 def make_depreciation_entry_on_disposal(asset_doc, disposal_date=None):
 	for row in asset_doc.get("finance_books"):
+<<<<<<< HEAD
 		depr_schedule_name = get_asset_depr_schedule_name(asset_doc.name, "Active", row.finance_book)
 		make_depreciation_entry(depr_schedule_name, disposal_date)
+=======
+		asset_depr_schedule_name = get_asset_depr_schedule_name(asset_doc.name, "Active", row.finance_book)
+		make_depreciation_entry(asset_depr_schedule_name, date)
+>>>>>>> version-15
 
 
 def get_acc_frozen_upto():
@@ -117,7 +149,11 @@ def get_acc_frozen_upto():
 	if not acc_frozen_upto:
 		return
 
+<<<<<<< HEAD
 	frozen_accounts_modifier = frappe.get_single_value("Accounts Settings", "frozen_accounts_modifier")
+=======
+	frozen_accounts_modifier = frappe.db.get_single_value("Accounts Settings", "frozen_accounts_modifier")
+>>>>>>> version-15
 
 	if frozen_accounts_modifier not in frappe.get_roles() or frappe.session.user == "Administrator":
 		return getdate(acc_frozen_upto)
@@ -195,7 +231,11 @@ def make_depreciation_entry(
 				accounting_dimensions,
 			)
 		except Exception as e:
+<<<<<<< HEAD
 			depr_posting_error = e
+=======
+			depreciation_posting_error = e
+>>>>>>> version-15
 
 	asset.reload()
 	asset.set_status()
@@ -248,7 +288,11 @@ def setup_journal_entry_metadata(je, depr_schedule_doc, depr_series, depr_schedu
 	je.naming_series = depr_series
 	je.posting_date = depr_schedule.schedule_date
 	je.company = asset.company
+<<<<<<< HEAD
 	je.finance_book = depr_schedule_doc.finance_book
+=======
+	je.finance_book = asset_depr_schedule_doc.finance_book
+>>>>>>> version-15
 	je.remark = _("Depreciation Entry against {0} worth {1}").format(
 		asset.name, depr_schedule.depreciation_amount
 	)
@@ -283,7 +327,27 @@ def get_credit_and_debit_entry(
 			debit_entry[dimension["fieldname"]] = asset.get(dimension["fieldname"]) or dimension.get(
 				"default_dimension"
 			)
+<<<<<<< HEAD
 	return credit_entry, debit_entry
+=======
+
+	je.append("accounts", credit_entry)
+	je.append("accounts", debit_entry)
+
+	je.flags.ignore_permissions = True
+	je.flags.planned_depr_entry = True
+	je.save()
+
+	depr_schedule.db_set("journal_entry", je.name)
+
+	if not je.meta.get_workflow():
+		je.submit()
+		asset.reload()
+		idx = cint(asset_depr_schedule_doc.finance_book_id)
+		row = asset.get("finance_books")[idx - 1]
+		row.value_after_depreciation -= depr_schedule.depreciation_amount
+		row.db_update()
+>>>>>>> version-15
 
 
 def get_credit_and_debit_accounts(accumulated_depreciation_account, depreciation_expense_account):
@@ -413,9 +477,15 @@ def get_note_for_scrap(asset):
 	return _("This schedule was created when Asset {0} was scrapped.").format(
 		get_link_to_form(asset.doctype, asset.name)
 	)
+	if asset.status != "Fully Depreciated":
+		depreciate_asset(asset, date, notes)
+		asset.reload()
 
+<<<<<<< HEAD
 
 def create_journal_entry_for_scrap(asset, scrap_date):
+=======
+>>>>>>> version-15
 	depreciation_series = frappe.get_cached_value("Company", asset.company, "series_for_depreciation_entry")
 
 	je = frappe.new_doc("Journal Entry")
@@ -423,7 +493,11 @@ def create_journal_entry_for_scrap(asset, scrap_date):
 	je.naming_series = depreciation_series
 	je.posting_date = scrap_date
 	je.company = asset.company
+<<<<<<< HEAD
 	je.remark = f"Scrap Entry for asset {asset.name}"
+=======
+	je.remark = f"Scrap Entry for asset {asset_name}"
+>>>>>>> version-15
 
 	for entry in get_gl_entries_on_asset_disposal(asset, scrap_date):
 		entry.update({"reference_type": "Asset", "reference_name": asset.name})
@@ -467,22 +541,51 @@ def cancel_journal_entry_for_scrap(asset):
 def depreciate_asset(asset_doc, date, notes):
 	if not asset_doc.calculate_depreciation:
 		return
+<<<<<<< HEAD
 
 	reschedule_depreciation(asset_doc, notes, disposal_date=date)
 	make_depreciation_entry_on_disposal(asset_doc, date)
+=======
+
+	asset_doc.flags.ignore_validate_update_after_submit = True
+
+	make_new_active_asset_depr_schedules_and_cancel_current_ones(asset_doc, notes, date_of_disposal=date)
+>>>>>>> version-15
 
 	# As per Income Tax Act (India), the asset should not be depreciated
 	# in the financial year in which it is sold/scraped
 	asset_doc.reload()
 	cancel_depreciation_entries(asset_doc, date)
 
+	asset_doc.reload()
+	cancel_depreciation_entries(asset_doc, date)
 
+
+@erpnext.allow_regional
+def cancel_depreciation_entries(asset_doc, date):
+	pass
+
+
+<<<<<<< HEAD
 @erpnext.allow_regional
 def cancel_depreciation_entries(asset_doc, date):
 	# Cancel all depreciation entries for the current financial year
 	# if the asset is sold/scraped in the current financial year
 	# Overwritten via India Compliance app
 	pass
+=======
+def reset_depreciation_schedule(asset_doc, date, notes):
+	if not asset_doc.calculate_depreciation:
+		return
+
+	asset_doc.flags.ignore_validate_update_after_submit = True
+
+	make_new_active_asset_depr_schedules_and_cancel_current_ones(asset_doc, notes, date_of_return=date)
+
+	modify_depreciation_schedule_for_asset_repairs(asset_doc, notes)
+
+	asset_doc.save()
+>>>>>>> version-15
 
 
 def reset_depreciation_schedule(asset_doc, notes):
@@ -493,6 +596,7 @@ def reset_depreciation_schedule(asset_doc, notes):
 
 def reverse_depreciation_entry_made_on_disposal(asset):
 	for row in asset.get("finance_books"):
+<<<<<<< HEAD
 		schedule_doc = get_asset_depr_schedule_doc(asset.name, "Active", row.finance_book)
 		if not schedule_doc or not schedule_doc.get("depreciation_schedule"):
 			continue
@@ -504,6 +608,39 @@ def reverse_depreciation_entry_made_on_disposal(asset):
 				) or disposal_happens_in_the_future(asset.disposal_date):
 					je = create_reverse_depreciation_entry(asset.name, schedule.journal_entry)
 					update_value_after_depreciation_on_asset_restore(schedule, row, je)
+=======
+		asset_depr_schedule_doc = get_asset_depr_schedule_doc(asset.name, "Active", row.finance_book)
+		if not asset_depr_schedule_doc or not asset_depr_schedule_doc.get("depreciation_schedule"):
+			continue
+
+		for schedule_idx, schedule in enumerate(asset_depr_schedule_doc.get("depreciation_schedule")):
+			if schedule.schedule_date == date and schedule.journal_entry:
+				if not disposal_was_made_on_original_schedule_date(
+					schedule_idx, row, date
+				) or disposal_happens_in_the_future(date):
+					reverse_journal_entry = make_reverse_journal_entry(schedule.journal_entry)
+					reverse_journal_entry.posting_date = nowdate()
+
+					for account in reverse_journal_entry.accounts:
+						account.update(
+							{
+								"reference_type": "Asset",
+								"reference_name": asset.name,
+							}
+						)
+
+					frappe.flags.is_reverse_depr_entry = True
+					reverse_journal_entry.submit()
+
+					frappe.flags.is_reverse_depr_entry = False
+					asset_depr_schedule_doc.flags.ignore_validate_update_after_submit = True
+					asset.flags.ignore_validate_update_after_submit = True
+					schedule.journal_entry = None
+					depreciation_amount = get_depreciation_amount_in_je(reverse_journal_entry)
+					row.value_after_depreciation += depreciation_amount
+					asset_depr_schedule_doc.save()
+					asset.save()
+>>>>>>> version-15
 
 
 def disposal_was_made_on_original_schedule_date(schedule_idx, row, disposal_date):
@@ -785,6 +922,7 @@ def get_disposal_account_and_cost_center(company):
 def get_value_after_depreciation_on_disposal_date(asset, disposal_date, finance_book=None):
 	asset_doc = frappe.get_doc("Asset", asset)
 
+<<<<<<< HEAD
 	if asset_doc.is_composite_component:
 		validate_disposal_date(asset_doc.purchase_date, getdate(disposal_date), "purchase")
 		return flt(asset_doc.value_after_depreciation)
@@ -792,6 +930,15 @@ def get_value_after_depreciation_on_disposal_date(asset, disposal_date, finance_
 	validate_disposal_date(asset_doc.available_for_use_date, getdate(disposal_date), "available for use")
 
 	if asset_doc.available_for_use_date == getdate(disposal_date):
+=======
+	if asset_doc.available_for_use_date > getdate(disposal_date):
+		frappe.throw(
+			"Disposal date {} cannot be before available for use date {} of the asset.".format(
+				disposal_date, asset_doc.available_for_use_date
+			)
+		)
+	elif asset_doc.available_for_use_date == getdate(disposal_date):
+>>>>>>> version-15
 		return flt(asset_doc.gross_purchase_amount - asset_doc.opening_accumulated_depreciation)
 
 	if not asset_doc.calculate_depreciation:

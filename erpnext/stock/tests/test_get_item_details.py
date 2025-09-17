@@ -48,7 +48,11 @@ class TestGetItemDetail(IntegrationTestCase):
 			{
 				"doctype": "Batch",
 				"batch_id": "BATCH01",
+<<<<<<< HEAD
 				"item": item.name,
+=======
+				"item": item,
+>>>>>>> version-15
 			}
 		).insert()
 

@@ -1,4 +1,5 @@
 frappe.listview_settings["Item"] = {
+<<<<<<< HEAD
 	add_fields: [
 		"item_name",
 		"stock_uom",
@@ -9,6 +10,9 @@ frappe.listview_settings["Item"] = {
 		"disabled",
 		"variant_of",
 	],
+=======
+	add_fields: ["item_name", "stock_uom", "item_group", "image", "has_variants", "end_of_life", "disabled"],
+>>>>>>> version-15
 	filters: [["disabled", "=", "0"]],
 
 	get_indicator: function (doc) {

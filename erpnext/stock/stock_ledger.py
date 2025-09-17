@@ -575,10 +575,14 @@ class update_entries_after:
 		posting_datetime = get_combine_datetime(self.args.posting_date, self.args.posting_time)
 		query = (
 			frappe.qb.from_(sre)
+<<<<<<< HEAD
 			.select(
 				Sum(sre.reserved_qty)
 				- (Sum(sre.delivered_qty) + Sum(sre.transferred_qty) + Sum(sre.consumed_qty))
 			)
+=======
+			.select(Sum(sre.reserved_qty) - Sum(sre.delivered_qty))
+>>>>>>> version-15
 			.where(
 				(sre.item_code == self.item_code)
 				& (sre.warehouse == self.args.warehouse)
@@ -1247,7 +1251,11 @@ class update_entries_after:
 		return False
 
 	def recalculate_amounts_in_stock_entry(self, voucher_no, voucher_detail_no):
+<<<<<<< HEAD
 		stock_entry = frappe.get_lazy_doc("Stock Entry", voucher_no, for_update=True)
+=======
+		stock_entry = frappe.get_doc("Stock Entry", voucher_no, for_update=True)
+>>>>>>> version-15
 		stock_entry.calculate_rate_and_amount(reset_outgoing_rate=False, raise_error_if_no_rate=False)
 		stock_entry.db_update()
 		for d in stock_entry.items:
@@ -1590,7 +1598,11 @@ class update_entries_after:
 							msg, frappe.bold(self.reserved_stock), frappe.bold(allowed_qty)
 						)
 					else:
+<<<<<<< HEAD
 						msg = f"{msg} As the full stock is reserved for other transactions, you're not allowed to consume the stock."
+=======
+						msg = f"{msg} As the full stock is reserved for other sales orders, you're not allowed to consume the stock."
+>>>>>>> version-15
 
 				msg_list.append(msg)
 
@@ -1922,7 +1934,11 @@ def get_valuation_rate(
 		solutions += (
 			"<li>"
 			+ _("If not, you can Cancel / Submit this entry")
+<<<<<<< HEAD
 			+ " {} ".format(frappe.bold(_("after")))
+=======
+			+ " {} ".format(frappe.bold("after"))
+>>>>>>> version-15
 			+ _("performing either one below:")
 			+ "</li>"
 		)
@@ -2169,6 +2185,32 @@ def get_future_sle_with_negative_batch_qty(sle_args):
 
 
 def validate_reserved_stock(kwargs):
+<<<<<<< HEAD
+=======
+	if kwargs.serial_no:
+		serial_nos = kwargs.serial_no.split("\n")
+		validate_reserved_serial_nos(kwargs.item_code, kwargs.warehouse, serial_nos)
+
+	elif kwargs.batch_no:
+		validate_reserved_batch_nos(kwargs.item_code, kwargs.warehouse, [kwargs.batch_no])
+
+	elif kwargs.serial_and_batch_bundle:
+		sbb_entries = frappe.db.get_all(
+			"Serial and Batch Entry",
+			{
+				"parenttype": "Serial and Batch Bundle",
+				"parent": kwargs.serial_and_batch_bundle,
+				"docstatus": 1,
+			},
+			["batch_no", "serial_no"],
+		)
+
+		if serial_nos := [entry.serial_no for entry in sbb_entries if entry.serial_no]:
+			validate_reserved_serial_nos(kwargs.item_code, kwargs.warehouse, serial_nos)
+		elif batch_nos := [entry.batch_no for entry in sbb_entries if entry.batch_no]:
+			validate_reserved_batch_nos(kwargs.item_code, kwargs.warehouse, batch_nos)
+
+>>>>>>> version-15
 	# Qty based validation for non-serial-batch items OR SRE with Reservation Based On Qty.
 	precision = cint(frappe.db.get_default("float_precision")) or 2
 	balance_qty = get_stock_balance(kwargs.item_code, kwargs.warehouse)
@@ -2232,7 +2274,11 @@ def validate_reserved_batch_nos(item_code, warehouse, batch_nos):
 
 
 def is_negative_stock_allowed(*, item_code: str | None = None) -> bool:
+<<<<<<< HEAD
 	if frappe.get_cached_doc("Stock Settings").allow_negative_stock:
+=======
+	if cint(frappe.db.get_single_value("Stock Settings", "allow_negative_stock", cache=True)):
+>>>>>>> version-15
 		return True
 	if item_code and cint(frappe.get_cached_value("Item", item_code, "allow_negative_stock")):
 		return True

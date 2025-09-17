@@ -98,6 +98,12 @@ force_item_fields = (
 
 
 class AccountsController(TransactionBase):
+<<<<<<< HEAD
+=======
+	def __init__(self, *args, **kwargs):
+		super().__init__(*args, **kwargs)
+
+>>>>>>> version-15
 	def get_print_settings(self):
 		print_setting_fields = []
 		items_field = self.meta.get_field("items")
@@ -202,7 +208,11 @@ class AccountsController(TransactionBase):
 
 			if msg:
 				msg += " you can use {} tool to reconcile against {} later.".format(
+<<<<<<< HEAD
 					get_link_to_form("Payment Reconciliation"),
+=======
+					get_link_to_form("Payment Reconciliation", "Payment Reconciliation"),
+>>>>>>> version-15
 					get_link_to_form(self.doctype, self.get("return_against")),
 				)
 				frappe.msgprint(_(msg))
@@ -399,7 +409,11 @@ class AccountsController(TransactionBase):
 		self.remove_serial_and_batch_bundle()
 
 		# delete sl and gl entries on deletion of transaction
+<<<<<<< HEAD
 		if frappe.get_single_value("Accounts Settings", "delete_linked_ledger_entries"):
+=======
+		if frappe.db.get_single_value("Accounts Settings", "delete_linked_ledger_entries"):
+>>>>>>> version-15
 			# delete linked exchange gain/loss journal
 			delete_exchange_gain_loss_journal(self)
 
@@ -742,7 +756,13 @@ class AccountsController(TransactionBase):
 					frappe.throw(_(msg), title=_("Internal Transfer Reference Missing"))
 
 	def validate_internal_transaction(self):
+<<<<<<< HEAD
 		if not cint(frappe.get_single_value("Accounts Settings", "maintain_same_internal_transaction_rate")):
+=======
+		if not cint(
+			frappe.db.get_single_value("Accounts Settings", "maintain_same_internal_transaction_rate")
+		):
+>>>>>>> version-15
 			return
 
 		doctypes_list = ["Sales Order", "Sales Invoice", "Purchase Order", "Purchase Invoice"]
@@ -862,6 +882,7 @@ class AccountsController(TransactionBase):
 		if frappe.flags.in_import and getdate(self.due_date) < getdate(posting_date):
 			self.due_date = posting_date
 
+<<<<<<< HEAD
 		elif self.doctype in ["Sales Invoice", "Purchase Invoice"]:
 			bill_date = self.bill_date if self.doctype == "Purchase Invoice" else None
 
@@ -871,6 +892,16 @@ class AccountsController(TransactionBase):
 				bill_date=bill_date,
 				template_name=self.payment_terms_template,
 				doctype=self.doctype,
+=======
+		elif self.doctype == "Sales Invoice":
+			if not self.due_date:
+				frappe.throw(_("Due Date is mandatory"))
+
+			validate_due_date(posting_date, self.due_date, None, self.payment_terms_template, self.doctype)
+		elif self.doctype == "Purchase Invoice":
+			validate_due_date(
+				posting_date, self.due_date, self.bill_date, self.payment_terms_template, self.doctype
+>>>>>>> version-15
 			)
 
 	def set_price_list_currency(self, buying_or_selling):
@@ -949,6 +980,7 @@ class AccountsController(TransactionBase):
 					ctx: ItemDetailsCtx = ItemDetailsCtx(parent_dict.copy())
 					ctx.update(item.as_dict())
 
+<<<<<<< HEAD
 					ctx.update(
 						{
 							"doctype": self.doctype,
@@ -959,15 +991,29 @@ class AccountsController(TransactionBase):
 								self.ignore_pricing_rule if hasattr(self, "ignore_pricing_rule") else 0
 							),
 						}
+=======
+					args["doctype"] = self.doctype
+					args["name"] = self.name
+					args["child_doctype"] = item.doctype
+					args["child_docname"] = item.name
+					args["ignore_pricing_rule"] = (
+						self.ignore_pricing_rule if hasattr(self, "ignore_pricing_rule") else 0
+>>>>>>> version-15
 					)
 
 					if not ctx.transaction_date:
 						ctx.transaction_date = ctx.posting_date
 
 					if self.get("is_subcontracted"):
+<<<<<<< HEAD
 						ctx.is_subcontracted = self.is_subcontracted
 
 					ret = get_item_details(ctx, self, for_validate=for_validate, overwrite_warehouse=False)
+=======
+						args["is_subcontracted"] = self.is_subcontracted
+
+					ret = get_item_details(args, self, for_validate=for_validate, overwrite_warehouse=False)
+>>>>>>> version-15
 					for fieldname, value in ret.items():
 						if item.meta.get_field(fieldname) and value is not None:
 							if (
@@ -1163,7 +1209,11 @@ class AccountsController(TransactionBase):
 			self.extend("taxes", get_taxes_and_charges(tax_master_doctype, self.get("taxes_and_charges")))
 
 	def append_taxes_from_item_tax_template(self):
+<<<<<<< HEAD
 		if not frappe.get_single_value("Accounts Settings", "add_taxes_from_item_tax_template"):
+=======
+		if not frappe.db.get_single_value("Accounts Settings", "add_taxes_from_item_tax_template"):
+>>>>>>> version-15
 			return
 
 		for row in self.items:
@@ -1506,7 +1556,11 @@ class AccountsController(TransactionBase):
 		return res
 
 	def is_inclusive_tax(self):
+<<<<<<< HEAD
 		is_inclusive = cint(frappe.get_single_value("Accounts Settings", "show_inclusive_tax_in_print"))
+=======
+		is_inclusive = cint(frappe.db.get_single_value("Accounts Settings", "show_inclusive_tax_in_print"))
+>>>>>>> version-15
 
 		if is_inclusive:
 			is_inclusive = 0
@@ -2000,12 +2054,21 @@ class AccountsController(TransactionBase):
 						self.get_gl_dict(
 							{
 								"account": item.discount_account,
+<<<<<<< HEAD
 								"against": self.customer,
 								"debit": flt(
 									discount_amount * self.get("conversion_rate"),
 									item.precision("discount_amount"),
 								),
 								"debit_in_account_currency": flt(
+=======
+								"against": supplier_or_customer,
+								dr_or_cr: flt(
+									discount_amount * self.get("conversion_rate"),
+									item.precision("discount_amount"),
+								),
+								dr_or_cr + "_in_account_currency": flt(
+>>>>>>> version-15
 									discount_amount, item.precision("discount_amount")
 								),
 								"cost_center": item.cost_center,
@@ -2020,6 +2083,7 @@ class AccountsController(TransactionBase):
 					gl_entries.append(
 						self.get_gl_dict(
 							{
+<<<<<<< HEAD
 								"account": income_account,
 								"against": self.customer,
 								"credit": flt(
@@ -2027,6 +2091,15 @@ class AccountsController(TransactionBase):
 									item.precision("discount_amount"),
 								),
 								"credit_in_account_currency": flt(
+=======
+								"account": income_or_expense_account,
+								"against": supplier_or_customer,
+								rev_dr_cr: flt(
+									discount_amount * self.get("conversion_rate"),
+									item.precision("discount_amount"),
+								),
+								rev_dr_cr + "_in_account_currency": flt(
+>>>>>>> version-15
 									discount_amount, item.precision("discount_amount")
 								),
 								"cost_center": item.cost_center,
@@ -2237,6 +2310,7 @@ class AccountsController(TransactionBase):
 				)
 
 		self.db_set("advance_paid", advance_paid)
+<<<<<<< HEAD
 		self.set_advance_payment_status()
 
 	def set_advance_payment_status(self):
@@ -2268,6 +2342,8 @@ class AccountsController(TransactionBase):
 		self.db_set("advance_payment_status", new_status, update_modified=False)
 		self.set_status(update=True)
 		self.notify_update()
+=======
+>>>>>>> version-15
 
 	@property
 	def company_abbr(self):
@@ -2632,10 +2708,14 @@ class AccountsController(TransactionBase):
 
 		if li:
 			duplicates = "<br>" + "<br>".join(li)
+<<<<<<< HEAD
 			frappe.throw(
 				_("Rows with duplicate due dates in other rows were found: {0}").format(duplicates),
 				title=_("Payment Schedule"),
 			)
+=======
+			frappe.throw(_("Rows with duplicate due dates in other rows were found: {0}").format(duplicates))
+>>>>>>> version-15
 
 	def validate_payment_schedule_amount(self):
 		if (self.doctype == "Sales Invoice" and self.is_pos) or self.get("is_opening") == "Yes":
@@ -2913,8 +2993,13 @@ class AccountsController(TransactionBase):
 		repost_ledger.insert()
 		repost_ledger.submit()
 
+<<<<<<< HEAD
 	def get_advance_payment_doctypes(self, payment_type=None) -> list:
 		return _get_advance_payment_doctypes(payment_type=payment_type)
+=======
+	def get_advance_payment_doctypes(self) -> list:
+		return _get_advance_payment_doctypes()
+>>>>>>> version-15
 
 	def set_transaction_currency_and_rate_in_gl_map(self, gl_entries):
 		for x in gl_entries:
@@ -3004,9 +3089,17 @@ def validate_taxes_and_charges(tax):
 		tax.rate = None
 
 
+<<<<<<< HEAD
 def validate_account_head(idx: int, account: str, company: str, context: str | None = None) -> None:
 	"""Throw a ValidationError if the account belongs to a different company or is a group account."""
 	if company != frappe.get_cached_value("Account", account, "company"):
+=======
+def validate_account_head(idx, account, company, context=""):
+	account_company = frappe.get_cached_value("Account", account, "company")
+	is_group = frappe.get_cached_value("Account", account, "is_group")
+
+	if account_company != company:
+>>>>>>> version-15
 		frappe.throw(
 			_("Row {0}: The {3} Account {1} does not belong to the company {2}").format(
 				idx, frappe.bold(account), frappe.bold(company), context or ""
@@ -3014,11 +3107,17 @@ def validate_account_head(idx: int, account: str, company: str, context: str | N
 			title=_("Invalid Account"),
 		)
 
+<<<<<<< HEAD
 	if frappe.get_cached_value("Account", account, "is_group"):
 		frappe.throw(
 			_(
 				"You selected the account group {1} as {2} Account in row {0}. Please select a single account."
 			).format(idx, frappe.bold(account), context or ""),
+=======
+	if is_group:
+		frappe.throw(
+			_("Row {0}: Account {1} is a Group Account").format(idx, frappe.bold(account)),
+>>>>>>> version-15
 			title=_("Invalid Account"),
 		)
 
@@ -3445,6 +3544,7 @@ def get_supplier_block_status(party_name):
 
 
 def set_child_tax_template_and_map(item, child_item, parent_doc):
+<<<<<<< HEAD
 	ctx = ItemDetailsCtx(
 		{
 			"item_code": item.item_code,
@@ -3454,6 +3554,15 @@ def set_child_tax_template_and_map(item, child_item, parent_doc):
 			"base_net_rate": item.get("base_net_rate"),
 		}
 	)
+=======
+	args = {
+		"item_code": item.item_code,
+		"posting_date": parent_doc.transaction_date,
+		"tax_category": parent_doc.get("tax_category"),
+		"company": parent_doc.get("company"),
+		"base_net_rate": item.get("base_net_rate"),
+	}
+>>>>>>> version-15
 
 	child_item.item_tax_template = _get_item_tax_template(ctx, item.taxes)
 	child_item.item_tax_rate = get_item_tax_map(
@@ -3507,7 +3616,11 @@ def set_order_defaults(parent_doctype, parent_doctype_name, child_doctype, child
 	child_item.update({date_fieldname: trans_item.get(date_fieldname) or p_doc.get(date_fieldname)})
 	child_item.stock_uom = item.stock_uom
 	child_item.uom = trans_item.get("uom") or item.stock_uom
+<<<<<<< HEAD
 	child_item.warehouse = get_item_warehouse_(p_doc, item, overwrite_warehouse=True)
+=======
+	child_item.warehouse = get_item_warehouse(item, p_doc, overwrite_warehouse=True)
+>>>>>>> version-15
 	conversion_factor = flt(get_conversion_factor(item.item_code, child_item.uom).get("conversion_factor"))
 	child_item.conversion_factor = flt(trans_item.get("conversion_factor")) or conversion_factor
 

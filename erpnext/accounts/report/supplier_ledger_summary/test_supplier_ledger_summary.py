@@ -1,5 +1,9 @@
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import today
 
 from erpnext.accounts.doctype.purchase_invoice.test_purchase_invoice import make_purchase_invoice
@@ -7,7 +11,11 @@ from erpnext.accounts.report.supplier_ledger_summary.supplier_ledger_summary imp
 from erpnext.accounts.test.accounts_mixin import AccountsTestMixin
 
 
+<<<<<<< HEAD
 class TestSupplierLedgerSummary(AccountsTestMixin, IntegrationTestCase):
+=======
+class TestSupplierLedgerSummary(FrappeTestCase, AccountsTestMixin):
+>>>>>>> version-15
 	def setUp(self):
 		self.create_company()
 		self.create_supplier()

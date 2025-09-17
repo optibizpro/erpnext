@@ -5,7 +5,11 @@
 from unittest.mock import MagicMock, call
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 from frappe.utils import add_days, add_to_date, now, nowdate, today
 
 from erpnext.accounts.doctype.sales_invoice.test_sales_invoice import create_sales_invoice
@@ -195,7 +199,11 @@ class TestRepostItemValuation(IntegrationTestCase, StockTestMixin):
 
 		riv.set_status("Skipped")
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Stock Reposting Settings", {"item_based_reposting": 0})
+=======
+	@change_settings("Stock Reposting Settings", {"item_based_reposting": 0})
+>>>>>>> version-15
 	def test_prevention_of_cancelled_transaction_riv(self):
 		frappe.flags.dont_execute_stock_reposts = True
 
@@ -373,7 +381,11 @@ class TestRepostItemValuation(IntegrationTestCase, StockTestMixin):
 		accounts_settings.acc_frozen_upto = ""
 		accounts_settings.save()
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Stock Reposting Settings", {"item_based_reposting": 0})
+=======
+	@change_settings("Stock Reposting Settings", {"item_based_reposting": 0})
+>>>>>>> version-15
 	def test_create_repost_entry_for_cancelled_document(self):
 		pr = make_purchase_receipt(
 			company="_Test Company with perpetual inventory",
@@ -425,13 +437,21 @@ class TestRepostItemValuation(IntegrationTestCase, StockTestMixin):
 		item_code = make_item("_Test Remove Attached File Item", properties={"is_stock_item": 1})
 
 		make_purchase_receipt(
+<<<<<<< HEAD
 			item_code=item_code.name,
+=======
+			item_code=item_code,
+>>>>>>> version-15
 			qty=1,
 			rate=100,
 		)
 
 		pr1 = make_purchase_receipt(
+<<<<<<< HEAD
 			item_code=item_code.name,
+=======
+			item_code=item_code,
+>>>>>>> version-15
 			qty=1,
 			rate=100,
 			posting_date=add_days(today(), days=-1),

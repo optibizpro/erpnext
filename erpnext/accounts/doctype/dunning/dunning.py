@@ -33,14 +33,22 @@ class Dunning(AccountsController):
 
 		from erpnext.accounts.doctype.overdue_payment.overdue_payment import OverduePayment
 
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		amended_from: DF.Link | None
 		base_dunning_amount: DF.Currency
 		body_text: DF.TextEditor | None
 		closing_text: DF.TextEditor | None
 		company: DF.Link
 		company_address: DF.Link | None
+<<<<<<< HEAD
 		company_address_display: DF.TextEditor | None
+=======
+		company_address_display: DF.SmallText | None
+>>>>>>> version-15
 		contact_display: DF.SmallText | None
 		contact_email: DF.Data | None
 		contact_mobile: DF.SmallText | None

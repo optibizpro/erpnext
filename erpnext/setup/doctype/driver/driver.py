@@ -31,6 +31,10 @@ class Driver(Document):
 		transporter: DF.Link | None
 	# end: auto-generated types
 
+<<<<<<< HEAD
 	def validate(self):
 		if self.employee:
 			self.user = frappe.get_value("Employee", self.employee, "user_id")
+=======
+	pass
+>>>>>>> version-15

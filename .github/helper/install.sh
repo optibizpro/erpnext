@@ -6,7 +6,11 @@ cd ~ || exit
 
 sudo apt update
 sudo apt remove mysql-server mysql-client
+<<<<<<< HEAD
 sudo apt install libcups2-dev redis-server mariadb-client libmariadb-dev
+=======
+sudo apt install libcups2-dev redis-server mariadb-client
+>>>>>>> version-15
 
 pip install frappe-bench
 

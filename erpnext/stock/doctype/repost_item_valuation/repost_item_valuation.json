@@ -283,7 +283,10 @@
    "write": 1
   }
  ],
+<<<<<<< HEAD
  "row_format": "Dynamic",
+=======
+>>>>>>> version-15
  "sort_field": "creation",
  "sort_order": "DESC",
  "states": []

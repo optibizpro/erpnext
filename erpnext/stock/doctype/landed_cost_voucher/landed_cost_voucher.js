@@ -28,6 +28,13 @@ erpnext.stock.LandedCostVoucher = class LandedCostVoucher extends erpnext.stock.
 				filters: filters,
 			};
 		};
+<<<<<<< HEAD
+=======
+
+		this.frm.add_fetch("receipt_document", "supplier", "supplier");
+		this.frm.add_fetch("receipt_document", "posting_date", "posting_date");
+		this.frm.add_fetch("receipt_document", "base_grand_total", "grand_total");
+>>>>>>> version-15
 	}
 
 	refresh() {
@@ -148,6 +155,7 @@ frappe.ui.form.on("Landed Cost Taxes and Charges", {
 	amount: function (frm, cdt, cdn) {
 		frm.events.set_base_amount(frm, cdt, cdn);
 	},
+<<<<<<< HEAD
 });
 
 frappe.ui.form.on("Landed Cost Voucher", {
@@ -221,4 +229,6 @@ frappe.ui.form.on("Landed Cost Vendor Invoice", {
 			});
 		}
 	},
+=======
+>>>>>>> version-15
 });

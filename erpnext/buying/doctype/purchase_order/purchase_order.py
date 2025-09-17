@@ -55,7 +55,11 @@ class PurchaseOrder(BuyingController):
 		)
 
 		additional_discount_percentage: DF.Float
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		advance_paid: DF.Currency
 		advance_payment_status: DF.Literal["Not Initiated", "Initiated", "Partially Paid", "Fully Paid"]
 		amended_from: DF.Link | None
@@ -74,7 +78,11 @@ class PurchaseOrder(BuyingController):
 		base_total: DF.Currency
 		base_total_taxes_and_charges: DF.Currency
 		billing_address: DF.Link | None
+<<<<<<< HEAD
 		billing_address_display: DF.TextEditor | None
+=======
+		billing_address_display: DF.SmallText | None
+>>>>>>> version-15
 		buying_price_list: DF.Link | None
 		company: DF.Link
 		contact_display: DF.SmallText | None
@@ -134,7 +142,11 @@ class PurchaseOrder(BuyingController):
 		set_reserve_warehouse: DF.Link | None
 		set_warehouse: DF.Link | None
 		shipping_address: DF.Link | None
+<<<<<<< HEAD
 		shipping_address_display: DF.TextEditor | None
+=======
+		shipping_address_display: DF.SmallText | None
+>>>>>>> version-15
 		shipping_rule: DF.Link | None
 		status: DF.Literal[
 			"",
@@ -998,6 +1010,7 @@ def get_mapped_subcontracting_order(source_name, target_doc=None):
 			else:
 				for idx, item in enumerate(target_doc.items):
 					item.warehouse = source_doc.items[idx].warehouse
+<<<<<<< HEAD
 
 		for idx, item in enumerate(target_doc.items):
 			item.job_card = source_doc.items[idx].job_card
@@ -1006,6 +1019,8 @@ def get_mapped_subcontracting_order(source_name, target_doc=None):
 				target_doc.supplier_warehouse = frappe.get_cached_value(
 					"Job Card", item.job_card, "wip_warehouse"
 				)
+=======
+>>>>>>> version-15
 
 	if target_doc and isinstance(target_doc, str):
 		target_doc = json.loads(target_doc)

@@ -111,15 +111,26 @@ class BOMConfigurator {
 				this.frm?.doc.docstatus === 0
 					? [
 							{
+<<<<<<< HEAD
 								label: __(frappe.utils.icon("edit", "sm") + " BOM"),
 								click: function (node) {
 									let view = frappe.views.trees["BOM Configurator"];
 									view.events.edit_bom(node, view);
+=======
+								label: `${frappe.utils.icon("edit", "sm")} ${__("Qty")}`,
+								click: function (node) {
+									let view = frappe.views.trees["BOM Configurator"];
+									view.events.edit_qty(node, view);
+>>>>>>> version-15
 								},
 								btnClass: "hidden-xs",
 							},
 							{
+<<<<<<< HEAD
 								label: __(frappe.utils.icon("add", "sm") + " Raw Material"),
+=======
+								label: `${frappe.utils.icon("add", "sm")} ${__("Raw Material")}`,
+>>>>>>> version-15
 								click: function (node) {
 									let view = frappe.views.trees["BOM Configurator"];
 									view.events.add_item(node, view);
@@ -130,7 +141,11 @@ class BOMConfigurator {
 								btnClass: "hidden-xs",
 							},
 							{
+<<<<<<< HEAD
 								label: __(frappe.utils.icon("add", "sm") + " Sub Assembly"),
+=======
+								label: `${frappe.utils.icon("add", "sm")} ${__("Sub Assembly")}`,
+>>>>>>> version-15
 								click: function (node) {
 									let view = frappe.views.trees["BOM Configurator"];
 									view.events.add_sub_assembly(node, view);
@@ -160,7 +175,11 @@ class BOMConfigurator {
 								btnClass: "hidden-xs expand-all-btn",
 							},
 							{
+<<<<<<< HEAD
 								label: __(frappe.utils.icon("move", "sm") + " Sub Assembly"),
+=======
+								label: `${frappe.utils.icon("move", "sm")} ${__("Sub Assembly")}`,
+>>>>>>> version-15
 								click: function (node) {
 									let view = frappe.views.trees["BOM Configurator"];
 									view.events.convert_to_sub_assembly(node, view);
@@ -171,7 +190,11 @@ class BOMConfigurator {
 								btnClass: "hidden-xs",
 							},
 							{
+<<<<<<< HEAD
 								label: __(frappe.utils.icon("delete", "sm") + " Item"),
+=======
+								label: `${frappe.utils.icon("delete", "sm")} ${__("Item")}`,
+>>>>>>> version-15
 								click: function (node) {
 									let view = frappe.views.trees["BOM Configurator"];
 									view.events.delete_node(node, view);
@@ -211,6 +234,16 @@ class BOMConfigurator {
 			[
 				{ label: __("Item"), fieldname: "item_code", fieldtype: "Link", options: "Item", reqd: 1 },
 				{ label: __("Qty"), fieldname: "qty", default: 1.0, fieldtype: "Float", reqd: 1 },
+<<<<<<< HEAD
+=======
+				{
+					label: __("Allow Alternative Item"),
+					fieldname: "allow_alternative_item",
+					default: 1.0,
+					fieldtype: "Check",
+					reqd: 1,
+				},
+>>>>>>> version-15
 			],
 			(data) => {
 				if (!node.data.parent_id) {
@@ -225,6 +258,10 @@ class BOMConfigurator {
 						item_code: data.item_code,
 						fg_reference_id: node.data.name || this.frm.doc.name,
 						qty: data.qty,
+<<<<<<< HEAD
+=======
+						allow_alternative_item: data.allow_alternative_item,
+>>>>>>> version-15
 					},
 					callback: (r) => {
 						view.events.load_tree(r, node);
@@ -234,6 +271,7 @@ class BOMConfigurator {
 			__("Add Item"),
 			__("Add")
 		);
+<<<<<<< HEAD
 	}
 
 	set_query_for_workstation(dialog) {
@@ -251,6 +289,8 @@ class BOMConfigurator {
 				}
 			};
 		}
+=======
+>>>>>>> version-15
 	}
 
 	add_sub_assembly(node, view) {
@@ -279,9 +319,13 @@ class BOMConfigurator {
 					fg_item: node.data.value,
 					fg_reference_id: node.data.name || this.frm.doc.name,
 					bom_item: bom_item,
+<<<<<<< HEAD
 					operation: node.data.operation,
 					workstation_type: node.data.workstation_type,
 					operation_time: node.data.operation_time,
+=======
+					allow_alternative_item: bom_item.allow_alternative_item,
+>>>>>>> version-15
 				},
 				callback: (r) => {
 					view.events.load_tree(r, node);
@@ -292,8 +336,13 @@ class BOMConfigurator {
 		});
 	}
 
+<<<<<<< HEAD
 	get_sub_assembly_modal_fields(view, is_root = false, read_only = false) {
 		let fields = [
+=======
+	get_sub_assembly_modal_fields(read_only = false) {
+		return [
+>>>>>>> version-15
 			{
 				label: __("Sub Assembly Item"),
 				fieldname: "item_code",
@@ -302,6 +351,17 @@ class BOMConfigurator {
 				reqd: 1,
 				read_only: read_only,
 			},
+<<<<<<< HEAD
+=======
+			{
+				label: __("Allow Alternative Item"),
+				fieldname: "allow_alternative_item",
+				default: 1.0,
+				fieldtype: "Check",
+				reqd: 1,
+				read_only: read_only,
+			},
+>>>>>>> version-15
 			{ fieldtype: "Column Break" },
 			{
 				label: __("Qty"),
@@ -318,6 +378,7 @@ class BOMConfigurator {
 					this.layout.fields_dict.items.grid.refresh();
 				},
 			},
+<<<<<<< HEAD
 		];
 
 		if (is_root) {
@@ -382,6 +443,34 @@ class BOMConfigurator {
 		);
 
 		return fields;
+=======
+			{ fieldtype: "Section Break" },
+			{
+				label: __("Raw Materials"),
+				fieldname: "items",
+				fieldtype: "Table",
+				reqd: 1,
+				fields: [
+					{
+						label: __("Item"),
+						fieldname: "item_code",
+						fieldtype: "Link",
+						options: "Item",
+						reqd: 1,
+						in_list_view: 1,
+					},
+					{
+						label: __("Qty"),
+						fieldname: "qty",
+						default: 1.0,
+						fieldtype: "Float",
+						reqd: 1,
+						in_list_view: 1,
+					},
+				],
+			},
+		];
+>>>>>>> version-15
 	}
 
 	convert_to_sub_assembly(node, view) {
@@ -428,7 +517,11 @@ class BOMConfigurator {
 				},
 				callback: (r) => {
 					node.expandable = true;
+<<<<<<< HEAD
 					view.events.load_tree(r, node.parent_node);
+=======
+					view.events.load_tree(r, node);
+>>>>>>> version-15
 				},
 			});
 
@@ -467,6 +560,7 @@ class BOMConfigurator {
 	edit_bom(node, view) {
 		let me = this;
 		let qty = node.data.qty || this.frm.doc.qty;
+<<<<<<< HEAD
 		let fields = [{ label: __("Qty"), fieldname: "qty", default: qty, fieldtype: "Float", reqd: 1 }];
 
 		this.frm.edit_bom_dialog = frappe.prompt(
@@ -488,6 +582,24 @@ class BOMConfigurator {
 							node.data[key] = data[key];
 						}
 
+=======
+		frappe.prompt(
+			[{ label: __("Qty"), fieldname: "qty", default: qty, fieldtype: "Float", reqd: 1 }],
+			(data) => {
+				let doctype = node.data.doctype || this.frm.doc.doctype;
+				let docname = node.data.name || this.frm.doc.name;
+
+				frappe.call({
+					method: "erpnext.manufacturing.doctype.bom_creator.bom_creator.edit_qty",
+					args: {
+						doctype: doctype,
+						docname: docname,
+						qty: data.qty,
+						parent: node.data.parent_id ? node.data.parent_id : this.frm.doc.name,
+					},
+					callback: (r) => {
+						node.data.qty = data.qty;
+>>>>>>> version-15
 						let uom = node.data.uom || this.frm.doc.uom;
 						$(node.parent.get(0))
 							.find(`[data-bom-qty-docname='${docname}']`)
@@ -496,7 +608,11 @@ class BOMConfigurator {
 					},
 				});
 			},
+<<<<<<< HEAD
 			__("Edit BOM"),
+=======
+			__("Edit Qty"),
+>>>>>>> version-15
 			__("Update")
 		);
 	}

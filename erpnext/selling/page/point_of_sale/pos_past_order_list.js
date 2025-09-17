@@ -17,10 +17,15 @@ erpnext.PointOfSale.PastOrderList = class {
 			`<section class="past-order-list">
 				<div class="filter-section">
 					<div class="label">${__("Recent Orders")}</div>
+<<<<<<< HEAD
 					<div class="status-search-fields">
 						<div class="status-field"></div>
 						<div class="search-field"></div>
 					</div>
+=======
+					<div class="search-field"></div>
+					<div class="status-field"></div>
+>>>>>>> version-15
 				</div>
 				<div class="invoices-container"></div>
 			</section>`
@@ -40,9 +45,13 @@ erpnext.PointOfSale.PastOrderList = class {
 		});
 		const me = this;
 		this.$invoices_container.on("click", ".invoice-wrapper", function () {
+<<<<<<< HEAD
 			const invoice_clicked = $(this);
 			const invoice_doctype = invoice_clicked.attr("data-invoice-doctype");
 			const invoice_name = unescape(invoice_clicked.attr("data-invoice-name"));
+=======
+			const invoice_name = unescape($(this).attr("data-invoice-name"));
+>>>>>>> version-15
 
 			$(".invoice-wrapper").removeClass("invoice-selected");
 			invoice_clicked.addClass("invoice-selected");
@@ -66,7 +75,11 @@ erpnext.PointOfSale.PastOrderList = class {
 			df: {
 				label: __("Invoice Status"),
 				fieldtype: "Select",
+<<<<<<< HEAD
 				options: ["Draft", "Paid", "Consolidated", "Return", "Partly Paid"].join("\n"),
+=======
+				options: `Draft\nPaid\nConsolidated\nReturn`,
+>>>>>>> version-15
 				placeholder: __("Filter by invoice status"),
 				onchange: function () {
 					if (me.$component.is(":visible")) me.refresh_list();
@@ -106,11 +119,18 @@ erpnext.PointOfSale.PastOrderList = class {
 		const posting_datetime = frappe.datetime.str_to_user(
 			invoice.posting_date + " " + invoice.posting_time
 		);
+<<<<<<< HEAD
 		return `<div class="invoice-wrapper" data-invoice-doctype="${
 			invoice.doctype
 		}" data-invoice-name="${escape(invoice.name)}">
 				<div class="invoice-name-customer">
 					<div class="invoice-customer">
+=======
+		return `<div class="invoice-wrapper" data-invoice-name="${escape(invoice.name)}">
+				<div class="invoice-name-date">
+					<div class="invoice-name">${invoice.name}</div>
+					<div class="invoice-date">
+>>>>>>> version-15
 						<svg class="mr-2" width="12" height="12" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
 							<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
 						</svg>
@@ -118,7 +138,11 @@ erpnext.PointOfSale.PastOrderList = class {
 					</div>
 					<div class="invoice-name">${invoice.name}</div>
 				</div>
+<<<<<<< HEAD
 				<div class="invoice-total-date">
+=======
+				<div class="invoice-total-status">
+>>>>>>> version-15
 					<div class="invoice-total">${format_currency(invoice.grand_total, invoice.currency) || 0}</div>
 					<div class="invoice-date">${posting_datetime}</div>
 				</div>

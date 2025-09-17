@@ -278,7 +278,11 @@ class TestDeferredRevenueAndExpense(IntegrationTestCase, AccountsTestMixin):
 		]
 		self.assertEqual(report.period_total, expected)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
+=======
+	@change_settings(
+>>>>>>> version-15
 		"Accounts Settings",
 		{"book_deferred_entries_based_on": "Months", "book_deferred_entries_via_journal_entry": 0},
 	)
@@ -326,7 +330,11 @@ class TestDeferredRevenueAndExpense(IntegrationTestCase, AccountsTestMixin):
 		pda.submit()
 
 		# execute report
+<<<<<<< HEAD
 		fiscal_year = frappe.get_doc("Fiscal Year", get_fiscal_year(date="2022-01-31")[0])
+=======
+		fiscal_year = frappe.get_doc("Fiscal Year", get_fiscal_year(date="2022-01-31"))
+>>>>>>> version-15
 		self.filters = frappe._dict(
 			{
 				"company": self.company,

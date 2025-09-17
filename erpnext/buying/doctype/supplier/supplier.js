@@ -67,7 +67,11 @@ frappe.ui.form.on("Supplier", {
 
 		frm.make_methods = {
 			"Bank Account": () => erpnext.utils.make_bank_account(frm.doc.doctype, frm.doc.name),
+<<<<<<< HEAD
 			"Pricing Rule": () => frm.trigger("make_pricing_rule"),
+=======
+			"Pricing Rule": () => erpnext.utils.make_pricing_rule(frm.doc.doctype, frm.doc.name),
+>>>>>>> version-15
 		};
 	},
 
@@ -120,7 +124,11 @@ frappe.ui.form.on("Supplier", {
 			frm.add_custom_button(
 				__("Pricing Rule"),
 				function () {
+<<<<<<< HEAD
 					frm.trigger("make_pricing_rule");
+=======
+					erpnext.utils.make_pricing_rule(frm.doc.doctype, frm.doc.name);
+>>>>>>> version-15
 				},
 				__("Create")
 			);
@@ -166,10 +174,17 @@ frappe.ui.form.on("Supplier", {
 				method: "frappe.contacts.doctype.address.address.get_address_display",
 				args: {
 					address_dict: frm.doc.supplier_primary_address,
+<<<<<<< HEAD
 				},
 				callback: function (r) {
 					frm.set_value("primary_address", frappe.utils.html2text(r.message));
 				},
+=======
+				},
+				callback: function (r) {
+					frm.set_value("primary_address", r.message);
+				},
+>>>>>>> version-15
 			});
 		}
 		if (!frm.doc.supplier_primary_address) {
@@ -233,6 +248,7 @@ frappe.ui.form.on("Supplier", {
 		});
 		dialog.show();
 	},
+<<<<<<< HEAD
 	make_pricing_rule: function (frm) {
 		frappe.new_doc("Pricing Rule", {
 			applicable_for: "Supplier",
@@ -240,4 +256,6 @@ frappe.ui.form.on("Supplier", {
 			buying: 1,
 		});
 	},
+=======
+>>>>>>> version-15
 });

@@ -3,6 +3,10 @@
 
 
 import frappe
+<<<<<<< HEAD
+=======
+from frappe.test_runner import make_test_records
+>>>>>>> version-15
 
 from erpnext.accounts.party import get_due_date
 from erpnext.controllers.website_list_for_contact import get_customers_suppliers

@@ -212,6 +212,12 @@ class TestPOSClosingEntry(IntegrationTestCase):
 		from erpnext.accounts.doctype.pos_closing_entry.test_pos_closing_entry import (
 			init_user_and_profile,
 		)
+<<<<<<< HEAD
+=======
+		from erpnext.accounts.doctype.pos_invoice_merge_log.pos_invoice_merge_log import (
+			consolidate_pos_invoices,
+		)
+>>>>>>> version-15
 		from erpnext.stock.doctype.batch.batch import get_batch_qty
 
 		frappe.db.sql("delete from `tabPOS Invoice`")
@@ -302,6 +308,7 @@ class TestPOSClosingEntry(IntegrationTestCase):
 		batch_qty_with_pos = get_batch_qty(batch_no, "_Test Warehouse - _TC", item_code)
 		self.assertEqual(batch_qty_with_pos, 10.0)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("POS Settings", {"invoice_type": "Sales Invoice"})
 	def test_closing_entries_with_sales_invoice(self):
 		test_user, pos_profile = init_user_and_profile()
@@ -468,6 +475,8 @@ class TestPOSClosingEntry(IntegrationTestCase):
 			self.assertEqual(pos_si2.pos_closing_entry, pcv_doc2.name)
 			self.assertEqual(pos_rinv2_si.pos_closing_entry, pcv_doc2.name)
 
+=======
+>>>>>>> version-15
 
 def init_user_and_profile(**args):
 	user = "test@example.com"

@@ -8,6 +8,12 @@ from frappe.tests import IntegrationTestCase
 
 class TestCostCenter(IntegrationTestCase):
 	def test_cost_center_creation_against_child_node(self):
+<<<<<<< HEAD
+=======
+		if not frappe.db.get_value("Cost Center", {"name": "_Test Cost Center 2 - _TC"}):
+			frappe.get_doc(test_records[1]).insert()
+
+>>>>>>> version-15
 		cost_center = frappe.get_doc(
 			{
 				"doctype": "Cost Center",

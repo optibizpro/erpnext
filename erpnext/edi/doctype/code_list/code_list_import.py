@@ -10,7 +10,11 @@ URL_PREFIXES = ("http://", "https://")
 
 @frappe.whitelist()
 def import_genericode():
+<<<<<<< HEAD
 	doctype = frappe.form_dict.doctype
+=======
+	doctype = "Code List"
+>>>>>>> version-15
 	docname = frappe.form_dict.docname
 	content = frappe.local.uploaded_file
 

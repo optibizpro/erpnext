@@ -166,7 +166,11 @@
  "idx": 1,
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-03-27 13:10:07.307773",
+=======
+ "modified": "2023-11-14 18:35:30.887278",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Opportunity Item",

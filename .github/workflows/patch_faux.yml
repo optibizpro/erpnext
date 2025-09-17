@@ -10,9 +10,12 @@ on:
       - "**.md"
       - "**.html"
       - "**.csv"
+<<<<<<< HEAD
       - 'crowdin.yml'
       - '.coderabbit.yml'
       - '.mergify.yml'
+=======
+>>>>>>> version-15
 
 permissions:
   contents: read

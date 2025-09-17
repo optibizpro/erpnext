@@ -15,8 +15,26 @@
   "repair_status",
   "failure_date",
   "completion_date",
+<<<<<<< HEAD
   "downtime",
   "amended_from",
+=======
+  "accounting_dimensions_section",
+  "cost_center",
+  "column_break_14",
+  "project",
+  "accounting_details",
+  "purchase_invoice",
+  "capitalize_repair_cost",
+  "stock_consumption",
+  "column_break_8",
+  "repair_cost",
+  "stock_consumption_details_section",
+  "stock_items",
+  "total_repair_cost",
+  "asset_depreciation_details_section",
+  "increase_in_asset_life",
+>>>>>>> version-15
   "section_break_9",
   "description",
   "column_break_9",
@@ -201,6 +219,7 @@
    "fieldtype": "Link",
    "label": "Company",
    "options": "Company"
+<<<<<<< HEAD
   },
   {
    "fieldname": "invoices",
@@ -256,12 +275,18 @@
    "fieldname": "accounting_dimensions_section",
    "fieldtype": "Section Break",
    "label": "Accounting Dimensions"
+=======
+>>>>>>> version-15
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-07-18 15:59:53.981224",
+=======
+ "modified": "2025-07-29 15:14:34.044564",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Assets",
  "name": "Asset Repair",
@@ -300,7 +325,11 @@
   }
  ],
  "row_format": "Dynamic",
+<<<<<<< HEAD
  "sort_field": "creation",
+=======
+ "sort_field": "modified",
+>>>>>>> version-15
  "sort_order": "DESC",
  "states": [],
  "title_field": "asset_name",

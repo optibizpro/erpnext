@@ -21,7 +21,10 @@ class POSSettings(Document):
 		from erpnext.accounts.doctype.pos_search_fields.pos_search_fields import POSSearchFields
 
 		invoice_fields: DF.Table[POSField]
+<<<<<<< HEAD
 		invoice_type: DF.Literal["Sales Invoice", "POS Invoice"]
+=======
+>>>>>>> version-15
 		pos_search_fields: DF.Table[POSSearchFields]
 	# end: auto-generated types
 

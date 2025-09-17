@@ -76,7 +76,13 @@ class WorkOrder(Document):
 		from frappe.types import DF
 
 		from erpnext.manufacturing.doctype.work_order_item.work_order_item import WorkOrderItem
+<<<<<<< HEAD
 		from erpnext.manufacturing.doctype.work_order_operation.work_order_operation import WorkOrderOperation
+=======
+		from erpnext.manufacturing.doctype.work_order_operation.work_order_operation import (
+			WorkOrderOperation,
+		)
+>>>>>>> version-15
 
 		actual_end_date: DF.Datetime | None
 		actual_operating_cost: DF.Currency
@@ -91,7 +97,11 @@ class WorkOrder(Document):
 		description: DF.SmallText | None
 		disassembled_qty: DF.Float
 		expected_delivery_date: DF.Date | None
+<<<<<<< HEAD
 		fg_warehouse: DF.Link | None
+=======
+		fg_warehouse: DF.Link
+>>>>>>> version-15
 		from_wip_warehouse: DF.Check
 		has_batch_no: DF.Check
 		has_serial_no: DF.Check
@@ -116,7 +126,10 @@ class WorkOrder(Document):
 		project: DF.Link | None
 		qty: DF.Float
 		required_items: DF.Table[WorkOrderItem]
+<<<<<<< HEAD
 		reserve_stock: DF.Check
+=======
+>>>>>>> version-15
 		sales_order: DF.Link | None
 		sales_order_item: DF.Data | None
 		scrap_warehouse: DF.Link | None
@@ -128,8 +141,11 @@ class WorkOrder(Document):
 			"Submitted",
 			"Not Started",
 			"In Process",
+<<<<<<< HEAD
 			"Stock Reserved",
 			"Stock Partially Reserved",
+=======
+>>>>>>> version-15
 			"Completed",
 			"Stopped",
 			"Closed",
@@ -137,7 +153,10 @@ class WorkOrder(Document):
 		]
 		stock_uom: DF.Link | None
 		total_operating_cost: DF.Currency
+<<<<<<< HEAD
 		track_semi_finished_goods: DF.Check
+=======
+>>>>>>> version-15
 		transfer_material_against: DF.Literal["", "Work Order", "Job Card"]
 		update_consumed_material_cost_in_project: DF.Check
 		use_multi_level_bom: DF.Check
@@ -189,9 +208,12 @@ class WorkOrder(Document):
 		self.status = self.get_status()
 		self.validate_workstation_type()
 		self.reset_use_multi_level_bom()
+<<<<<<< HEAD
 		self.set_reserve_stock()
 		self.validate_fg_warehouse_for_reservation()
 		self.validate_dates()
+=======
+>>>>>>> version-15
 
 		if self.source_warehouse:
 			self.set_warehouses()
@@ -199,6 +221,7 @@ class WorkOrder(Document):
 		validate_uom_is_integer(self, "stock_uom", ["required_qty"])
 
 		self.set_required_items(reset_only_qty=len(self.get("required_items")))
+<<<<<<< HEAD
 		self.enable_auto_reserve_stock()
 		self.validate_operations_sequence()
 
@@ -231,6 +254,10 @@ class WorkOrder(Document):
 		if self.is_new() and frappe.db.get_single_value("Stock Settings", "auto_reserve_stock"):
 			self.reserve_stock = 1
 
+=======
+		self.validate_operations_sequence()
+
+>>>>>>> version-15
 	def validate_operations_sequence(self):
 		if all([not op.sequence_id for op in self.operations]):
 			for op in self.operations:
@@ -449,6 +476,7 @@ class WorkOrder(Document):
 		):
 			status = "In Process"
 
+<<<<<<< HEAD
 		if status == "Not Started" and self.reserve_stock:
 			for row in self.required_items:
 				if not row.stock_reserved_qty:
@@ -460,6 +488,8 @@ class WorkOrder(Document):
 					status = "Stock Partially Reserved"
 					break
 
+=======
+>>>>>>> version-15
 		return status
 
 	def update_work_order_qty(self):
@@ -570,6 +600,7 @@ class WorkOrder(Document):
 
 		self.update_status()
 		production_plan.run_method("update_produced_pending_qty", produced_qty, self.production_plan_item)
+<<<<<<< HEAD
 
 	def validate_warehouse(self):
 		if self.track_semi_finished_goods:
@@ -579,6 +610,8 @@ class WorkOrder(Document):
 			frappe.throw(_("Work-in-Progress Warehouse is required before Submit"))
 		if not self.fg_warehouse:
 			frappe.throw(_("Target Warehouse is required before Submit"))
+=======
+>>>>>>> version-15
 
 	def before_submit(self):
 		self.create_serial_no_batch_no()
@@ -842,9 +875,12 @@ class WorkOrder(Document):
 			)
 
 	def update_planned_qty(self):
+<<<<<<< HEAD
 		if self.track_semi_finished_goods:
 			return
 
+=======
+>>>>>>> version-15
 		from erpnext.manufacturing.doctype.production_plan.production_plan import (
 			get_reserved_qty_for_sub_assembly,
 		)
@@ -2221,10 +2257,16 @@ def create_job_card(work_order, row, enable_capacity_planning=False, auto_create
 			"posting_date": nowdate(),
 			"for_quantity": row.job_card_qty or work_order.get("qty", 0),
 			"operation_id": row.get("name"),
-			"bom_no": work_order.bom_no,
+			"bom_no": row.get("bom") or work_order.bom_no,
 			"project": work_order.project,
 			"company": work_order.company,
 			"sequence_id": row.get("sequence_id"),
+<<<<<<< HEAD
+=======
+			"wip_warehouse": work_order.wip_warehouse or row.get("wip_warehouse")
+			if not work_order.skip_transfer or work_order.from_wip_warehouse
+			else work_order.source_warehouse or row.get("source_warehouse"),
+>>>>>>> version-15
 			"hour_rate": row.get("hour_rate"),
 			"serial_no": row.get("serial_no"),
 			"time_required": row.get("time_in_mins"),

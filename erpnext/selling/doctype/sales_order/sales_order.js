@@ -797,6 +797,17 @@ erpnext.selling.SalesOrderController = class SalesOrderController extends erpnex
 						child_fieldname: "items",
 						child_columns: ["item_code", "item_name", "qty", "rate", "amount"],
 					});
+<<<<<<< HEAD
+=======
+
+					setTimeout(() => {
+						d.$parent.append(`
+							<span class='small text-muted'>
+								${__("Note: Please create Sales Orders from individual Quotations to select from among Alternative Items.")}
+							</span>
+					`);
+					}, 200);
+>>>>>>> version-15
 				},
 				__("Get Items From")
 			);
@@ -843,12 +854,15 @@ erpnext.selling.SalesOrderController = class SalesOrderController extends erpnex
 									in_list_view: 1,
 								},
 								{
+<<<<<<< HEAD
 									fieldtype: "Read Only",
 									fieldname: "item_name",
 									label: __("Item Name"),
 									in_list_view: 1,
 								},
 								{
+=======
+>>>>>>> version-15
 									fieldtype: "Link",
 									fieldname: "bom",
 									options: "BOM",
@@ -1066,8 +1080,11 @@ erpnext.selling.SalesOrderController = class SalesOrderController extends erpnex
 
 		var delivery_dates = this.frm.doc.items.map((i) => i.delivery_date);
 		delivery_dates = [...new Set(delivery_dates)];
+<<<<<<< HEAD
 
 		var today = new Date();
+=======
+>>>>>>> version-15
 
 		var item_grid = this.frm.fields_dict["items"].grid;
 		if (!item_grid.get_selected().length && delivery_dates.length > 1) {

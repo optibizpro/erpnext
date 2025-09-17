@@ -23,6 +23,7 @@ frappe.query_reports["Sales Analytics"] = {
 			fieldname: "doc_type",
 			label: __("Based On"),
 			fieldtype: "Select",
+<<<<<<< HEAD
 			options: [
 				"All",
 				"Quotation",
@@ -32,6 +33,9 @@ frappe.query_reports["Sales Analytics"] = {
 				"Sales Invoice (due)",
 				"Payment Entry",
 			],
+=======
+			options: ["Sales Order", "Delivery Note", "Sales Invoice"],
+>>>>>>> version-15
 			default: "Sales Invoice",
 			reqd: 1,
 		},
@@ -50,18 +54,26 @@ frappe.query_reports["Sales Analytics"] = {
 			fieldname: "from_date",
 			label: __("From Date"),
 			fieldtype: "Date",
+<<<<<<< HEAD
 			default:
 				frappe.defaults.get_user_default("sales_start_date") ||
 				erpnext.utils.get_fiscal_year(frappe.datetime.get_today(), true)[1],
+=======
+			default: erpnext.utils.get_fiscal_year(frappe.datetime.get_today(), true)[1],
+>>>>>>> version-15
 			reqd: 1,
 		},
 		{
 			fieldname: "to_date",
 			label: __("To Date"),
 			fieldtype: "Date",
+<<<<<<< HEAD
 			default:
 				frappe.defaults.get_user_default("sales_end_date") ||
 				erpnext.utils.get_fiscal_year(frappe.datetime.get_today(), true)[2],
+=======
+			default: erpnext.utils.get_fiscal_year(frappe.datetime.get_today(), true)[2],
+>>>>>>> version-15
 			reqd: 1,
 		},
 		{
@@ -86,6 +98,7 @@ frappe.query_reports["Sales Analytics"] = {
 			reqd: 1,
 		},
 		{
+<<<<<<< HEAD
 			fieldname: "curves",
 			label: __("Curves"),
 			fieldtype: "Select",
@@ -99,6 +112,8 @@ frappe.query_reports["Sales Analytics"] = {
 			reqd: 1,
 		},
 		{
+=======
+>>>>>>> version-15
 			fieldname: "show_aggregate_value_from_subsidiary_companies",
 			label: __("Show Aggregate Value from Subsidiary Companies"),
 			fieldtype: "Check",

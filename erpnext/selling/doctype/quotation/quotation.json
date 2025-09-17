@@ -1050,6 +1050,7 @@
    "label": "Named Place"
   },
   {
+<<<<<<< HEAD
    "fieldname": "utm_campaign",
    "fieldtype": "Link",
    "label": "Campaign",
@@ -1081,6 +1082,8 @@
    "print_hide": 1
   },
   {
+=======
+>>>>>>> version-15
    "default": "0",
    "fieldname": "disable_rounded_total",
    "fieldtype": "Check",
@@ -1211,5 +1214,9 @@
  "sort_order": "DESC",
  "states": [],
  "timeline_field": "party_name",
+<<<<<<< HEAD
  "title_field": "customer_name"
+=======
+ "title_field": "title"
+>>>>>>> version-15
 }

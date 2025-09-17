@@ -36,7 +36,14 @@
   "section_break_25",
   "prod_plan_references",
   "section_break_24",
+<<<<<<< HEAD
   "sub_assembly_warehouse",
+=======
+  "combine_sub_items",
+  "sub_assembly_warehouse",
+  "section_break_ucc4",
+  "skip_available_sub_assembly_item",
+>>>>>>> version-15
   "column_break_igxl",
   "skip_available_sub_assembly_item",
   "combine_sub_items",
@@ -421,10 +428,18 @@
    "fieldtype": "Column Break"
   },
   {
+<<<<<<< HEAD
    "description": "When a parent warehouse is chosen, the system conducts Project Qty checks against the associated child warehouses",
    "fieldname": "sub_assembly_warehouse",
    "fieldtype": "Link",
    "label": "Sub Assembly Warehouse",
+=======
+   "description": "When a parent warehouse is chosen, the system conducts stock checks against the associated child warehouses",
+   "fieldname": "sub_assembly_warehouse",
+   "fieldtype": "Link",
+   "label": "Sub Assembly Warehouse",
+   "mandatory_depends_on": "eval:doc.skip_available_sub_assembly_item === 1",
+>>>>>>> version-15
    "options": "Warehouse"
   },
   {
@@ -432,12 +447,15 @@
    "fieldname": "consider_minimum_order_qty",
    "fieldtype": "Check",
    "label": "Consider Minimum Order Qty"
+<<<<<<< HEAD
   },
   {
    "default": "0",
    "fieldname": "reserve_stock",
    "fieldtype": "Check",
    "label": "Reserve Stock"
+=======
+>>>>>>> version-15
   }
  ],
  "grid_page_length": 50,
@@ -445,7 +463,11 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-12 19:48:09.302503",
+=======
+ "modified": "2024-12-04 11:55:03.108971",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "Production Plan",

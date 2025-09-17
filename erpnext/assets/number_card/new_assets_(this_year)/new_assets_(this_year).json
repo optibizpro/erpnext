@@ -4,7 +4,11 @@
  "doctype": "Number Card",
  "document_type": "Asset",
  "dynamic_filters_json": "[[\"Asset\",\"company\",\"=\",\"frappe.defaults.get_user_default(\\\"Company\\\")\"]]",
+<<<<<<< HEAD
  "filters_json": "[[\"Asset\",\"creation\",\"Timespan\",\"this year\"]]",
+=======
+ "filters_json": "[[\"Asset\",\"creation\",\"Timespan\",\"this year\",false]]",
+>>>>>>> version-15
  "function": "Count",
  "idx": 0,
  "is_public": 1,

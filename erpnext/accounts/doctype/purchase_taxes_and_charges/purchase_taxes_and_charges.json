@@ -17,7 +17,10 @@
   "account_head",
   "description",
   "is_tax_withholding_account",
+<<<<<<< HEAD
   "set_by_item_tax_template",
+=======
+>>>>>>> version-15
   "section_break_10",
   "rate",
   "accounting_dimensions_section",
@@ -236,6 +239,7 @@
    "fieldtype": "Check",
    "label": "Is Tax Withholding Account",
    "read_only": 1
+<<<<<<< HEAD
   },
   {
    "columns": 2,
@@ -265,6 +269,8 @@
    "print_hide": 1,
    "read_only": 1,
    "report_hide": 1
+=======
+>>>>>>> version-15
   }
  ],
  "grid_page_length": 50,

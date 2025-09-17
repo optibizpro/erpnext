@@ -31,6 +31,7 @@ frappe.ui.form.on("Asset Repair", {
 			};
 		});
 
+<<<<<<< HEAD
 		frm.set_query("purchase_invoice", "invoices", function () {
 			return {
 				query: "erpnext.assets.doctype.asset_repair.asset_repair.get_purchase_invoice",
@@ -46,6 +47,13 @@ frappe.ui.form.on("Asset Repair", {
 				query: "erpnext.assets.doctype.asset_repair.asset_repair.get_expense_accounts",
 				filters: {
 					purchase_invoice: row.purchase_invoice,
+=======
+		frm.set_query("purchase_invoice", function () {
+			return {
+				filters: {
+					company: frm.doc.company,
+					docstatus: 1,
+>>>>>>> version-15
 				},
 			};
 		});

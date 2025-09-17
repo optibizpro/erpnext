@@ -6,7 +6,10 @@ from collections import defaultdict
 
 import frappe
 from frappe import _, bold
+<<<<<<< HEAD
 from frappe.query_builder.functions import Sum
+=======
+>>>>>>> version-15
 from frappe.utils import cint, cstr, flt, get_link_to_form, getdate
 
 import erpnext
@@ -66,9 +69,12 @@ class StockController(AccountsController):
 		self.validate_putaway_capacity()
 		self.reset_conversion_factor()
 
+<<<<<<< HEAD
 	def on_update(self):
 		self.check_zero_rate()
 
+=======
+>>>>>>> version-15
 	def reset_conversion_factor(self):
 		for row in self.get("items"):
 			if row.uom != row.stock_uom:
@@ -83,6 +89,7 @@ class StockController(AccountsController):
 					alert=True,
 				)
 
+<<<<<<< HEAD
 	def check_zero_rate(self):
 		if self.doctype in [
 			"POS Invoice",
@@ -104,6 +111,8 @@ class StockController(AccountsController):
 						indicator="orange",
 					)
 
+=======
+>>>>>>> version-15
 	def validate_items_exist(self):
 		if not self.get("items"):
 			return
@@ -232,7 +241,11 @@ class StockController(AccountsController):
 			return
 
 		# To handle test cases
+<<<<<<< HEAD
 		if frappe.in_test and frappe.flags.use_serial_and_batch_fields:
+=======
+		if frappe.flags.in_test and frappe.flags.use_serial_and_batch_fields:
+>>>>>>> version-15
 			return
 
 		if not table_name:
@@ -536,7 +549,11 @@ class StockController(AccountsController):
 			)
 
 	def set_use_serial_batch_fields(self):
+<<<<<<< HEAD
 		if frappe.get_single_value("Stock Settings", "use_serial_batch_fields"):
+=======
+		if frappe.db.get_single_value("Stock Settings", "use_serial_batch_fields"):
+>>>>>>> version-15
 			for row in self.items:
 				row.use_serial_batch_fields = 1
 
@@ -883,9 +900,12 @@ class StockController(AccountsController):
 		self.update_inventory_dimensions(d, sl_dict)
 
 		if self.docstatus == 2:
+<<<<<<< HEAD
 			from erpnext.deprecation_dumpster import deprecation_warning
 
 			deprecation_warning("unknown", "v16", "No instructions.")
+=======
+>>>>>>> version-15
 			# To handle denormalized serial no records, will br deprecated in v16
 			for field in ["serial_no", "batch_no"]:
 				if d.get(field):
@@ -1184,7 +1204,11 @@ class StockController(AccountsController):
 			"Purchase Invoice",
 			"Sales Invoice",
 			"Delivery Note",
+<<<<<<< HEAD
 		] and frappe.get_single_value(
+=======
+		] and frappe.db.get_single_value(
+>>>>>>> version-15
 			"Stock Settings", "allow_to_make_quality_inspection_after_purchase_or_delivery"
 		):
 			return
@@ -1200,7 +1224,11 @@ class StockController(AccountsController):
 
 	def validate_qi_submission(self, row):
 		"""Check if QI is submitted on row level, during submission"""
+<<<<<<< HEAD
 		action = frappe.get_single_value("Stock Settings", "action_if_quality_inspection_is_not_submitted")
+=======
+		action = frappe.db.get_single_value("Stock Settings", "action_if_quality_inspection_is_not_submitted")
+>>>>>>> version-15
 		qa_docstatus = frappe.db.get_value("Quality Inspection", row.quality_inspection, "docstatus")
 
 		if qa_docstatus != 1:
@@ -1314,7 +1342,13 @@ class StockController(AccountsController):
 		item_wise_received_qty = self.get_item_wise_inter_received_qty()
 		precision = frappe.get_precision(self.doctype + " Item", "qty")
 
+<<<<<<< HEAD
 		over_receipt_allowance = frappe.get_single_value("Stock Settings", "over_delivery_receipt_allowance")
+=======
+		over_receipt_allowance = frappe.db.get_single_value(
+			"Stock Settings", "over_delivery_receipt_allowance"
+		)
+>>>>>>> version-15
 
 		parent_doctype = {
 			"Purchase Receipt": "Delivery Note",
@@ -1541,7 +1575,11 @@ class StockController(AccountsController):
 @frappe.whitelist()
 def show_accounting_ledger_preview(company, doctype, docname):
 	filters = frappe._dict(company=company, include_dimensions=1)
+<<<<<<< HEAD
 	doc = frappe.get_lazy_doc(doctype, docname)
+=======
+	doc = frappe.get_doc(doctype, docname)
+>>>>>>> version-15
 	doc.run_method("before_gl_preview")
 
 	gl_columns, gl_data = get_accounting_ledger_preview(doc, filters)
@@ -1554,7 +1592,11 @@ def show_accounting_ledger_preview(company, doctype, docname):
 @frappe.whitelist()
 def show_stock_ledger_preview(company, doctype, docname):
 	filters = frappe._dict(company=company)
+<<<<<<< HEAD
 	doc = frappe.get_lazy_doc(doctype, docname)
+=======
+	doc = frappe.get_doc(doctype, docname)
+>>>>>>> version-15
 	doc.run_method("before_sl_preview")
 
 	sl_columns, sl_data = get_stock_ledger_preview(doc, filters)
@@ -1733,7 +1775,11 @@ def check_item_quality_inspection(doctype, items):
 
 
 @frappe.whitelist()
+<<<<<<< HEAD
 def make_quality_inspections(doctype, docname, items, inspection_type):
+=======
+def make_quality_inspections(doctype, docname, items):
+>>>>>>> version-15
 	if isinstance(items, str):
 		items = json.loads(items)
 

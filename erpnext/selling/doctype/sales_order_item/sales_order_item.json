@@ -970,7 +970,11 @@
  "idx": 1,
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-02-28 09:45:43.934947",
+=======
+ "modified": "2025-02-28 09:45:44.934947",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Sales Order Item",

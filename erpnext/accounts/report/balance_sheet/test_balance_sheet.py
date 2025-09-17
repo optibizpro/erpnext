@@ -15,13 +15,21 @@ EXTRA_TEST_RECORD_DEPENDENCIES = ["Company"]
 
 class TestBalanceSheet(IntegrationTestCase):
 	def test_balance_sheet(self):
+<<<<<<< HEAD
 		frappe.db.sql(f"delete from `tabJournal Entry` where company='{COMPANY}'")
 		frappe.db.sql(f"delete from `tabGL Entry` where company='{COMPANY}'")
+=======
+		from erpnext.accounts.doctype.purchase_invoice.test_purchase_invoice import make_purchase_invoice
+		from erpnext.accounts.doctype.sales_invoice.test_sales_invoice import (
+			create_sales_invoice,
+		)
+>>>>>>> version-15
 
 		create_account("VAT Liabilities", f"Duties and Taxes - {COMPANY_SHORT_NAME}", COMPANY)
 		create_account("Advance VAT Paid", f"Duties and Taxes - {COMPANY_SHORT_NAME}", COMPANY)
 		create_account("My Bank", f"Bank Accounts - {COMPANY_SHORT_NAME}", COMPANY)
 
+<<<<<<< HEAD
 		# 1000 equity paid to bank account
 		make_journal_entry(
 			[
@@ -57,6 +65,23 @@ class TestBalanceSheet(IntegrationTestCase):
 					credit_in_account_currency=10,
 				),
 			]
+=======
+		make_purchase_invoice(
+			company="_Test Company 6",
+			warehouse="Finished Goods - _TC6",
+			expense_account="Cost of Goods Sold - _TC6",
+			cost_center="Main - _TC6",
+			qty=10,
+			rate=100,
+		)
+		create_sales_invoice(
+			company="_Test Company 6",
+			debit_to="Debtors - _TC6",
+			income_account="Sales - _TC6",
+			cost_center="Main - _TC6",
+			qty=5,
+			rate=110,
+>>>>>>> version-15
 		)
 
 		# offset VAT Liabilities with intra-year advance payment

@@ -1,6 +1,10 @@
 import frappe
 from frappe import qb
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import flt, nowdate
 
 from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_delivery_note
@@ -470,8 +474,12 @@ class TestGrossProfit(IntegrationTestCase):
 			"gross_profit_%": 100.0,
 		}
 		gp_entry = [x for x in data if x.parent_invoice == sinv.name]
+<<<<<<< HEAD
 		report_output = {k: v for k, v in gp_entry[0].items() if k in expected_entry}
 		self.assertEqual(report_output, expected_entry)
+=======
+		self.assertDictContainsSubset(expected_entry, gp_entry[0])
+>>>>>>> version-15
 
 	def test_different_rates_in_si_and_dn(self):
 		from erpnext.selling.doctype.sales_order.test_sales_order import make_sales_order
@@ -563,8 +571,12 @@ class TestGrossProfit(IntegrationTestCase):
 			"gross_profit_%": 12.5,
 		}
 		gp_entry = [x for x in data if x.parent_invoice == sinv.name]
+<<<<<<< HEAD
 		report_output = {k: v for k, v in gp_entry[0].items() if k in expected_entry}
 		self.assertEqual(report_output, expected_entry)
+=======
+		self.assertDictContainsSubset(expected_entry, gp_entry[0])
+>>>>>>> version-15
 
 	def test_valuation_rate_without_previous_sle(self):
 		"""

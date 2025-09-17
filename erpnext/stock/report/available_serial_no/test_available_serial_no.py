@@ -2,7 +2,11 @@
 # See license.txt
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import add_days, today
 
 from erpnext.stock.doctype.delivery_note.test_delivery_note import create_delivery_note
@@ -10,7 +14,11 @@ from erpnext.stock.doctype.item.test_item import create_item
 from erpnext.stock.doctype.purchase_receipt.test_purchase_receipt import make_purchase_receipt
 
 
+<<<<<<< HEAD
 class TestStockLedgerReeport(IntegrationTestCase):
+=======
+class TestStockLedgerReport(FrappeTestCase):
+>>>>>>> version-15
 	def setUp(self) -> None:
 		item = create_item("_Test Item with Serial No", is_stock_item=1)
 		item.has_serial_no = 1

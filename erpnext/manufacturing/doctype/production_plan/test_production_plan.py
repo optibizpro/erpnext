@@ -1406,12 +1406,17 @@ class TestProductionPlan(IntegrationTestCase):
 			do_not_submit=1,
 			skip_available_sub_assembly_item=1,
 			warehouse="_Test Warehouse - _TC",
+<<<<<<< HEAD
 			sub_assembly_warehouse="_Test Warehouse - _TC",
 		)
 
 		plan.get_sub_assembly_items()
 		plan.save()
 
+=======
+		)
+
+>>>>>>> version-15
 		items = get_items_for_material_requests(
 			plan.as_dict(), warehouses=[{"warehouse": "_Test Warehouse - _TC"}]
 		)
@@ -1479,6 +1484,7 @@ class TestProductionPlan(IntegrationTestCase):
 				self.assertTrue(row.warehouse == mrp_warhouse)
 				self.assertEqual(row.quantity, 12.0)
 
+<<<<<<< HEAD
 	def test_mr_qty_for_complex_bom(self):
 		from erpnext.manufacturing.doctype.bom.test_bom import create_nested_bom
 		from erpnext.stock.doctype.warehouse.test_warehouse import create_warehouse
@@ -1552,6 +1558,8 @@ class TestProductionPlan(IntegrationTestCase):
 		for row in items:
 			self.assertEqual(row["quantity"], test_qtys[row["item_code"]] * 3)
 
+=======
+>>>>>>> version-15
 	def test_mr_qty_for_same_rm_with_different_sub_assemblies(self):
 		from erpnext.manufacturing.doctype.bom.test_bom import create_nested_bom
 
@@ -1698,7 +1706,10 @@ class TestProductionPlan(IntegrationTestCase):
 		)
 
 		pln.for_warehouse = rm_warehouse
+<<<<<<< HEAD
 		pln.ignore_existing_ordered_qty = 1
+=======
+>>>>>>> version-15
 		items = get_items_for_material_requests(pln.as_dict(), warehouses=[{"warehouse": store_warehouse}])
 
 		for row in items:
@@ -1900,7 +1911,10 @@ class TestProductionPlan(IntegrationTestCase):
 			},
 		)
 		plan.save()
+<<<<<<< HEAD
 		plan.ignore_existing_ordered_qty = 1
+=======
+>>>>>>> version-15
 
 		plan.get_sub_assembly_items()
 
@@ -1916,6 +1930,7 @@ class TestProductionPlan(IntegrationTestCase):
 		self.assertEqual(mr_items[0].get("quantity"), 80)
 		self.assertEqual(mr_items[1].get("quantity"), 70)
 
+<<<<<<< HEAD
 	def test_stock_reservation_against_production_plan(self):
 		from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_receipt
 		from erpnext.manufacturing.doctype.bom.test_bom import create_nested_bom
@@ -2327,6 +2342,8 @@ class TestProductionPlan(IntegrationTestCase):
 		self.assertTrue(len(reserved_entries) == 0)
 		frappe.db.set_single_value("Stock Settings", "enable_stock_reservation", 0)
 
+=======
+>>>>>>> version-15
 	def test_production_plan_for_partial_sub_assembly_items(self):
 		from erpnext.controllers.status_updater import OverAllowanceError
 		from erpnext.manufacturing.doctype.bom.test_bom import create_nested_bom
@@ -2405,7 +2422,10 @@ def create_production_plan(**args):
 			"get_items_from": "Sales Order",
 			"skip_available_sub_assembly_item": args.skip_available_sub_assembly_item or 0,
 			"sub_assembly_warehouse": args.sub_assembly_warehouse,
+<<<<<<< HEAD
 			"reserve_stock": args.reserve_stock or 0,
+=======
+>>>>>>> version-15
 		}
 	)
 

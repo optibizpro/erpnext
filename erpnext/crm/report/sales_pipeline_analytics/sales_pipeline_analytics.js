@@ -57,7 +57,11 @@ frappe.query_reports["Sales Pipeline Analytics"] = {
 			fieldname: "opportunity_source",
 			label: __("Opportunity Source"),
 			fieldtype: "Link",
+<<<<<<< HEAD
 			options: "UTM Source",
+=======
+			options: "Lead Source",
+>>>>>>> version-15
 		},
 		{
 			fieldname: "opportunity_type",

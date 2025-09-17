@@ -21,6 +21,7 @@ class MaterialRequestPlanItem(Document):
 		item_code: DF.Link
 		item_name: DF.Data | None
 		material_request_type: DF.Literal[
+<<<<<<< HEAD
 			"",
 			"Purchase",
 			"Material Transfer",
@@ -28,6 +29,9 @@ class MaterialRequestPlanItem(Document):
 			"Manufacture",
 			"Subcontracting",
 			"Customer Provided",
+=======
+			"", "Purchase", "Material Transfer", "Material Issue", "Manufacture", "Customer Provided"
+>>>>>>> version-15
 		]
 		min_order_qty: DF.Float
 		ordered_qty: DF.Float
@@ -42,7 +46,10 @@ class MaterialRequestPlanItem(Document):
 		safety_stock: DF.Float
 		sales_order: DF.Link | None
 		schedule_date: DF.Date | None
+<<<<<<< HEAD
 		stock_reserved_qty: DF.Float
+=======
+>>>>>>> version-15
 		uom: DF.Link | None
 		warehouse: DF.Link
 	# end: auto-generated types

@@ -2,7 +2,11 @@
 # MIT License. See license.txt
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import add_to_date, today
 
 from erpnext.accounts.doctype.payment_entry.test_payment_entry import create_payment_entry
@@ -16,7 +20,11 @@ from erpnext.accounts.test.accounts_mixin import AccountsTestMixin
 from erpnext.accounts.utils import get_fiscal_year
 
 
+<<<<<<< HEAD
 class TestTaxWithholdingDetails(AccountsTestMixin, IntegrationTestCase):
+=======
+class TestTaxWithholdingDetails(AccountsTestMixin, FrappeTestCase):
+>>>>>>> version-15
 	def setUp(self):
 		self.create_company()
 		self.clear_old_entries()

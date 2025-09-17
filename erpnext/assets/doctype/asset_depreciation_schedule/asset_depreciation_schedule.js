@@ -31,7 +31,11 @@ frappe.ui.form.on("Depreciation Schedule", {
 			frappe.call({
 				method: "erpnext.assets.doctype.asset.depreciation.make_depreciation_entry",
 				args: {
+<<<<<<< HEAD
 					depr_schedule_name: frm.doc.name,
+=======
+					asset_depr_schedule_name: frm.doc.name,
+>>>>>>> version-15
 					date: row.schedule_date,
 				},
 				debounce: 1000,

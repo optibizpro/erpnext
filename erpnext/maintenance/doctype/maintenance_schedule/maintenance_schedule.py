@@ -26,7 +26,11 @@ class MaintenanceSchedule(TransactionBase):
 			MaintenanceScheduleItem,
 		)
 
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		amended_from: DF.Link | None
 		company: DF.Link
 		contact_display: DF.SmallText | None

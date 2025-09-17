@@ -96,9 +96,13 @@
   "legacy_section",
   "ignore_is_opening_check_for_reporting",
   "payment_request_settings",
+<<<<<<< HEAD
   "create_pr_in_draft_status",
   "budget_settings",
   "use_new_budget_controller"
+=======
+  "create_pr_in_draft_status"
+>>>>>>> version-15
  ],
  "fields": [
   {
@@ -594,6 +598,7 @@
    "options": "Role"
   },
   {
+<<<<<<< HEAD
    "fieldname": "budget_settings",
    "fieldtype": "Tab Break",
    "label": "Budget"
@@ -612,6 +617,8 @@
    "label": "Confirm before resetting posting date"
   },
   {
+=======
+>>>>>>> version-15
    "fieldname": "item_price_settings_section",
    "fieldtype": "Section Break",
    "label": "Item Price Settings"

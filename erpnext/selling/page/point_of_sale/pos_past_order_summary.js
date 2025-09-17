@@ -24,7 +24,11 @@ erpnext.PointOfSale.PastOrderSummary = class {
 					<div class="abs-container">
 						<div class="upper-section"></div>
 						<div class="label">${__("Items")}</div>
+<<<<<<< HEAD
 						<div class="items-container summary-container order-summary-container"></div>
+=======
+						<div class="items-container summary-container"></div>
+>>>>>>> version-15
 						<div class="label">${__("Totals")}</div>
 						<div class="totals-container summary-container"></div>
 						<div class="label">${__("Payments")}</div>
@@ -76,9 +80,14 @@ erpnext.PointOfSale.PastOrderSummary = class {
 		const is_customer_naming_by_customer_name = frappe.sys_defaults.cust_master_name !== "Customer Name";
 
 		["Paid", "Consolidated"].includes(status) && (indicator_color = "green");
+<<<<<<< HEAD
 		["Partly Paid", "Overdue"].includes(status) && (indicator_color = "yellow");
 		["Draft", "Unpaid"].includes(status) && (indicator_color = "red");
 		["Credit Note Issued", "Return"].includes(status) && (indicator_color = "grey");
+=======
+		status === "Draft" && (indicator_color = "red");
+		status === "Return" && (indicator_color = "grey");
+>>>>>>> version-15
 
 		return `<div class="left-section">
 					<div class="customer-section">
@@ -164,6 +173,15 @@ erpnext.PointOfSale.PastOrderSummary = class {
 
 		let taxes_html = doc.taxes
 			.map((t) => {
+<<<<<<< HEAD
+=======
+				// if tax rate is 0, don't print it.
+				const description = /[0-9]+/.test(t.description)
+					? t.description
+					: t.rate != 0
+					? `${t.description} @ ${t.rate}%`
+					: t.description;
+>>>>>>> version-15
 				return `
 				<div class="tax-row">
 					<div class="tax-label">${t.description}</div>
@@ -191,6 +209,7 @@ erpnext.PointOfSale.PastOrderSummary = class {
 	}
 
 	bind_events() {
+<<<<<<< HEAD
 		this.$summary_container.on("click", ".return-btn", async () => {
 			const r = await this.is_invoice_returnable(this.doc.doctype, this.doc.name);
 			if (!r) {
@@ -202,20 +221,32 @@ erpnext.PointOfSale.PastOrderSummary = class {
 				return;
 			}
 			this.events.process_return(this.doc.doctype, this.doc.name);
+=======
+		this.$summary_container.on("click", ".return-btn", () => {
+			this.events.process_return(this.doc.name);
+>>>>>>> version-15
 			this.toggle_component(false);
 			this.$component.find(".no-summary-placeholder").css("display", "flex");
 			this.$summary_wrapper.css("display", "none");
 		});
 
 		this.$summary_container.on("click", ".edit-btn", () => {
+<<<<<<< HEAD
 			this.events.edit_order(this.doc.doctype, this.doc.name);
+=======
+			this.events.edit_order(this.doc.name);
+>>>>>>> version-15
 			this.toggle_component(false);
 			this.$component.find(".no-summary-placeholder").css("display", "flex");
 			this.$summary_wrapper.css("display", "none");
 		});
 
 		this.$summary_container.on("click", ".delete-btn", () => {
+<<<<<<< HEAD
 			this.events.delete_order(this.doc.doctype, this.doc.name);
+=======
+			this.events.delete_order(this.doc.name);
+>>>>>>> version-15
 			this.show_summary_placeholder();
 		});
 
@@ -364,6 +395,7 @@ erpnext.PointOfSale.PastOrderSummary = class {
 		return [
 			{ condition: this.doc.docstatus === 0, visible_btns: ["Edit Order", "Delete Order"] },
 			{
+<<<<<<< HEAD
 				condition: ["Partly Paid", "Overdue", "Unpaid"].includes(this.doc.status),
 				visible_btns: ["Print Receipt", "Email Receipt", "Open in Form View"],
 			},
@@ -372,6 +404,9 @@ erpnext.PointOfSale.PastOrderSummary = class {
 					!this.doc.is_return &&
 					this.doc.docstatus === 1 &&
 					!["Partly Paid", "Overdue", "Unpaid"].includes(this.doc.status),
+=======
+				condition: !this.doc.is_return && this.doc.docstatus === 1,
+>>>>>>> version-15
 				visible_btns: ["Print Receipt", "Email Receipt", "Return"],
 			},
 			{
@@ -415,10 +450,17 @@ erpnext.PointOfSale.PastOrderSummary = class {
 		});
 	}
 
+<<<<<<< HEAD
 	async attach_items_info(doc) {
 		this.$items_container.html("");
 		for (const item of doc.items) {
 			const item_dom = await this.get_item_html(doc, item);
+=======
+	attach_items_info(doc) {
+		this.$items_container.html("");
+		doc.items.forEach((item) => {
+			const item_dom = this.get_item_html(doc, item);
+>>>>>>> version-15
 			this.$items_container.append(item_dom);
 			this.set_dynamic_rate_header_width();
 		}
@@ -469,6 +511,7 @@ erpnext.PointOfSale.PastOrderSummary = class {
 	}
 
 	toggle_component(show) {
+<<<<<<< HEAD
 		this.$component.css("grid-column", "span 6 / span 6");
 		show ? this.$component.css("display", "flex") : this.$component.css("display", "none");
 	}
@@ -482,5 +525,8 @@ erpnext.PointOfSale.PastOrderSummary = class {
 			},
 		});
 		return r.message;
+=======
+		show ? this.$component.css("display", "flex") : this.$component.css("display", "none");
+>>>>>>> version-15
 	}
 };

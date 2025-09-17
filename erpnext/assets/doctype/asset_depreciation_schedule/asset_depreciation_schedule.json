@@ -204,18 +204,25 @@
    "label": "Company",
    "options": "Company",
    "read_only": 1
+<<<<<<< HEAD
   },
   {
    "fieldname": "value_after_depreciation",
    "fieldtype": "Currency",
    "label": "Value After Depreciation",
    "read_only": 1
+=======
+>>>>>>> version-15
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-12-02 17:54:20.635668",
+=======
+ "modified": "2024-01-08 16:31:04.533928",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Assets",
  "name": "Asset Depreciation Schedule",

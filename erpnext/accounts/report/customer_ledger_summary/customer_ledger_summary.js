@@ -93,6 +93,7 @@ frappe.query_reports["Customer Ledger Summary"] = {
 			fieldtype: "Data",
 			hidden: 1,
 		},
+<<<<<<< HEAD
 		{
 			fieldname: "cost_center",
 			label: __("Cost Center"),
@@ -120,6 +121,8 @@ frappe.query_reports["Customer Ledger Summary"] = {
 			label: __("Ignore System Generated Credit / Debit Notes"),
 			fieldtype: "Check",
 		},
+=======
+>>>>>>> version-15
 	],
 };
 

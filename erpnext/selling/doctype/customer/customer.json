@@ -584,6 +584,7 @@
    "no_copy": 1,
    "options": "Prospect",
    "print_hide": 1
+<<<<<<< HEAD
   },
   {
    "fetch_from": "customer_primary_contact.first_name",
@@ -605,6 +606,8 @@
    "fieldtype": "Table",
    "label": "Supplier Numbers",
    "options": "Supplier Number At Customer"
+=======
+>>>>>>> version-15
   }
  ],
  "icon": "fa fa-user",
@@ -618,7 +621,11 @@
    "link_fieldname": "party"
   }
  ],
+<<<<<<< HEAD
  "modified": "2025-04-27 12:01:29.549008",
+=======
+ "modified": "2024-06-17 03:24:59.612974",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Selling",
  "name": "Customer",
@@ -696,10 +703,16 @@
   }
  ],
  "quick_entry": 1,
+<<<<<<< HEAD
  "row_format": "Dynamic",
  "search_fields": "customer_group,territory, mobile_no,primary_address",
  "show_name_in_global_search": 1,
  "sort_field": "creation",
+=======
+ "search_fields": "customer_group,territory, mobile_no,primary_address",
+ "show_name_in_global_search": 1,
+ "sort_field": "modified",
+>>>>>>> version-15
  "sort_order": "DESC",
  "states": [],
  "title_field": "customer_name",

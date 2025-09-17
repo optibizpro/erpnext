@@ -5,6 +5,10 @@ from collections import defaultdict
 import frappe
 from frappe.query_builder.functions import CombineDatetime, Sum
 from frappe.utils import flt, nowtime
+<<<<<<< HEAD
+=======
+from frappe.utils.deprecations import deprecated
+>>>>>>> version-15
 from pypika import Order
 
 from erpnext.deprecation_dumpster import deprecated
@@ -30,6 +34,20 @@ class DeprecatedSerialNoValuation:
 			stock_value_change = self.get_incoming_value_for_serial_nos(serial_nos)
 
 		self.stock_value_change += flt(stock_value_change)
+<<<<<<< HEAD
+=======
+
+	def get_filterd_serial_nos(self):
+		serial_nos = []
+		non_filtered_serial_nos = self.get_serial_nos()
+
+		# If the serial no inwarded using the Serial and Batch Bundle, then the serial no should not be considered
+		for serial_no in non_filtered_serial_nos:
+			if serial_no and serial_no not in self.serial_no_incoming_rate:
+				serial_nos.append(serial_no)
+
+		return serial_nos
+>>>>>>> version-15
 
 	def get_filterd_serial_nos(self):
 		serial_nos = []
@@ -76,8 +94,15 @@ class DeprecatedSerialNoValuation:
 					& (table.serial_and_batch_bundle.isnull())
 					& (table.actual_qty > 0)
 					& (table.is_cancelled == 0)
+<<<<<<< HEAD
 					& table.posting_datetime
 					<= get_combine_datetime(self.sle.posting_date, self.sle.posting_time)
+=======
+					& (
+						table.posting_datetime
+						<= get_combine_datetime(self.sle.posting_date, self.sle.posting_time)
+					)
+>>>>>>> version-15
 				)
 				.orderby(table.posting_datetime, order=Order.desc)
 				.limit(1)
@@ -336,12 +361,16 @@ class DeprecatedBatchNoValuation:
 
 		return data[0] if data else frappe._dict()
 
+<<<<<<< HEAD
 	@deprecated(
 		"erpnext.stock.serial_batch_bundle.BatchNoValuation.set_balance_value_from_bundle",
 		"unknown",
 		"v16",
 		"No known instructions.",
 	)
+=======
+	@deprecated
+>>>>>>> version-15
 	def set_balance_value_from_bundle(self) -> None:
 		bundle = frappe.qb.DocType("Serial and Batch Bundle")
 		bundle_child = frappe.qb.DocType("Serial and Batch Entry")

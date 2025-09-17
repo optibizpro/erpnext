@@ -46,6 +46,29 @@ class AssetValueAdjustment(Document):
 		self.set_current_asset_value()
 		self.set_difference_amount()
 
+<<<<<<< HEAD
+=======
+	def on_submit(self):
+		self.make_depreciation_entry()
+		self.update_asset(self.new_asset_value)
+		add_asset_activity(
+			self.asset,
+			_("Asset's value adjusted after submission of Asset Value Adjustment {0}").format(
+				get_link_to_form("Asset Value Adjustment", self.name)
+			),
+		)
+
+	def on_cancel(self):
+		frappe.get_doc("Journal Entry", self.journal_entry).cancel()
+		self.update_asset()
+		add_asset_activity(
+			self.asset,
+			_("Asset's value adjusted after cancellation of Asset Value Adjustment {0}").format(
+				get_link_to_form("Asset Value Adjustment", self.name)
+			),
+		)
+
+>>>>>>> version-15
 	def validate_date(self):
 		asset_purchase_date = frappe.db.get_value("Asset", self.asset, "purchase_date")
 		if getdate(self.date) < getdate(asset_purchase_date):
@@ -110,6 +133,7 @@ class AssetValueAdjustment(Document):
 		}
 
 		if self.difference_amount < 0:
+<<<<<<< HEAD
 			credit_entry, debit_entry = self.get_entry_for_asset_value_decrease(
 				fixed_asset_account, entry_template
 			)
@@ -117,6 +141,29 @@ class AssetValueAdjustment(Document):
 			credit_entry, debit_entry = self.get_entry_for_asset_value_increase(
 				fixed_asset_account, entry_template
 			)
+=======
+			credit_entry = {
+				"account": fixed_asset_account,
+				"credit_in_account_currency": -self.difference_amount,
+				**entry_template,
+			}
+			debit_entry = {
+				"account": self.difference_account,
+				"debit_in_account_currency": -self.difference_amount,
+				**entry_template,
+			}
+		elif self.difference_amount > 0:
+			credit_entry = {
+				"account": self.difference_account,
+				"credit_in_account_currency": self.difference_amount,
+				**entry_template,
+			}
+			debit_entry = {
+				"account": fixed_asset_account,
+				"debit_in_account_currency": self.difference_amount,
+				**entry_template,
+			}
+>>>>>>> version-15
 
 		self.update_accounting_dimensions(credit_entry, debit_entry)
 
@@ -128,6 +175,7 @@ class AssetValueAdjustment(Document):
 
 		self.db_set("journal_entry", je.name)
 
+<<<<<<< HEAD
 	def get_entry_for_asset_value_decrease(self, fixed_asset_account, entry_template):
 		credit_entry = {
 			"account": fixed_asset_account,
@@ -190,6 +238,11 @@ class AssetValueAdjustment(Document):
 		asset.value_after_depreciation += flt(difference_amount)
 		asset.db_update()
 		return asset
+=======
+	def update_asset(self, asset_value=None):
+		difference_amount = self.difference_amount if self.docstatus == 1 else -1 * self.difference_amount
+		asset = self.update_asset_value_after_depreciation(difference_amount)
+>>>>>>> version-15
 
 	def get_adjusted_salvage_value_amount(self, row, difference_amount):
 		if row.expected_value_after_useful_life:
@@ -212,7 +265,42 @@ class AssetValueAdjustment(Document):
 				get_link_to_form(self.get("doctype"), self.get("name")),
 			)
 
+<<<<<<< HEAD
 		return notes
+=======
+		make_new_active_asset_depr_schedules_and_cancel_current_ones(
+			asset,
+			notes,
+			value_after_depreciation=asset_value,
+			ignore_booked_entry=True,
+			difference_amount=difference_amount,
+		)
+		asset.flags.ignore_validate_update_after_submit = True
+		asset.save()
+		asset.set_status()
+
+	def update_asset_value_after_depreciation(self, difference_amount):
+		asset = frappe.get_doc("Asset", self.asset)
+
+		if asset.calculate_depreciation:
+			for row in asset.finance_books:
+				if cstr(row.finance_book) == cstr(self.finance_book):
+					salvage_value_adjustment = (
+						self.get_adjusted_salvage_value_amount(row, difference_amount) or 0
+					)
+					row.expected_value_after_useful_life += salvage_value_adjustment
+					row.value_after_depreciation = row.value_after_depreciation + flt(difference_amount)
+					row.db_update()
+
+		asset.value_after_depreciation += flt(difference_amount)
+		asset.db_update()
+		return asset
+
+	def get_adjusted_salvage_value_amount(self, row, difference_amount):
+		if row.expected_value_after_useful_life:
+			salvage_value_adjustment = (difference_amount * row.salvage_value_percentage) / 100
+			return flt(salvage_value_adjustment if self.docstatus == 1 else -1 * salvage_value_adjustment)
+>>>>>>> version-15
 
 
 @frappe.whitelist()

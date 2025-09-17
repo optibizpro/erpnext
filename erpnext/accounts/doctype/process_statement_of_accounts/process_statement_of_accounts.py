@@ -67,13 +67,19 @@ class ProcessStatementOfAccounts(Document):
 		pdf_name: DF.Data | None
 		posting_date: DF.Date | None
 		primary_mandatory: DF.Check
+<<<<<<< HEAD
 		print_format: DF.Link | None
+=======
+>>>>>>> version-15
 		project: DF.TableMultiSelect[PSOAProject]
 		report: DF.Literal["General Ledger", "Accounts Receivable"]
 		sales_partner: DF.Link | None
 		sales_person: DF.Link | None
 		sender: DF.Link | None
+<<<<<<< HEAD
 		show_future_payments: DF.Check
+=======
+>>>>>>> version-15
 		show_net_values_in_party_account: DF.Check
 		show_remarks: DF.Check
 		start_date: DF.Date | None
@@ -110,6 +116,7 @@ class ProcessStatementOfAccounts(Document):
 				self.to_date = self.start_date
 				self.from_date = add_months(self.to_date, -1 * self.filter_duration)
 
+<<<<<<< HEAD
 		if self.print_format:
 			pf = frappe.db.get_value(
 				"Print Format",
@@ -129,6 +136,8 @@ class ProcessStatementOfAccounts(Document):
 					),
 				)
 
+=======
+>>>>>>> version-15
 	def validate_account(self):
 		if not self.account:
 			return
@@ -309,10 +318,13 @@ def get_html(doc, filters, entry, col, res, ageing):
 	# fetching custom print format for Process Statement of Accounts
 	if process_soa_html and process_soa_html.get(doc.report):
 		template_path = process_soa_html[doc.report][-1]
+<<<<<<< HEAD
 
 	if doc.print_format:
 		custom_html, custom_css = frappe.db.get_value("Print Format", doc.print_format, ["html", "css"])
 		template_path = f"<style>{custom_css}</style> {custom_html}"
+=======
+>>>>>>> version-15
 
 	if doc.letter_head:
 		from frappe.www.printview import get_letter_head

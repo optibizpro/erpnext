@@ -1,7 +1,10 @@
 # Copyright (c) 2023, Frappe Technologies Pvt. Ltd. and contributors
 # For license information, please see license.txt
 
+<<<<<<< HEAD
 from collections import defaultdict
+=======
+>>>>>>> version-15
 from typing import Literal
 
 import frappe
@@ -9,7 +12,11 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.query_builder import Case
 from frappe.query_builder.functions import Sum
+<<<<<<< HEAD
 from frappe.utils import cint, flt, nowdate, nowtime, parse_json
+=======
+from frappe.utils import cint, flt, nowdate, nowtime
+>>>>>>> version-15
 
 from erpnext.stock.utils import get_or_make_bin, get_stock_balance
 
@@ -23,11 +30,18 @@ class StockReservationEntry(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+<<<<<<< HEAD
 		from erpnext.stock.doctype.serial_and_batch_entry.serial_and_batch_entry import SerialandBatchEntry
+=======
+		from erpnext.stock.doctype.serial_and_batch_entry.serial_and_batch_entry import (
+			SerialandBatchEntry,
+		)
+>>>>>>> version-15
 
 		amended_from: DF.Link | None
 		available_qty: DF.Float
 		company: DF.Link | None
+<<<<<<< HEAD
 		consumed_qty: DF.Float
 		delivered_qty: DF.Float
 		from_voucher_detail_no: DF.Data | None
@@ -35,6 +49,12 @@ class StockReservationEntry(Document):
 		from_voucher_type: DF.Literal[
 			"", "Pick List", "Purchase Receipt", "Stock Entry", "Work Order", "Production Plan"
 		]
+=======
+		delivered_qty: DF.Float
+		from_voucher_detail_no: DF.Data | None
+		from_voucher_no: DF.DynamicLink | None
+		from_voucher_type: DF.Literal["", "Pick List", "Purchase Receipt"]
+>>>>>>> version-15
 		has_batch_no: DF.Check
 		has_serial_no: DF.Check
 		item_code: DF.Link | None
@@ -43,6 +63,7 @@ class StockReservationEntry(Document):
 		reserved_qty: DF.Float
 		sb_entries: DF.Table[SerialandBatchEntry]
 		status: DF.Literal[
+<<<<<<< HEAD
 			"Draft",
 			"Partially Reserved",
 			"Reserved",
@@ -58,6 +79,15 @@ class StockReservationEntry(Document):
 		voucher_no: DF.DynamicLink | None
 		voucher_qty: DF.Float
 		voucher_type: DF.Literal["", "Sales Order", "Work Order", "Production Plan"]
+=======
+			"Draft", "Partially Reserved", "Reserved", "Partially Delivered", "Delivered", "Cancelled"
+		]
+		stock_uom: DF.Link | None
+		voucher_detail_no: DF.Data | None
+		voucher_no: DF.DynamicLink | None
+		voucher_qty: DF.Float
+		voucher_type: DF.Literal["", "Sales Order"]
+>>>>>>> version-15
 		warehouse: DF.Link | None
 	# end: auto-generated types
 
@@ -100,6 +130,7 @@ class StockReservationEntry(Document):
 		self.update_reserved_qty_in_pick_list()
 		self.update_status()
 		self.update_reserved_stock_in_bin()
+<<<<<<< HEAD
 
 	def update_unreserved_qty_in_sre(self):
 		if self.voucher_type == "Delivery Note":
@@ -184,6 +215,8 @@ class StockReservationEntry(Document):
 				"item_code": self.item_code,
 			},
 		)
+=======
+>>>>>>> version-15
 
 	def validate_amended_doc(self) -> None:
 		"""Raises an exception if document is amended."""
@@ -566,7 +599,10 @@ class StockReservationEntry(Document):
 			voucher_delivered_qty = flt(delivered_qty) * flt(conversion_factor)
 
 		allowed_qty = min(self.available_qty, (self.voucher_qty - voucher_delivered_qty - total_reserved_qty))
+<<<<<<< HEAD
 		allowed_qty = flt(allowed_qty, self.precision("reserved_qty"))
+=======
+>>>>>>> version-15
 		qty_to_be_reserved = flt(qty_to_be_reserved, self.precision("reserved_qty"))
 
 		if self.get("_action") != "submit" and self.voucher_type == "Sales Order" and allowed_qty <= 0:
@@ -905,7 +941,12 @@ def get_sre_reserved_serial_nos_details(
 			(sre.docstatus == 1)
 			& (sre.item_code == item_code)
 			& (sre.warehouse == warehouse)
+<<<<<<< HEAD
 			& (sre.delivered_qty < sre.reserved_qty)
+=======
+			& (sre.reserved_qty > sre.delivered_qty)
+			& (sre.status.notin(["Delivered", "Cancelled"]))
+>>>>>>> version-15
 			& (sre.reservation_based_on == "Serial and Batch")
 		)
 		.orderby(sb_entry.creation)
@@ -935,7 +976,11 @@ def get_sre_reserved_batch_nos_details(item_code: str, warehouse: str, batch_nos
 			& (sre.item_code == item_code)
 			& (sre.warehouse == warehouse)
 			& ((sre.reserved_qty - sre.delivered_qty) > 0)
+<<<<<<< HEAD
 			& (sre.delivered_qty < sre.reserved_qty)
+=======
+			& (sre.status.notin(["Delivered", "Cancelled"]))
+>>>>>>> version-15
 			& (sre.reservation_based_on == "Serial and Batch")
 		)
 		.groupby(sb_entry.batch_no)
@@ -991,7 +1036,11 @@ def get_serial_batch_entries_for_voucher(sre_name: str) -> list[dict]:
 			sb_entry.batch_no,
 			(sb_entry.qty - sb_entry.delivered_qty).as_("qty"),
 		)
+<<<<<<< HEAD
 		.where((sre.docstatus == 1) & (sre.name == sre_name) & (sre.delivered_qty < sre.reserved_qty))
+=======
+		.where((sre.docstatus == 1) & (sre.name == sre_name) & (sre.status.notin(["Delivered", "Cancelled"])))
+>>>>>>> version-15
 		.where(sb_entry.qty > sb_entry.delivered_qty)
 		.orderby(sb_entry.creation)
 	).run(as_dict=True)
@@ -1515,7 +1564,11 @@ def create_stock_reservation_entries_for_so_items(
 
 	validate_stock_reservation_settings(sales_order)
 
+<<<<<<< HEAD
 	allow_partial_reservation = frappe.get_single_value("Stock Settings", "allow_partial_reservation")
+=======
+	allow_partial_reservation = frappe.db.get_single_value("Stock Settings", "allow_partial_reservation")
+>>>>>>> version-15
 
 	items = []
 	if items_details:
@@ -1545,7 +1598,11 @@ def create_stock_reservation_entries_for_so_items(
 			continue
 
 		# Stock should be reserved from the Pick List if has Picked Qty.
+<<<<<<< HEAD
 		if from_voucher_type != "Pick List" and flt(item.picked_qty) > 0:
+=======
+		if not from_voucher_type == "Pick List" and flt(item.picked_qty) > 0:
+>>>>>>> version-15
 			frappe.throw(
 				_("Row #{0}: Item {1} has been picked, please reserve stock from the Pick List.").format(
 					item.idx, frappe.bold(item.item_code)
@@ -1727,7 +1784,11 @@ def cancel_stock_reservation_entries(
 					(sre.docstatus == 1)
 					& (sre.from_voucher_type == from_voucher_type)
 					& (sre.from_voucher_no == from_voucher_no)
+<<<<<<< HEAD
 					& (sre.delivered_qty < sre.reserved_qty)
+=======
+					& (sre.status.notin(["Delivered", "Cancelled"]))
+>>>>>>> version-15
 				)
 				.orderby(sre.creation)
 			)

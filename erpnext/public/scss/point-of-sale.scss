@@ -757,6 +757,23 @@
 			}
 		}
 
+<<<<<<< HEAD
+=======
+		> .invoice-name-date {
+			> .invoice-name {
+				font-size: var(--text-md);
+				display: flex;
+				align-items: center;
+				font-weight: 700;
+			}
+
+			> .invoice-date {
+				@extend .nowrap;
+				font-size: var(--text-sm);
+			}
+		}
+
+>>>>>>> version-15
 		> .invoice-total-date,
 		> .invoice-total-status {
 			display: flex;
@@ -778,6 +795,18 @@
 				color: var(--gray-500);
 				justify-content: right;
 				font-weight: 400;
+			}
+		}
+
+		> .invoice-total-status {
+			> .invoice-total {
+				margin-right: 8px;
+			}
+
+			> .invoice-status {
+				display: flex;
+				align-items: center;
+				justify-content: right;
 			}
 		}
 
@@ -981,7 +1010,19 @@
 				}
 			}
 
+<<<<<<< HEAD
 			> .payment-container-right {
+=======
+		> .fields-numpad-container {
+			display: flex;
+			flex: 1;
+			height: 100%;
+			position: relative;
+			justify-content: flex-end;
+
+			> .fields-section {
+				flex: 1;
+>>>>>>> version-15
 				display: flex;
 				flex-direction: column;
 				width: 50%;
@@ -1304,12 +1345,15 @@
 					}
 				}
 
+<<<<<<< HEAD
 				> .order-summary-container {
 					display: flex;
 					background: white;
 					gap: 8px;
 				}
 
+=======
+>>>>>>> version-15
 				> .summary-btns {
 					display: flex;
 					justify-content: space-between;
@@ -1320,8 +1364,13 @@
 					}
 
 					> .new-btn {
+<<<<<<< HEAD
 						background-color: var(--btn-primary);
 						color: var(--neutral);
+=======
+						background-color: var(--blue-500);
+						color: white;
+>>>>>>> version-15
 						font-weight: 500;
 					}
 				}

@@ -105,6 +105,7 @@ class WorkstationDashboard {
 	}
 
 	render_job_cards() {
+<<<<<<< HEAD
 		this.template = frappe.render_template("workstation_job_card", {
 			data: this.job_cards,
 		});
@@ -114,10 +115,19 @@ class WorkstationDashboard {
 		this.setup_qrcode_fields();
 		this.prepare_timer();
 		this.setup_menu_actions();
+=======
+		let template = frappe.render_template("workstation_job_card", {
+			data: this.job_cards,
+		});
+
+		this.$wrapper.html(template);
+		this.prepare_timer();
+>>>>>>> version-15
 		this.toggle_job_card();
 		this.bind_events();
 	}
 
+<<<<<<< HEAD
 	setup_qrcode_fields() {
 		this.start_job_qrcode = frappe.ui.form.make_control({
 			df: {
@@ -220,6 +230,8 @@ class WorkstationDashboard {
 		});
 	}
 
+=======
+>>>>>>> version-15
 	toggle_job_card() {
 		this.$wrapper.find(".collapse-indicator-job").on("click", (e) => {
 			$(e.currentTarget)
@@ -238,14 +250,20 @@ class WorkstationDashboard {
 	}
 
 	bind_events() {
+<<<<<<< HEAD
 		let me = this;
 
 		this.$wrapper.find(".btn-transfer-materials").on("click", (e) => {
 			let job_card = $(e.currentTarget).closest("ul").attr("data-job-card");
+=======
+		this.$wrapper.find(".make-material-request").on("click", (e) => {
+			let job_card = $(e.currentTarget).attr("job-card");
+>>>>>>> version-15
 			this.make_material_request(job_card);
 		});
 
 		this.$wrapper.find(".btn-start").on("click", (e) => {
+<<<<<<< HEAD
 			let job_card = $(e.currentTarget).closest("div").attr("data-job-card");
 			this.start_job(job_card);
 		});
@@ -268,11 +286,22 @@ class WorkstationDashboard {
 			let job_card = $(e.currentTarget).closest("div").attr("data-job-card");
 			let for_quantity = $(e.currentTarget).attr("data-qty");
 			me.complete_job(job_card, for_quantity);
+=======
+			let job_card = $(e.currentTarget).attr("job-card");
+			this.start_job(job_card);
+		});
+
+		this.$wrapper.find(".btn-complete").on("click", (e) => {
+			let job_card = $(e.currentTarget).attr("job-card");
+			let pending_qty = flt($(e.currentTarget).attr("pending-qty"));
+			this.complete_job(job_card, pending_qty);
+>>>>>>> version-15
 		});
 	}
 
 	start_job(job_card) {
 		let me = this;
+<<<<<<< HEAD
 
 		let fields = this.get_fields_for_employee();
 
@@ -307,6 +336,89 @@ class WorkstationDashboard {
 					qty: flt(data.qty),
 					end_time: frappe.datetime.now_datetime(),
 					auto_submit: 1,
+=======
+		frappe.prompt(
+			[
+				{
+					fieldtype: "Datetime",
+					label: __("Start Time"),
+					fieldname: "start_time",
+					reqd: 1,
+					default: frappe.datetime.now_datetime(),
+				},
+				{
+					label: __("Operator"),
+					fieldname: "employee",
+					fieldtype: "Link",
+					options: "Employee",
+				},
+			],
+			(data) => {
+				this.frm.call({
+					method: "start_job",
+					doc: this.frm.doc,
+					args: {
+						job_card: job_card,
+						from_time: data.start_time,
+						employee: data.employee,
+					},
+					callback(r) {
+						if (r.message) {
+							me.job_cards = [r.message];
+							me.prepare_timer();
+							me.update_job_card_details();
+							me.frm.reload_doc();
+						}
+					},
+				});
+			},
+			__("Enter Value"),
+			__("Start Job")
+		);
+	}
+
+	complete_job(job_card, qty_to_manufacture) {
+		let me = this;
+		let fields = [
+			{
+				fieldtype: "Float",
+				label: __("Completed Quantity"),
+				fieldname: "qty",
+				reqd: 1,
+				default: flt(qty_to_manufacture || 0),
+			},
+			{
+				fieldtype: "Datetime",
+				label: __("End Time"),
+				fieldname: "end_time",
+				default: frappe.datetime.now_datetime(),
+			},
+		];
+
+		frappe.prompt(
+			fields,
+			(data) => {
+				if (data.qty <= 0) {
+					frappe.throw(__("Quantity should be greater than 0"));
+				}
+
+				this.frm.call({
+					method: "complete_job",
+					doc: this.frm.doc,
+					args: {
+						job_card: job_card,
+						qty: data.qty,
+						to_time: data.end_time,
+					},
+					callback: function (r) {
+						if (r.message) {
+							me.job_cards = [r.message];
+							me.prepare_timer();
+							me.update_job_card_details();
+							me.frm.reload_doc();
+						}
+					},
+>>>>>>> version-15
 				});
 			},
 			__("Enter Value"),
@@ -314,6 +426,7 @@ class WorkstationDashboard {
 		);
 	}
 
+<<<<<<< HEAD
 	get_fields_for_employee() {
 		let me = this;
 
@@ -412,11 +525,24 @@ class WorkstationDashboard {
 							},
 						});
 					});
+=======
+	make_material_request(job_card) {
+		frappe.call({
+			method: "erpnext.manufacturing.doctype.job_card.job_card.make_material_request",
+			args: {
+				source_name: job_card,
+			},
+			callback: (r) => {
+				if (r.message) {
+					var doc = frappe.model.sync(r.message)[0];
+					frappe.set_route("Form", doc.doctype, doc.name);
+>>>>>>> version-15
 				}
 			},
 		});
 	}
 
+<<<<<<< HEAD
 	prepare_materials_modal(raw_materials, job_card, callback) {
 		let fields = this.get_raw_material_fields(raw_materials);
 
@@ -522,11 +648,17 @@ class WorkstationDashboard {
 		];
 	}
 
+=======
+>>>>>>> version-15
 	prepare_timer() {
 		this.job_cards.forEach((data) => {
 			if (data.time_logs?.length) {
 				data._current_time = this.get_current_time(data);
+<<<<<<< HEAD
 				if (data.time_logs[cint(data.time_logs.length) - 1].to_time || data.is_paused) {
+=======
+				if (data.time_logs[cint(data.time_logs.length) - 1].to_time) {
+>>>>>>> version-15
 					this.updateStopwatch(data);
 				} else {
 					this.initialiseTimer(data);
@@ -550,6 +682,7 @@ class WorkstationDashboard {
 				[data-name='${data.name}']`);
 
 			$(job_card_selector).find(".job-card-status").text(data.status);
+<<<<<<< HEAD
 
 			["blue", "gray", "green", "orange", "yellow"].forEach((color) => {
 				$(job_card_selector).find(".job-card-status").removeClass(color);
@@ -557,16 +690,34 @@ class WorkstationDashboard {
 
 			$(job_card_selector).find(".job-card-status").addClass(data.status_color);
 			$(job_card_selector).find(".job-card-status").css("backgroundColor", color_map[data.status]);
+=======
+			$(job_card_selector).find(".job-card-status").css("backgroundColor", color_map[data.status]);
+
+			if (data.status === "Work In Progress") {
+				$(job_card_selector).find(".btn-start").addClass("hide");
+				$(job_card_selector).find(".btn-complete").removeClass("hide");
+			} else if (data.status === "Completed") {
+				$(job_card_selector).find(".btn-start").addClass("hide");
+				$(job_card_selector).find(".btn-complete").addClass("hide");
+			}
+>>>>>>> version-15
 		});
 	}
 
 	initialiseTimer(data) {
+<<<<<<< HEAD
 		let timeout = setInterval(() => {
 			data._current_time += 1;
 			this.updateStopwatch(data);
 		}, 1000);
 
 		this.timer_job_cards[data.name] = timeout;
+=======
+		setInterval(() => {
+			data._current_time += 1;
+			this.updateStopwatch(data);
+		}, 1000);
+>>>>>>> version-15
 	}
 
 	updateStopwatch(data) {

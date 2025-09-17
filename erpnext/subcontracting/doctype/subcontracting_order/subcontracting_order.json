@@ -183,7 +183,11 @@
   },
   {
    "fieldname": "address_display",
+<<<<<<< HEAD
    "fieldtype": "Text Editor",
+=======
+   "fieldtype": "Small Text",
+>>>>>>> version-15
    "label": "Job Worker Address Details",
    "read_only": 1
   },

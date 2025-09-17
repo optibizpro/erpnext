@@ -44,28 +44,45 @@ class Workstation(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+<<<<<<< HEAD
 		from erpnext.manufacturing.doctype.workstation_cost.workstation_cost import WorkstationCost
+=======
+>>>>>>> version-15
 		from erpnext.manufacturing.doctype.workstation_working_hour.workstation_working_hour import (
 			WorkstationWorkingHour,
 		)
 
 		description: DF.Text | None
+<<<<<<< HEAD
 		disabled: DF.Check
 		holiday_list: DF.Link | None
 		hour_rate: DF.Currency
+=======
+		holiday_list: DF.Link | None
+		hour_rate: DF.Currency
+		hour_rate_consumable: DF.Currency
+		hour_rate_electricity: DF.Currency
+		hour_rate_labour: DF.Currency
+		hour_rate_rent: DF.Currency
+>>>>>>> version-15
 		off_status_image: DF.AttachImage | None
 		on_status_image: DF.AttachImage | None
 		plant_floor: DF.Link | None
 		production_capacity: DF.Int
+<<<<<<< HEAD
 		status: DF.Literal["Production", "Off", "Idle", "Problem", "Maintenance", "Setup"]
 		total_working_hours: DF.Float
 		warehouse: DF.Link | None
 		working_hours: DF.Table[WorkstationWorkingHour]
 		workstation_costs: DF.Table[WorkstationCost]
+=======
+		working_hours: DF.Table[WorkstationWorkingHour]
+>>>>>>> version-15
 		workstation_name: DF.Data
 		workstation_type: DF.Link | None
 	# end: auto-generated types
 
+<<<<<<< HEAD
 	def validate(self):
 		self.validate_duplicate_operating_component()
 
@@ -81,15 +98,20 @@ class Workstation(Document):
 					)
 				)
 
+=======
+>>>>>>> version-15
 	def before_save(self):
 		self.set_data_based_on_workstation_type()
 		self.set_hour_rate()
 		self.set_total_working_hours()
+<<<<<<< HEAD
 		self.disabled_workstation()
 
 	def disabled_workstation(self):
 		if self.disabled:
 			self.status = "Off"
+=======
+>>>>>>> version-15
 
 	def set_total_working_hours(self):
 		self.total_working_hours = 0.0
@@ -233,7 +255,11 @@ class Workstation(Document):
 
 
 @frappe.whitelist()
+<<<<<<< HEAD
 def get_job_cards(workstation, job_card=None):
+=======
+def get_job_cards(workstation):
+>>>>>>> version-15
 	if frappe.has_permission("Job Card", "read"):
 		jc_data = frappe.get_all(
 			"Job Card",
@@ -244,14 +270,18 @@ def get_job_cards(workstation, job_card=None):
 				"operation",
 				"total_completed_qty",
 				"for_quantity",
+<<<<<<< HEAD
 				"process_loss_qty",
 				"finished_good",
+=======
+>>>>>>> version-15
 				"transferred_qty",
 				"status",
 				"expected_start_date",
 				"expected_end_date",
 				"time_required",
 				"wip_warehouse",
+<<<<<<< HEAD
 				"skip_material_transfer",
 				"backflush_from_wip_warehouse",
 				"is_paused",
@@ -260,6 +290,11 @@ def get_job_cards(workstation, job_card=None):
 			filters={
 				"workstation": workstation,
 				"is_subcontracted": 0,
+=======
+			],
+			filters={
+				"workstation": workstation,
+>>>>>>> version-15
 				"docstatus": ("<", 2),
 				"status": ["not in", ["Completed", "Stopped"]],
 			},
@@ -267,12 +302,17 @@ def get_job_cards(workstation, job_card=None):
 		)
 
 		job_cards = [row.name for row in jc_data]
+<<<<<<< HEAD
+=======
+		raw_materials = get_raw_materials(job_cards)
+>>>>>>> version-15
 		time_logs = get_time_logs(job_cards)
 
 		allow_excess_transfer = frappe.db.get_single_value(
 			"Manufacturing Settings", "job_card_excess_transfer"
 		)
 
+<<<<<<< HEAD
 		user_employee = frappe.db.get_value("Employee", {"user_id": frappe.session.user}, "name")
 
 		for row in jc_data:
@@ -292,18 +332,34 @@ def get_job_cards(workstation, job_card=None):
 				"""
 			row.work_order_link = get_link_to_form("Work Order", row.work_order)
 
+=======
+		for row in jc_data:
+			row.progress_percent = (
+				flt(row.total_completed_qty / row.for_quantity * 100, 2) if row.for_quantity else 0
+			)
+			row.progress_title = _("Total completed quantity: {0}").format(row.total_completed_qty)
+			row.status_color = get_status_color(row.status)
+			row.job_card_link = get_link_to_form("Job Card", row.name)
+			row.work_order_link = get_link_to_form("Work Order", row.work_order)
+
+			row.raw_materials = raw_materials.get(row.name, [])
+>>>>>>> version-15
 			row.time_logs = time_logs.get(row.name, [])
 			row.make_material_request = False
 			if row.for_quantity > row.transferred_qty or allow_excess_transfer:
 				row.make_material_request = True
 
+<<<<<<< HEAD
 			row.user_employee = user_employee
 
+=======
+>>>>>>> version-15
 		return jc_data
 
 
 def get_status_color(status):
 	color_map = {
+<<<<<<< HEAD
 		"Pending": "blue",
 		"In Process": "yellow",
 		"Submitted": "blue",
@@ -362,6 +418,39 @@ def get_raw_materials(job_card):
 			row.material_availability_status = 1
 		elif row.transferred_qty >= row.required_qty:
 			row.material_availability_status = 1
+=======
+		"Pending": "var(--bg-blue)",
+		"In Process": "var(--bg-yellow)",
+		"Submitted": "var(--bg-blue)",
+		"Open": "var(--bg-gray)",
+		"Closed": "var(--bg-green)",
+		"Work In Progress": "var(--bg-orange)",
+	}
+
+	return color_map.get(status, "var(--bg-blue)")
+
+
+def get_raw_materials(job_cards):
+	raw_materials = {}
+
+	data = frappe.get_all(
+		"Job Card Item",
+		fields=[
+			"parent",
+			"item_code",
+			"item_group",
+			"uom",
+			"item_name",
+			"source_warehouse",
+			"required_qty",
+			"transferred_qty",
+		],
+		filters={"parent": ["in", job_cards]},
+	)
+
+	for row in data:
+		raw_materials.setdefault(row.parent, []).append(row)
+>>>>>>> version-15
 
 	return raw_materials
 
@@ -464,8 +553,13 @@ def get_workstations(**kwargs):
 			_workstation.on_status_image,
 			_workstation.off_status_image,
 		)
+<<<<<<< HEAD
 		.orderby(_workstation.creation, _workstation.workstation_type, _workstation.name)
 		.where((_workstation.plant_floor == kwargs.plant_floor) & (_workstation.disabled == 0))
+=======
+		.orderby(_workstation.workstation_type, _workstation.name)
+		.where(_workstation.plant_floor == kwargs.plant_floor)
+>>>>>>> version-15
 	)
 
 	if kwargs.workstation:
@@ -477,16 +571,30 @@ def get_workstations(**kwargs):
 	if kwargs.workstation_status:
 		query = query.where(_workstation.status == kwargs.workstation_status)
 
+<<<<<<< HEAD
 	if kwargs.workstation_name:
 		query = query.where(_workstation.name == kwargs.workstation_name)
 
 	data = query.run(as_dict=True)
 
 	color_map = get_color_map()
+=======
+	data = query.run(as_dict=True)
+
+	color_map = {
+		"Production": "var(--green-600)",
+		"Off": "var(--gray-600)",
+		"Idle": "var(--gray-600)",
+		"Problem": "var(--red-600)",
+		"Maintenance": "var(--yellow-600)",
+		"Setup": "var(--blue-600)",
+	}
+>>>>>>> version-15
 
 	for d in data:
 		d.workstation_name = get_link_to_form("Workstation", d.name)
 		d.status_image = d.on_status_image
+<<<<<<< HEAD
 		d.workstation_off = ""
 		d.color = color_map.get(d.status, "red")
 		d.workstation_link = get_url_to_form("Workstation", d.name)
@@ -544,3 +652,11 @@ def validate_job_card(job_card, status):
 			)
 
 	return job_card_details.for_quantity
+=======
+		d.background_color = color_map.get(d.status, "var(--red-600)")
+		d.workstation_link = get_url_to_form("Workstation", d.name)
+		if d.status != "Production":
+			d.status_image = d.off_status_image
+
+	return data
+>>>>>>> version-15

@@ -71,6 +71,10 @@ class AssetCapitalization(StockController):
 		amended_from: DF.Link | None
 		asset_items: DF.Table[AssetCapitalizationAssetItem]
 		asset_items_total: DF.Currency
+<<<<<<< HEAD
+=======
+		capitalization_method: DF.Literal["", "Create a new composite asset", "Choose a WIP composite asset"]
+>>>>>>> version-15
 		company: DF.Link
 		cost_center: DF.Link | None
 		finance_book: DF.Link | None
@@ -83,6 +87,10 @@ class AssetCapitalization(StockController):
 		stock_items: DF.Table[AssetCapitalizationStockItem]
 		stock_items_total: DF.Currency
 		target_asset: DF.Link | None
+<<<<<<< HEAD
+=======
+		target_asset_location: DF.Link | None
+>>>>>>> version-15
 		target_asset_name: DF.Data | None
 		target_batch_no: DF.Link | None
 		target_fixed_asset_account: DF.Link | None
@@ -91,6 +99,10 @@ class AssetCapitalization(StockController):
 		target_incoming_rate: DF.Currency
 		target_is_fixed_asset: DF.Check
 		target_item_code: DF.Link | None
+<<<<<<< HEAD
+=======
+		target_item_name: DF.Data | None
+>>>>>>> version-15
 		target_qty: DF.Float
 		target_serial_no: DF.SmallText | None
 		title: DF.Data | None
@@ -299,7 +311,20 @@ class AssetCapitalization(StockController):
 				d.cost_center = frappe.get_cached_value("Company", self.company, "cost_center")
 
 	def validate_source_mandatory(self):
+<<<<<<< HEAD
 		if not (self.get("stock_items") or self.get("asset_items") or self.get("service_items")):
+=======
+		if self.capitalization_method == "Create a new composite asset" and not (
+			self.get("stock_items") or self.get("asset_items")
+		):
+			frappe.throw(
+				_(
+					"Consumed Stock Items or Consumed Asset Items are mandatory for creating new composite asset"
+				)
+			)
+
+		elif not (self.get("stock_items") or self.get("asset_items") or self.get("service_items")):
+>>>>>>> version-15
 			frappe.throw(
 				_(
 					"Consumed Stock Items, Consumed Asset Items or Consumed Service Items is mandatory for Capitalization"
@@ -430,11 +455,15 @@ class AssetCapitalization(StockController):
 		self.get_gl_entries_for_consumed_asset_items(gl_entries, target_account, target_against, precision)
 		self.get_gl_entries_for_consumed_service_items(gl_entries, target_account, target_against, precision)
 
+<<<<<<< HEAD
 		composite_component_value = self.get_composite_component_value()
 
 		self.get_gl_entries_for_target_item(
 			gl_entries, target_account, target_against, precision, composite_component_value
 		)
+=======
+		self.get_gl_entries_for_target_item(gl_entries, target_account, target_against, precision)
+>>>>>>> version-15
 
 		return gl_entries
 
@@ -486,6 +515,7 @@ class AssetCapitalization(StockController):
 		for item in self.asset_items:
 			asset = frappe.get_doc("Asset", item.asset)
 
+<<<<<<< HEAD
 			if not asset.is_composite_component:
 				if asset.calculate_depreciation:
 					notes = _(
@@ -496,6 +526,17 @@ class AssetCapitalization(StockController):
 					)
 					depreciate_asset(asset, self.posting_date, notes)
 					asset.reload()
+=======
+			if asset.calculate_depreciation:
+				notes = _(
+					"This schedule was created when Asset {0} was consumed through Asset Capitalization {1}."
+				).format(
+					get_link_to_form(asset.doctype, asset.name),
+					get_link_to_form(self.doctype, self.get("name")),
+				)
+				depreciate_asset(asset, self.posting_date, notes)
+				asset.reload()
+>>>>>>> version-15
 
 				fixed_asset_gl_entries = get_gl_entries_on_asset_disposal(
 					asset,
@@ -536,6 +577,7 @@ class AssetCapitalization(StockController):
 				)
 			)
 
+<<<<<<< HEAD
 	def get_composite_component_value(self):
 		composite_component_value = 0
 		for item in self.asset_items:
@@ -565,8 +607,70 @@ class AssetCapitalization(StockController):
 				)
 
 	def update_target_asset(self):
+=======
+	def get_gl_entries_for_target_item(self, gl_entries, target_account, target_against, precision):
+		if self.target_is_fixed_asset:
+			# Capitalization
+			gl_entries.append(
+				self.get_gl_dict(
+					{
+						"account": target_account,
+						"against": ", ".join(target_against),
+						"remarks": self.get("remarks") or _("Accounting Entry for Asset"),
+						"debit": flt(self.total_value, precision),
+						"cost_center": self.get("cost_center"),
+					},
+					item=self,
+				)
+			)
+
+	def create_target_asset(self):
+		if self.capitalization_method != "Create a new composite asset":
+			return
+
+		total_target_asset_value = flt(self.total_value, self.precision("total_value"))
+
+		asset_doc = frappe.new_doc("Asset")
+		asset_doc.company = self.company
+		asset_doc.item_code = self.target_item_code
+		asset_doc.is_composite_asset = 1
+		asset_doc.location = self.target_asset_location
+		asset_doc.available_for_use_date = self.posting_date
+		asset_doc.purchase_date = self.posting_date
+		asset_doc.gross_purchase_amount = total_target_asset_value
+		asset_doc.purchase_amount = total_target_asset_value
+		asset_doc.flags.ignore_validate = True
+		asset_doc.flags.asset_created_via_asset_capitalization = True
+		asset_doc.insert()
+
+		self.target_asset = asset_doc.name
+
+		self.target_fixed_asset_account = get_asset_category_account(
+			"fixed_asset_account", item=self.target_item_code, company=asset_doc.company
+		)
+		asset_doc.set_status("Work In Progress")
+
+		add_asset_activity(
+			asset_doc.name,
+			_("Asset created after Asset Capitalization {0} was submitted").format(
+				get_link_to_form("Asset Capitalization", self.name)
+			),
+		)
+
+		frappe.msgprint(
+			_("Asset {0} has been created. Please set the depreciation details if any and submit it.").format(
+				get_link_to_form("Asset", asset_doc.name)
+			)
+		)
+
+	def update_target_asset(self):
+		if self.capitalization_method != "Choose a WIP composite asset":
+			return
+
+>>>>>>> version-15
 		total_target_asset_value = flt(self.total_value, self.precision("total_value"))
 		asset_doc = frappe.get_doc("Asset", self.target_asset)
+<<<<<<< HEAD
 
 		if self.docstatus == 2:
 			gross_purchase_amount = asset_doc.gross_purchase_amount - total_target_asset_value
@@ -578,6 +682,13 @@ class AssetCapitalization(StockController):
 
 		asset_doc.db_set("gross_purchase_amount", gross_purchase_amount)
 		asset_doc.db_set("purchase_amount", purchase_amount)
+=======
+		asset_doc.gross_purchase_amount += total_target_asset_value
+		asset_doc.purchase_amount += total_target_asset_value
+		asset_doc.set_status("Work In Progress")
+		asset_doc.flags.ignore_validate = True
+		asset_doc.save()
+>>>>>>> version-15
 
 		frappe.msgprint(
 			_("Asset {0} has been updated. Please set the depreciation details if any and submit it.").format(
@@ -703,10 +814,17 @@ def get_consumed_stock_item_details(ctx: ItemDetailsCtx):
 	out.warehouse = get_item_warehouse_(ctx, item, overwrite_warehouse=True) if item else None
 
 	# Cost Center
+<<<<<<< HEAD
 	item_defaults = get_item_defaults(item.name, ctx.company)
 	item_group_defaults = get_item_group_defaults(item.name, ctx.company)
 	brand_defaults = get_brand_defaults(item.name, ctx.company)
 	out.cost_center = get_default_cost_center(ctx, item_defaults, item_group_defaults, brand_defaults)
+=======
+	item_defaults = get_item_defaults(item.name, args.company)
+	item_group_defaults = get_item_group_defaults(item.name, args.company)
+	brand_defaults = get_brand_defaults(item.name, args.company)
+	out.cost_center = get_default_cost_center(args, item_defaults, item_group_defaults, brand_defaults)
+>>>>>>> version-15
 
 	if ctx.item_code and out.warehouse:
 		incoming_rate_args = frappe._dict(
@@ -786,10 +904,17 @@ def get_consumed_asset_details(ctx):
 	# Cost Center
 	if asset_details.item_code:
 		item = frappe.get_cached_doc("Item", asset_details.item_code)
+<<<<<<< HEAD
 		item_defaults = get_item_defaults(item.name, ctx.company)
 		item_group_defaults = get_item_group_defaults(item.name, ctx.company)
 		brand_defaults = get_brand_defaults(item.name, ctx.company)
 		out.cost_center = get_default_cost_center(ctx, item_defaults, item_group_defaults, brand_defaults)
+=======
+		item_defaults = get_item_defaults(item.name, args.company)
+		item_group_defaults = get_item_group_defaults(item.name, args.company)
+		brand_defaults = get_brand_defaults(item.name, args.company)
+		out.cost_center = get_default_cost_center(args, item_defaults, item_group_defaults, brand_defaults)
+>>>>>>> version-15
 	return out
 
 
@@ -810,8 +935,15 @@ def get_service_item_details(ctx):
 	item_group_defaults = get_item_group_defaults(item.name, ctx.company)
 	brand_defaults = get_brand_defaults(item.name, ctx.company)
 
+<<<<<<< HEAD
 	out.expense_account = get_default_expense_account(ctx, item_defaults, item_group_defaults, brand_defaults)
 	out.cost_center = get_default_cost_center(ctx, item_defaults, item_group_defaults, brand_defaults)
+=======
+	out.expense_account = get_default_expense_account(
+		args, item_defaults, item_group_defaults, brand_defaults
+	)
+	out.cost_center = get_default_cost_center(args, item_defaults, item_group_defaults, brand_defaults)
+>>>>>>> version-15
 
 	return out
 

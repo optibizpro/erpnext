@@ -78,7 +78,11 @@ class PurchaseInvoice(BuyingController):
 		)
 
 		additional_discount_percentage: DF.Float
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		advance_tax: DF.Table[AdvanceTax]
 		advances: DF.Table[PurchaseInvoiceAdvance]
 		against_expense_account: DF.SmallText | None
@@ -103,10 +107,16 @@ class PurchaseInvoice(BuyingController):
 		bill_date: DF.Date | None
 		bill_no: DF.Data | None
 		billing_address: DF.Link | None
+<<<<<<< HEAD
 		billing_address_display: DF.TextEditor | None
 		buying_price_list: DF.Link | None
 		cash_bank_account: DF.Link | None
 		claimed_landed_cost_amount: DF.Currency
+=======
+		billing_address_display: DF.SmallText | None
+		buying_price_list: DF.Link | None
+		cash_bank_account: DF.Link | None
+>>>>>>> version-15
 		clearance_date: DF.Date | None
 		company: DF.Link | None
 		contact_display: DF.SmallText | None
@@ -168,12 +178,19 @@ class PurchaseInvoice(BuyingController):
 		rounding_adjustment: DF.Currency
 		scan_barcode: DF.Data | None
 		select_print_heading: DF.Link | None
+<<<<<<< HEAD
 		sender: DF.Data | None
+=======
+>>>>>>> version-15
 		set_from_warehouse: DF.Link | None
 		set_posting_time: DF.Check
 		set_warehouse: DF.Link | None
 		shipping_address: DF.Link | None
+<<<<<<< HEAD
 		shipping_address_display: DF.TextEditor | None
+=======
+		shipping_address_display: DF.SmallText | None
+>>>>>>> version-15
 		shipping_rule: DF.Link | None
 		status: DF.Literal[
 			"",
@@ -192,7 +209,10 @@ class PurchaseInvoice(BuyingController):
 		supplied_items: DF.Table[PurchaseReceiptItemSupplied]
 		supplier: DF.Link
 		supplier_address: DF.Link | None
+<<<<<<< HEAD
 		supplier_group: DF.Link | None
+=======
+>>>>>>> version-15
 		supplier_name: DF.Data | None
 		supplier_warehouse: DF.Link | None
 		tax_category: DF.Link | None
@@ -615,7 +635,11 @@ class PurchaseInvoice(BuyingController):
 		frappe.db.set_value(self.doctype, self.name, "against_expense_account", self.against_expense_account)
 
 	def po_required(self):
+<<<<<<< HEAD
 		if frappe.db.get_single_value("Buying Settings", "po_required") == "Yes":
+=======
+		if frappe.db.get_value("Buying Settings", None, "po_required") == "Yes":
+>>>>>>> version-15
 			if frappe.get_value(
 				"Supplier", self.supplier, "allow_purchase_invoice_creation_without_purchase_order"
 			):
@@ -636,7 +660,11 @@ class PurchaseInvoice(BuyingController):
 
 	def pr_required(self):
 		stock_items = self.get_stock_items()
+<<<<<<< HEAD
 		if frappe.db.get_single_value("Buying Settings", "pr_required") == "Yes":
+=======
+		if frappe.db.get_value("Buying Settings", None, "pr_required") == "Yes":
+>>>>>>> version-15
 			if frappe.get_value(
 				"Supplier", self.supplier, "allow_purchase_invoice_creation_without_purchase_receipt"
 			):
@@ -1198,7 +1226,11 @@ class PurchaseInvoice(BuyingController):
 						(item.purchase_receipt, valuation_tax_accounts),
 					)
 
+<<<<<<< HEAD
 					(
+=======
+					stock_rbnb = (
+>>>>>>> version-15
 						self.get_company_default("asset_received_but_not_billed")
 						if item.is_fixed_asset
 						else self.stock_received_but_not_billed
@@ -1208,7 +1240,7 @@ class PurchaseInvoice(BuyingController):
 						gl_entries.append(
 							self.get_gl_dict(
 								{
-									"account": self.stock_received_but_not_billed,
+									"account": stock_rbnb,
 									"against": self.supplier,
 									"debit": flt(item.item_tax_amount, item.precision("item_tax_amount")),
 									"debit_in_transaction_currency": flt(
@@ -1726,7 +1758,11 @@ class PurchaseInvoice(BuyingController):
 			res = frappe.qb.from_(pj).select(pj.total_purchase_cost).where(pj.name == proj).for_update().run()
 			current_purchase_cost = res and res[0][0] or 0
 			# frappe.db.set_value("Project", proj, "total_purchase_cost", current_purchase_cost + value)
+<<<<<<< HEAD
 			project_doc = frappe.get_lazy_doc("Project", proj)
+=======
+			project_doc = frappe.get_doc("Project", proj)
+>>>>>>> version-15
 			project_doc.total_purchase_cost = current_purchase_cost + value
 			project_doc.calculate_gross_margin()
 			project_doc.db_update()

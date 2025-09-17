@@ -111,18 +111,24 @@ frappe.query_reports["Trial Balance"] = {
 			fieldtype: "Check",
 			default: 1,
 		},
+<<<<<<< HEAD
 		{
 			fieldname: "show_group_accounts",
 			label: __("Show Group Accounts"),
 			fieldtype: "Check",
 			default: 1,
 		},
+=======
+>>>>>>> version-15
 	],
 	formatter: erpnext.financial_statements.formatter,
 	tree: true,
 	name_field: "account",
 	parent_field: "parent_account",
+<<<<<<< HEAD
 	export_hidden_cols: true,
+=======
+>>>>>>> version-15
 	initial_depth: 3,
 };
 

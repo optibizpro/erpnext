@@ -32,6 +32,12 @@ erpnext.buying = {
 						},
 					};
 				});
+<<<<<<< HEAD
+=======
+
+				if (this.frm.doc.__islocal
+					&& frappe.meta.has_field(this.frm.doc.doctype, "disable_rounded_total")) {
+>>>>>>> version-15
 
 				if (
 					this.frm.doc.__islocal &&
@@ -43,6 +49,7 @@ erpnext.buying = {
 				}
 
 				// no idea where me is coming from
+<<<<<<< HEAD
 				if (this.frm.get_field("shipping_address")) {
 					this.frm.set_query("shipping_address", () => {
 						if (this.frm.doc.customer) {
@@ -55,6 +62,21 @@ erpnext.buying = {
 				}
 
 				if (this.frm.get_field("dispatch_address")) {
+=======
+				if(this.frm.get_field('shipping_address')) {
+					this.frm.set_query("shipping_address", () => {
+						if(this.frm.doc.customer) {
+							return {
+								query: 'frappe.contacts.doctype.address.address.address_query',
+								filters: { link_doctype: 'Customer', link_name: this.frm.doc.customer }
+							};
+						} else
+							return erpnext.queries.company_address_query(this.frm.doc)
+					});
+				}
+
+				if(this.frm.get_field('dispatch_address')) {
+>>>>>>> version-15
 					this.frm.set_query("dispatch_address", () => {
 						return erpnext.queries.address_query(this.frm.doc);
 					});
@@ -87,7 +109,11 @@ erpnext.buying = {
 				me.frm.set_query("billing_address", erpnext.queries.company_address_query);
 				erpnext.accounts.dimensions.setup_dimension_filters(me.frm, me.frm.doctype);
 
+<<<<<<< HEAD
 				this.frm.set_query("item_code", "items", function () {
+=======
+				this.frm.set_query("item_code", "items", function() {
+>>>>>>> version-15
 					if (me.frm.doc.is_subcontracted) {
 						var filters = { supplier: me.frm.doc.supplier };
 						if (me.frm.doc.is_old_subcontracting_flow) {
@@ -143,12 +169,18 @@ erpnext.buying = {
 			}
 
 			toggle_subcontracting_fields() {
+<<<<<<< HEAD
 				if (["Purchase Receipt", "Purchase Invoice"].includes(this.frm.doc.doctype)) {
 					this.frm.fields_dict.supplied_items.grid.update_docfield_property(
 						"consumed_qty",
 						"read_only",
 						this.frm.doc.__onload && this.frm.doc.__onload.backflush_based_on === "BOM"
 					);
+=======
+				if (['Purchase Receipt', 'Purchase Invoice'].includes(this.frm.doc.doctype)) {
+					this.frm.fields_dict.supplied_items.grid.update_docfield_property('consumed_qty',
+						'read_only', this.frm.doc.__onload && this.frm.doc.__onload.backflush_based_on === 'BOM');
+>>>>>>> version-15
 
 					this.frm.set_df_property("supplied_items", "cannot_add_rows", 1);
 					this.frm.set_df_property("supplied_items", "cannot_delete_rows", 1);
@@ -170,17 +202,30 @@ erpnext.buying = {
 					method: "erpnext.setup.doctype.company.company.get_billing_shipping_address",
 					args: {
 						name: this.frm.doc.company,
+<<<<<<< HEAD
 						billing_address: this.frm.doc.billing_address,
 						shipping_address: this.frm.doc.shipping_address,
+=======
+						billing_address:this.frm.doc.billing_address,
+						shipping_address: this.frm.doc.shipping_address
+>>>>>>> version-15
 					},
 					callback: (r) => {
 						this.frm.set_value("billing_address", r.message.primary_address || "");
 
+<<<<<<< HEAD
 						if (!frappe.meta.has_field(this.frm.doc.doctype, "shipping_address")) return;
 						this.frm.set_value("shipping_address", r.message.shipping_address || "");
 					},
 				});
 				erpnext.utils.set_letter_head(this.frm);
+=======
+						if(!frappe.meta.has_field(this.frm.doc.doctype, "shipping_address")) return;
+						this.frm.set_value("shipping_address", r.message.shipping_address || "");
+					},
+				});
+				erpnext.utils.set_letter_head(this.frm)
+>>>>>>> version-15
 			}
 
 			supplier_address() {
@@ -210,11 +255,16 @@ erpnext.buying = {
 			}
 
 			qty(doc, cdt, cdn) {
+<<<<<<< HEAD
 				if (
 					doc.doctype == "Purchase Receipt" ||
 					(doc.doctype == "Purchase Invoice" && doc.update_stock)
 				) {
 					this.calculate_received_qty(doc, cdt, cdn);
+=======
+				if ((doc.doctype == "Purchase Receipt") || (doc.doctype == "Purchase Invoice" && doc.update_stock)) {
+					this.calculate_received_qty(doc, cdt, cdn)
+>>>>>>> version-15
 				}
 				super.qty(doc, cdt, cdn);
 			}
@@ -345,6 +395,12 @@ erpnext.buying = {
 				);
 			}
 
+			dispatch_address(){
+				var me = this;
+				erpnext.utils.get_address_display(this.frm, "dispatch_address",
+					"dispatch_address_display", true);
+			}
+
 			billing_address() {
 				erpnext.utils.get_address_display(
 					this.frm,
@@ -434,6 +490,7 @@ erpnext.buying = {
 				let me = this;
 				let fields = ["has_batch_no", "has_serial_no"];
 
+<<<<<<< HEAD
 				frappe.db.get_value("Item", item.item_code, fields).then((r) => {
 					if (r.message && (r.message.has_batch_no || r.message.has_serial_no)) {
 						fields.forEach((field) => {
@@ -470,6 +527,42 @@ erpnext.buying = {
 						});
 					}
 				});
+=======
+				frappe.db.get_value("Item", item.item_code, fields)
+					.then((r) => {
+						if (r.message && (r.message.has_batch_no || r.message.has_serial_no)) {
+							fields.forEach((field) => {
+								item[field] = r.message[field];
+							});
+
+							item.type_of_transaction = item.qty > 0 ? "Inward" : "Outward";
+							item.is_rejected = false;
+
+							new erpnext.SerialBatchPackageSelector(
+								me.frm, item, (r) => {
+									if (r) {
+										let qty = Math.abs(r.total_qty);
+										if (doc.is_return) {
+											qty = qty * -1;
+										}
+
+										let update_values = {
+											"serial_and_batch_bundle": r.name,
+											"use_serial_batch_fields": 0,
+											"qty": qty / flt(item.conversion_factor || 1, precision("conversion_factor", item))
+										}
+
+										if (r.warehouse) {
+											update_values["warehouse"] = r.warehouse;
+										}
+
+										frappe.model.set_value(item.doctype, item.name, update_values);
+									}
+								}
+							);
+						}
+					});
+>>>>>>> version-15
 			}
 
 			add_serial_batch_for_rejected_qty(doc, cdt, cdn) {
@@ -477,6 +570,7 @@ erpnext.buying = {
 				let me = this;
 				let fields = ["has_batch_no", "has_serial_no"];
 
+<<<<<<< HEAD
 				frappe.db.get_value("Item", item.item_code, fields).then((r) => {
 					if (r.message && (r.message.has_batch_no || r.message.has_serial_no)) {
 						fields.forEach((field) => {
@@ -513,6 +607,42 @@ erpnext.buying = {
 						});
 					}
 				});
+=======
+				frappe.db.get_value("Item", item.item_code, fields)
+					.then((r) => {
+						if (r.message && (r.message.has_batch_no || r.message.has_serial_no)) {
+							fields.forEach((field) => {
+								item[field] = r.message[field];
+							});
+
+							item.type_of_transaction = !doc.is_return > 0 ? "Inward" : "Outward";
+							item.is_rejected = true;
+
+							new erpnext.SerialBatchPackageSelector(
+								me.frm, item, (r) => {
+									if (r) {
+										let qty = Math.abs(r.total_qty);
+										if (doc.is_return) {
+											qty = qty * -1;
+										}
+
+										let update_values = {
+											"rejected_serial_and_batch_bundle": r.name,
+											"use_serial_batch_fields": 0,
+											"rejected_qty": qty / flt(item.conversion_factor || 1, precision("conversion_factor", item))
+										}
+
+										if (r.warehouse) {
+											update_values["rejected_warehouse"] = r.warehouse;
+										}
+
+										frappe.model.set_value(item.doctype, item.name, update_values);
+									}
+								}
+							);
+						}
+					});
+>>>>>>> version-15
 			}
 		};
 	},
@@ -638,7 +768,11 @@ erpnext.buying.get_items_from_product_bundle = function (frm) {
 						is_subcontracted: frm.doc.is_subcontracted,
 						transaction_date: frm.doc.transaction_date || frm.doc.posting_date,
 						ignore_pricing_rule: frm.doc.ignore_pricing_rule,
+<<<<<<< HEAD
 						doctype: frm.doc.doctype,
+=======
+						doctype: frm.doc.doctype
+>>>>>>> version-15
 					},
 				},
 				freeze: true,

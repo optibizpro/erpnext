@@ -1018,8 +1018,12 @@
   {
    "fieldname": "serial_no",
    "fieldtype": "Text",
+<<<<<<< HEAD
    "label": "Serial No",
    "no_copy": 1
+=======
+   "label": "Serial No"
+>>>>>>> version-15
   },
   {
    "fieldname": "rejected_serial_no",
@@ -1148,7 +1152,11 @@
  "idx": 1,
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-03-07 10:25:15.554985",
+=======
+ "modified": "2025-03-12 17:10:43.780622",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Purchase Receipt Item",

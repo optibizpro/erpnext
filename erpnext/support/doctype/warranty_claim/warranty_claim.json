@@ -379,7 +379,11 @@
  "icon": "fa fa-bug",
  "idx": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-03-27 13:10:59.601423",
+=======
+ "modified": "2023-11-28 17:30:35.676410",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Support",
  "name": "Warranty Claim",

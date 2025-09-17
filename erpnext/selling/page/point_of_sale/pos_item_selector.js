@@ -34,9 +34,12 @@ erpnext.PointOfSale.ItemSelector = class {
 
 		this.$component = this.wrapper.find(".items-selector");
 		this.$items_container = this.$component.find(".items-container");
+<<<<<<< HEAD
 
 		const show_hide_images = this.hide_images ? "hide-item-image" : "show-item-image";
 		this.$items_container.addClass(show_hide_images);
+=======
+>>>>>>> version-15
 	}
 
 	async load_items_data() {
@@ -76,10 +79,13 @@ erpnext.PointOfSale.ItemSelector = class {
 	render_item_list(items) {
 		this.$items_container.html("");
 
+<<<<<<< HEAD
 		if (this.hide_images) {
 			this.$items_container.append(this.render_item_list_column_header());
 		}
 
+=======
+>>>>>>> version-15
 		items.forEach((item) => {
 			const item_html = this.get_item_html(item);
 			this.$items_container.append(item_html);
@@ -121,7 +127,11 @@ erpnext.PointOfSale.ItemSelector = class {
 				return `<div class="item-qty-pill">
 							<span class="indicator-pill whitespace-nowrap ${indicator_color}">${qty_to_display}</span>
 						</div>
+<<<<<<< HEAD
 						<div class="item-display">
+=======
+						<div class="flex items-center justify-center border-b-grey text-6xl text-grey-100" style="height:8rem; min-height:8rem">
+>>>>>>> version-15
 							<img
 								onerror="cur_pos.item_selector.handle_broken_image(this)"
 								class="item-img" src="${item_image}"
@@ -215,7 +225,11 @@ erpnext.PointOfSale.ItemSelector = class {
 
 	attach_clear_btn() {
 		this.search_field.$wrapper.find(".control-input").append(
+<<<<<<< HEAD
 			`<span class="link-btn">
+=======
+			`<span class="link-btn" style="top: 2px;">
+>>>>>>> version-15
 				<a class="btn-open no-decoration" title="${__("Clear")}">
 					${frappe.utils.icon("close", "sm")}
 				</a>
@@ -398,6 +412,31 @@ erpnext.PointOfSale.ItemSelector = class {
 	add_filtered_item_to_cart() {
 		this.$items_container.find(".item-wrapper").click();
 		this.set_search_value("");
+<<<<<<< HEAD
+=======
+	}
+
+	resize_selector(minimize) {
+		minimize
+			? this.$component
+					.find(".filter-section")
+					.css("grid-template-columns", "repeat(1, minmax(0, 1fr))")
+			: this.$component
+					.find(".filter-section")
+					.css("grid-template-columns", "repeat(12, minmax(0, 1fr))");
+
+		minimize
+			? this.$component.find(".search-field").css("margin", "var(--margin-sm) 0px")
+			: this.$component.find(".search-field").css("margin", "0px var(--margin-sm)");
+
+		minimize
+			? this.$component.css("grid-column", "span 2 / span 2")
+			: this.$component.css("grid-column", "span 6 / span 6");
+
+		minimize
+			? this.$items_container.css("grid-template-columns", "repeat(1, minmax(0, 1fr))")
+			: this.$items_container.css("grid-template-columns", "repeat(4, minmax(0, 1fr))");
+>>>>>>> version-15
 	}
 
 	toggle_component(show) {

@@ -14,11 +14,16 @@ class UOM(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+<<<<<<< HEAD
 		common_code: DF.Data | None
 		description: DF.SmallText | None
 		enabled: DF.Check
 		must_be_whole_number: DF.Check
 		symbol: DF.Data | None
+=======
+		enabled: DF.Check
+		must_be_whole_number: DF.Check
+>>>>>>> version-15
 		uom_name: DF.Data
 	# end: auto-generated types
 

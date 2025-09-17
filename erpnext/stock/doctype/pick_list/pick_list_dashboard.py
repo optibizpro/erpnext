@@ -3,6 +3,10 @@ def get_data():
 		"fieldname": "pick_list",
 		"non_standard_fieldnames": {
 			"Stock Reservation Entry": "from_voucher_no",
+<<<<<<< HEAD
+=======
+			"Delivery Note": "against_pick_list",
+>>>>>>> version-15
 		},
 		"internal_links": {
 			"Sales Order": ["locations", "sales_order"],

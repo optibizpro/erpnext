@@ -9,13 +9,19 @@
  "engine": "InnoDB",
  "field_order": [
   "dashboard_tab",
+<<<<<<< HEAD
   "section_break_mqqv",
+=======
+>>>>>>> version-15
   "workstation_dashboard",
   "details_tab",
   "workstation_name",
   "workstation_type",
   "plant_floor",
+<<<<<<< HEAD
   "disabled",
+=======
+>>>>>>> version-15
   "column_break_3",
   "production_capacity",
   "warehouse",
@@ -66,6 +72,53 @@
    "oldfieldtype": "Section Break"
   },
   {
+<<<<<<< HEAD
+=======
+   "bold": 1,
+   "description": "per hour",
+   "fieldname": "hour_rate_electricity",
+   "fieldtype": "Currency",
+   "label": "Electricity Cost",
+   "non_negative": 1,
+   "oldfieldname": "hour_rate_electricity",
+   "oldfieldtype": "Currency"
+  },
+  {
+   "bold": 1,
+   "description": "per hour",
+   "fieldname": "hour_rate_consumable",
+   "fieldtype": "Currency",
+   "label": "Consumable Cost",
+   "non_negative": 1,
+   "oldfieldname": "hour_rate_consumable",
+   "oldfieldtype": "Currency"
+  },
+  {
+   "fieldname": "column_break_11",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "description": "per hour",
+   "fieldname": "hour_rate_rent",
+   "fieldtype": "Currency",
+   "label": "Rent Cost",
+   "non_negative": 1,
+   "oldfieldname": "hour_rate_rent",
+   "oldfieldtype": "Currency"
+  },
+  {
+   "bold": 1,
+   "description": "Wages per hour",
+   "fieldname": "hour_rate_labour",
+   "fieldtype": "Currency",
+   "label": "Wages",
+   "non_negative": 1,
+   "oldfieldname": "hour_rate_labour",
+   "oldfieldtype": "Currency"
+  },
+  {
+>>>>>>> version-15
    "description": "per hour",
    "fieldname": "hour_rate",
    "fieldtype": "Currency",
@@ -194,6 +247,7 @@
    "fieldname": "workstation_dashboard",
    "fieldtype": "HTML",
    "label": "Workstation Dashboard"
+<<<<<<< HEAD
   },
   {
    "fieldname": "section_break_mqqv",
@@ -216,6 +270,8 @@
    "fieldtype": "Table",
    "label": "Operating Components Cost",
    "options": "Workstation Cost"
+=======
+>>>>>>> version-15
   }
  ],
  "hide_toolbar": 1,
@@ -223,7 +279,11 @@
  "idx": 1,
  "image_field": "on_status_image",
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-19 12:07:05.374386",
+=======
+ "modified": "2025-07-13 16:02:13.615001",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "Workstation",

@@ -35,10 +35,17 @@ class SubcontractingOrder(SubcontractingController):
 		)
 
 		additional_costs: DF.Table[LandedCostTaxesandCharges]
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
 		amended_from: DF.Link | None
 		billing_address: DF.Link | None
 		billing_address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+		amended_from: DF.Link | None
+		billing_address: DF.Link | None
+		billing_address_display: DF.SmallText | None
+>>>>>>> version-15
 		company: DF.Link
 		contact_display: DF.SmallText | None
 		contact_email: DF.SmallText | None
@@ -58,7 +65,11 @@ class SubcontractingOrder(SubcontractingController):
 		set_reserve_warehouse: DF.Link | None
 		set_warehouse: DF.Link | None
 		shipping_address: DF.Link | None
+<<<<<<< HEAD
 		shipping_address_display: DF.TextEditor | None
+=======
+		shipping_address_display: DF.SmallText | None
+>>>>>>> version-15
 		status: DF.Literal[
 			"Draft",
 			"Open",
@@ -268,7 +279,11 @@ class SubcontractingOrder(SubcontractingController):
 				bom = (
 					frappe.db.get_value(
 						"Subcontracting BOM",
+<<<<<<< HEAD
 						{"finished_good": item.name, "is_active": 1},
+=======
+						{"finished_good": item.item_code, "is_active": 1},
+>>>>>>> version-15
 						"finished_good_bom",
 					)
 					or item.default_bom

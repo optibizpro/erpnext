@@ -17,8 +17,13 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 			frappe.model.round_floats_in(item, ["rate", "price_list_rate"]);
 
+<<<<<<< HEAD
 			if (item.price_list_rate && !item.blanket_order_rate) {
 				if (item.rate > item.price_list_rate && has_margin_field) {
+=======
+			if(item.price_list_rate && !item.blanket_order_rate) {
+				if(item.rate > item.price_list_rate && has_margin_field) {
+>>>>>>> version-15
 					// if rate is greater than price_list_rate, set margin
 					// or set discount
 					item.discount_percentage = 0;
@@ -54,7 +59,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				frappe.call({
 					method: "erpnext.stock.get_item_details.get_item_tax_template",
 					args: {
+<<<<<<< HEAD
 						ctx: {
+=======
+						args: {
+>>>>>>> version-15
 							item_code: item.item_code,
 							company: frm.doc.company,
 							base_net_rate: item.base_net_rate,
@@ -63,12 +72,21 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 							posting_date: frm.doc.posting_date,
 							bill_date: frm.doc.bill_date,
 							transaction_date: frm.doc.transaction_date,
+<<<<<<< HEAD
 						},
 					},
 					callback: function (r) {
 						const item_tax_template = r.message;
 						frappe.model.set_value(cdt, cdn, "item_tax_template", item_tax_template);
 					},
+=======
+						}
+					},
+					callback: function(r) {
+						const item_tax_template = r.message;
+						frappe.model.set_value(cdt, cdn, 'item_tax_template', item_tax_template);
+					}
+>>>>>>> version-15
 				});
 			}
 		});
@@ -146,16 +164,27 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 					item.from_warehouse = frm.doc.set_from_warehouse;
 				}
 
+<<<<<<< HEAD
 				if (
 					item.docstatus === 0 &&
 					frappe.meta.has_field(item.doctype, "use_serial_batch_fields") &&
 					cint(frappe.user_defaults?.use_serial_batch_fields) === 1
+=======
+				if (item.docstatus === 0
+					&& frappe.meta.has_field(item.doctype, "use_serial_batch_fields")
+					&& cint(frappe.user_defaults?.use_serial_batch_fields) === 1
+>>>>>>> version-15
 				) {
 					frappe.model.set_value(item.doctype, item.name, "use_serial_batch_fields", 1);
 				}
 
+<<<<<<< HEAD
 				erpnext.accounts.dimensions.copy_dimension_from_first_row(frm, cdt, cdn, "items");
 			},
+=======
+				erpnext.accounts.dimensions.copy_dimension_from_first_row(frm, cdt, cdn, 'items');
+			}
+>>>>>>> version-15
 		});
 
 		if (this.frm.fields_dict["items"].grid.get_field("serial_and_batch_bundle")) {
@@ -163,11 +192,66 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				let item_row = locals[cdt][cdn];
 				return {
 					filters: {
+<<<<<<< HEAD
 						item_code: item_row.item_code,
 						voucher_type: doc.doctype,
 						voucher_no: ["in", [doc.name, ""]],
 						is_cancelled: 0,
 					},
+=======
+						'item_code': item_row.item_code,
+						'voucher_type': doc.doctype,
+						'voucher_no': ["in", [doc.name, ""]],
+						'is_cancelled': 0,
+					}
+				}
+			});
+		}
+
+		if(this.frm.fields_dict['items'].grid.get_field('batch_no')) {
+			this.frm.set_query('batch_no', 'items', function(doc, cdt, cdn) {
+				return me.set_query_for_batch(doc, cdt, cdn);
+			});
+		}
+
+		if (this.frm.fields_dict["items"].grid.get_field("uom")) {
+			this.frm.set_query("uom", "items", function(doc, cdt, cdn) {
+				let row = locals[cdt][cdn];
+
+				return {
+					query: "erpnext.controllers.queries.get_item_uom_query",
+					filters: {
+						"item_code": row.item_code
+					}
+				};
+			});
+		}
+
+		if(
+			this.frm.docstatus < 2
+			&& this.frm.fields_dict["payment_terms_template"]
+			&& this.frm.fields_dict["payment_schedule"]
+			&& this.frm.doc.payment_terms_template
+			&& !this.frm.doc.payment_schedule.length
+		){
+			this.frm.trigger("payment_terms_template");
+		}
+
+		if(this.frm.fields_dict["taxes"]) {
+			this["taxes_remove"] = this.calculate_taxes_and_totals;
+		}
+
+		if(this.frm.fields_dict["items"]) {
+			this["items_remove"] = this.process_item_removal;
+		}
+
+		if(this.frm.fields_dict["recurring_print_format"]) {
+			this.frm.set_query("recurring_print_format", function(doc) {
+				return{
+					filters: [
+						['Print Format', 'doc_type', '=', cur_frm.doctype],
+					]
+>>>>>>> version-15
 				};
 			});
 		}
@@ -264,7 +348,9 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				};
 			});
 		}
+	}
 
+<<<<<<< HEAD
 		if (this.frm.fields_dict.taxes_and_charges) {
 			this.frm.set_query("taxes_and_charges", function () {
 				return {
@@ -277,6 +363,8 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		}
 	}
 
+=======
+>>>>>>> version-15
 	use_serial_batch_fields(frm, cdt, cdn) {
 		const item = locals[cdt][cdn];
 		if (!item.use_serial_batch_fields) {
@@ -288,6 +376,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 	set_fields_onload_for_line_item() {
 		if (this.frm.is_new() && this.frm.doc?.items) {
+<<<<<<< HEAD
 			this.frm.doc.items.forEach((item) => {
 				if (
 					item.docstatus === 0 &&
@@ -297,18 +386,36 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 					frappe.model.set_value(item.doctype, item.name, "use_serial_batch_fields", 1);
 				}
 			});
+=======
+			this.frm.doc.items.forEach(item => {
+				if (item.docstatus === 0
+					&& frappe.meta.has_field(item.doctype, "use_serial_batch_fields")
+					&& cint(frappe.user_defaults?.use_serial_batch_fields) === 1
+				) {
+					frappe.model.set_value(item.doctype, item.name, "use_serial_batch_fields", 1);
+				}
+			})
+>>>>>>> version-15
 		}
 	}
 
 	toggle_enable_for_stock_uom(field) {
 		frappe.call({
+<<<<<<< HEAD
 			method: "erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing",
+=======
+			method: 'erpnext.stock.doctype.stock_settings.stock_settings.get_enable_stock_uom_editing',
+>>>>>>> version-15
 			callback: (r) => {
 				if (r.message) {
 					var value = r.message[field];
 					this.frm.fields_dict["items"].grid.toggle_enable("stock_qty", value);
 				}
+<<<<<<< HEAD
 			},
+=======
+			}
+>>>>>>> version-15
 		});
 	}
 
@@ -347,6 +454,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	}
 
 	setup_quality_inspection() {
+<<<<<<< HEAD
 		if (
 			![
 				"Delivery Note",
@@ -356,12 +464,16 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				"Subcontracting Receipt",
 			].includes(this.frm.doc.doctype)
 		) {
+=======
+		if(!["Delivery Note", "Sales Invoice", "Purchase Receipt", "Purchase Invoice", "Subcontracting Receipt"].includes(this.frm.doc.doctype)) {
+>>>>>>> version-15
 			return;
 		}
 
 		let show_qc_button = true;
 		if (["Sales Invoice", "Purchase Invoice"].includes(this.frm.doc.doctype)) {
 			show_qc_button = this.frm.doc.update_stock;
+<<<<<<< HEAD
 		}
 
 		const me = this;
@@ -385,11 +497,28 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		)
 			? "Incoming"
 			: "Outgoing";
+=======
+		}
+
+		const me = this;
+		if (!this.frm.is_new()
+			&& (this.frm.doc.docstatus === 0 || this.frm.doc.__onload?.allow_to_make_qc_after_submission)
+			&& frappe.model.can_create("Quality Inspection")
+			&& show_qc_button) {
+			this.frm.add_custom_button(__("Quality Inspection(s)"), () => {
+				me.make_quality_inspection();
+			}, __("Create"));
+		}
+
+		const inspection_type = ["Purchase Receipt", "Purchase Invoice", "Subcontracting Receipt"].includes(this.frm.doc.doctype)
+			? "Incoming" : "Outgoing";
+>>>>>>> version-15
 
 		let quality_inspection_field = this.frm.get_docfield("items", "quality_inspection");
 		quality_inspection_field.get_route_options_for_new_doc = function (row) {
 			if (me.frm.is_new()) return {};
 			return {
+<<<<<<< HEAD
 				inspection_type: inspection_type,
 				reference_type: me.frm.doc.doctype,
 				reference_name: me.frm.doc.name,
@@ -400,6 +529,18 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				batch_no: row.doc.batch_no,
 			};
 		};
+=======
+				"inspection_type": inspection_type,
+				"reference_type": me.frm.doc.doctype,
+				"reference_name": me.frm.doc.name,
+				"child_row_reference": row.doc.name,
+				"item_code": row.doc.item_code,
+				"description": row.doc.description,
+				"item_serial_no": row.doc.serial_no ? row.doc.serial_no.split("\n")[0] : null,
+				"batch_no": row.doc.batch_no
+			}
+		}
+>>>>>>> version-15
 
 		this.frm.set_query("quality_inspection", "items", function (doc, cdt, cdn) {
 			let d = locals[cdt][cdn];
@@ -409,17 +550,28 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 					inspection_type: inspection_type,
 					reference_name: doc.name,
 					item_code: d.item_code,
+<<<<<<< HEAD
 					child_row_reference: d.name,
 				},
 			};
+=======
+					child_row_reference : d.name
+				}
+			}
+>>>>>>> version-15
 		});
 	}
 
 	make_payment_request() {
 		let me = this;
+<<<<<<< HEAD
 		const payment_request_type = ["Sales Order", "Sales Invoice"].includes(this.frm.doc.doctype)
 			? "Inward"
 			: "Outward";
+=======
+		const payment_request_type = (['Sales Order', 'Sales Invoice'].includes(this.frm.doc.doctype))
+			? "Inward" : "Outward";
+>>>>>>> version-15
 
 		frappe.call({
 			method: "erpnext.accounts.doctype.payment_request.payment_request.make_payment_request",
@@ -428,10 +580,16 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				dn: me.frm.doc.name,
 				recipient_id: me.frm.doc.contact_email,
 				payment_request_type: payment_request_type,
+<<<<<<< HEAD
 				party_type: payment_request_type == "Outward" ? "Supplier" : "Customer",
 				party: payment_request_type == "Outward" ? me.frm.doc.supplier : me.frm.doc.customer,
 				party_name:
 					payment_request_type == "Outward" ? me.frm.doc.supplier_name : me.frm.doc.customer_name,
+=======
+				party_type: payment_request_type == 'Outward' ? "Supplier" : "Customer",
+				party: payment_request_type == 'Outward' ? me.frm.doc.supplier : me.frm.doc.customer,
+				party_name:payment_request_type == 'Outward' ? me.frm.doc.supplier_name : me.frm.doc.customer_name
+>>>>>>> version-15
 			},
 			callback: function (r) {
 				if (!r.exc) {
@@ -443,11 +601,16 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	}
 
 	onload_post_render() {
+<<<<<<< HEAD
 		if (
 			this.frm.doc.__islocal &&
 			!(this.frm.doc.taxes || []).length &&
 			!this.frm.doc.__onload?.load_after_mapping
 		) {
+=======
+		if(this.frm.doc.__islocal && !(this.frm.doc.taxes || []).length
+			&& !this.frm.doc.__onload?.load_after_mapping) {
+>>>>>>> version-15
 			frappe.after_ajax(() => this.apply_default_taxes());
 		} else if (
 			this.frm.doc.__islocal &&
@@ -477,6 +640,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	set_route_options_for_new_doc() {
 		// While creating the batch from the link field, copy item from line item to batch form
 
+<<<<<<< HEAD
 		if (this.frm.fields_dict["items"].grid.get_field("batch_no")) {
 			let batch_no_field = this.frm.get_docfield("items", "batch_no");
 			if (batch_no_field) {
@@ -484,11 +648,21 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 					return {
 						item: row.doc.item_code,
 					};
+=======
+		if(this.frm.fields_dict['items'].grid.get_field('batch_no')) {
+			let batch_no_field = this.frm.get_docfield('items', 'batch_no');
+			if (batch_no_field) {
+				batch_no_field.get_route_options_for_new_doc = function(row) {
+					return {
+						'item': row.doc.item_code
+					}
+>>>>>>> version-15
 				};
 			}
 		}
 
 		// While creating the SABB from the link field, copy item, doctype from line item to SABB form
+<<<<<<< HEAD
 		if (this.frm.fields_dict["items"].grid.get_field("serial_and_batch_bundle")) {
 			let sbb_field = this.frm.get_docfield("items", "serial_and_batch_bundle");
 			if (sbb_field) {
@@ -497,6 +671,16 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 						item_code: row.doc.item_code,
 						voucher_type: this.frm.doc.doctype,
 					};
+=======
+		if(this.frm.fields_dict['items'].grid.get_field('serial_and_batch_bundle')) {
+			let sbb_field = this.frm.get_docfield('items', 'serial_and_batch_bundle');
+			if (sbb_field) {
+				sbb_field.get_route_options_for_new_doc = (row) => {
+					return {
+						"item_code": row.doc.item_code,
+						"voucher_type": this.frm.doc.doctype,
+					}
+>>>>>>> version-15
 				};
 			}
 		}
@@ -505,6 +689,21 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	scan_barcode() {
 		frappe.flags.dialog_set = false;
 		this.barcode_scanner.process_scan();
+<<<<<<< HEAD
+=======
+	}
+
+	barcode(doc, cdt, cdn)  {
+		let row = locals[cdt][cdn];
+		if (row.barcode) {
+			erpnext.stock.utils.set_item_details_using_barcode(this.frm, row, (r) => {
+				frappe.model.set_value(cdt, cdn, {
+					"item_code": r.message.item_code,
+					"qty": 1,
+				});
+			});
+		}
+>>>>>>> version-15
 	}
 
 	barcode(doc, cdt, cdn) {
@@ -570,6 +769,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 	setup_sms() {
 		var me = this;
+<<<<<<< HEAD
 		let blacklist = ["Purchase Invoice", "BOM"];
 		if (
 			frappe.boot.sms_gateway_enabled &&
@@ -580,6 +780,12 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			this.frm.page.add_menu_item(__("Send SMS"), function () {
 				me.send_sms();
 			});
+=======
+		let blacklist = ['Purchase Invoice', 'BOM'];
+		if(frappe.boot.sms_gateway_enabled && this.frm.doc.docstatus===1 && !["Lost", "Stopped", "Closed"].includes(this.frm.doc.status)
+			&& !blacklist.includes(this.frm.doctype)) {
+			this.frm.page.add_menu_item(__('Send SMS'), function() { me.send_sms(); });
+>>>>>>> version-15
 		}
 	}
 
@@ -591,6 +797,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		var me = this;
 		frappe.flags.dialog_set = false;
 
+<<<<<<< HEAD
 		// Experimental: This will be removed once stability is achieved.
 		if (frappe.boot.sysdefaults.use_server_side_reactivity) {
 			var item = frappe.get_doc(cdt, cdn);
@@ -612,6 +819,8 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	}
 
 	process_item_selection(doc, cdt, cdn) {
+=======
+>>>>>>> version-15
 		var item = frappe.get_doc(cdt, cdn);
 		var me = this;
 		var update_stock = 0,
@@ -621,7 +830,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		item.weight_uom = "";
 		item.conversion_factor = 0;
 
+<<<<<<< HEAD
 		if (["Sales Invoice", "Purchase Invoice"].includes(this.frm.doc.doctype)) {
+=======
+		if(['Sales Invoice', 'Purchase Invoice'].includes(this.frm.doc.doctype)) {
+>>>>>>> version-15
 			update_stock = cint(me.frm.doc.update_stock);
 			show_batch_dialog = update_stock;
 		} else if (this.frm.doc.doctype === "Purchase Receipt" || this.frm.doc.doctype === "Delivery Note") {
@@ -690,18 +903,29 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 							is_old_subcontracting_flow: me.frm.doc.is_old_subcontracting_flow,
 							use_serial_batch_fields: item.use_serial_batch_fields,
 							serial_and_batch_bundle: item.serial_and_batch_bundle,
+<<<<<<< HEAD
 						},
+=======
+						}
+>>>>>>> version-15
 					},
 
 					callback: function (r) {
 						if (!r.exc) {
 							frappe.run_serially([
 								() => {
+<<<<<<< HEAD
 									if (
 										item.docstatus === 0 &&
 										frappe.meta.has_field(item.doctype, "use_serial_batch_fields") &&
 										!item.use_serial_batch_fields &&
 										cint(frappe.user_defaults?.use_serial_batch_fields) === 1
+=======
+									if (item.docstatus === 0
+										&& frappe.meta.has_field(item.doctype, "use_serial_batch_fields")
+										&& !item.use_serial_batch_fields
+										&& cint(frappe.user_defaults?.use_serial_batch_fields) === 1
+>>>>>>> version-15
 									) {
 										item["use_serial_batch_fields"] = 1;
 									}
@@ -715,6 +939,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 								},
 								async () => {
 									// for internal customer instead of pricing rule directly apply valuation rate on item
+<<<<<<< HEAD
 									const fetch_valuation_rate_for_internal_transactions =
 										await frappe.db.get_single_value(
 											"Accounts Settings",
@@ -732,6 +957,14 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 											me.frm.doc.doctype,
 											me.frm.doc.company
 										);
+=======
+									const fetch_valuation_rate_for_internal_transactions = await frappe.db.get_single_value(
+										"Accounts Settings", "fetch_valuation_rate_for_internal_transaction"
+									);
+									if ((me.frm.doc.is_internal_customer || me.frm.doc.is_internal_supplier) && fetch_valuation_rate_for_internal_transactions) {
+										me.get_incoming_rate(item, me.frm.posting_date, me.frm.posting_time,
+											me.frm.doc.doctype, me.frm.doc.company);
+>>>>>>> version-15
 									} else {
 										me.frm.script_manager.trigger("price_list_rate", cdt, cdn);
 									}
@@ -744,11 +977,15 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 								() => me.toggle_conversion_factor(item),
 								() => {
 									if (show_batch_dialog && !frappe.flags.trigger_from_barcode_scanner)
+<<<<<<< HEAD
 										return frappe.db
 											.get_value("Item", item.item_code, [
 												"has_batch_no",
 												"has_serial_no",
 											])
+=======
+										return frappe.db.get_value("Item", item.item_code, ["has_batch_no", "has_serial_no"])
+>>>>>>> version-15
 											.then((r) => {
 												if (
 													r.message &&
@@ -912,7 +1149,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		}
 
 		if (item.serial_no) {
+<<<<<<< HEAD
 			item.use_serial_batch_fields = 1;
+=======
+			item.use_serial_batch_fields = 1
+>>>>>>> version-15
 		}
 
 		if (item && item.serial_no) {
@@ -933,10 +1174,15 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	}
 
 	on_submit() {
+<<<<<<< HEAD
 		if (
 			["Purchase Invoice", "Sales Invoice"].includes(this.frm.doc.doctype) &&
 			!this.frm.doc.update_stock
 		) {
+=======
+		if (["Purchase Invoice", "Sales Invoice"].includes(this.frm.doc.doctype)
+			&& !this.frm.doc.update_stock) {
+>>>>>>> version-15
 			return;
 		}
 
@@ -970,6 +1216,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 	async validate() {
 		await this.calculate_taxes_and_totals(false);
+<<<<<<< HEAD
 		await this.confirm_posting_date_change();
 	}
 
@@ -998,6 +1245,8 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				() => reject()
 			);
 		});
+=======
+>>>>>>> version-15
 	}
 
 	update_stock() {
@@ -1047,8 +1296,13 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 	company() {
 		var me = this;
+<<<<<<< HEAD
 		var set_pricing = function () {
 			if (me.frm.doc.company && me.frm.fields_dict.currency) {
+=======
+		var set_pricing = function() {
+			if(me.frm.doc.company && me.frm.fields_dict.currency) {
+>>>>>>> version-15
 				frappe.run_serially([
 					() => get_party_currency(),
 					() => me.update_item_tax_map(),
@@ -1060,15 +1314,27 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			}
 		};
 
+<<<<<<< HEAD
 		var get_party_currency = function () {
+=======
+		var get_party_currency = function() {
+>>>>>>> version-15
 			if (me.is_a_mapped_document() || me.frm.doc.__onload?.load_after_mapping) {
 				return;
 			}
 
 			var party_type, party_name;
+<<<<<<< HEAD
 			if (me.frm.doc.doctype == "Quotation" && me.frm.doc.quotation_to == "Customer") {
 				(party_type = "Customer"), (party_name = me.frm.doc.party_name);
 			} else {
+=======
+			if( me.frm.doc.doctype == "Quotation" && me.frm.doc.quotation_to == "Customer"){
+				party_type = "Customer",
+				party_name = me.frm.doc.party_name
+			}
+			else{
+>>>>>>> version-15
 				party_type = frappe.meta.has_field(me.frm.doc.doctype, "customer") ? "Customer" : "Supplier";
 				party_name = me.frm.doc[party_type.toLowerCase()];
 			}
@@ -1084,6 +1350,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 						if (r.message) {
 							set_currency(r.message.default_currency);
 						}
+<<<<<<< HEAD
 					},
 				});
 			} else {
@@ -1092,6 +1359,16 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		};
 
 		var set_currency = function (party_default_currency) {
+=======
+					}
+				})
+			} else {
+				set_currency();
+			}
+		}
+
+		var set_currency = function(party_default_currency) {
+>>>>>>> version-15
 			var company_currency = me.get_company_currency();
 			var currency = party_default_currency || company_currency;
 			if (me.frm.doc.currency != currency) {
@@ -1102,6 +1379,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				me.frm.set_value("conversion_rate", 1.0);
 			}
 			if (me.frm.doc.price_list_currency == company_currency) {
+<<<<<<< HEAD
 				me.frm.set_value("plc_conversion_rate", 1.0);
 			}
 
@@ -1115,24 +1393,52 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				var company_terms_fieldname = selling_doctypes.includes(me.frm.doc.doctype)
 					? "default_selling_terms"
 					: "default_buying_terms";
+=======
+				me.frm.set_value('plc_conversion_rate', 1.0);
+			}
+
+			me.frm.script_manager.trigger("currency");
+		}
+
+		var set_terms = function() {
+			if (frappe.meta.has_field(me.frm.doc.doctype, "tc_name") && !me.frm.doc.tc_name) {
+				var company_doc = frappe.get_doc(":Company", me.frm.doc.company);
+				var selling_doctypes = ["Quotation", "Sales Order", "Delivery Note", "Sales Invoice"];
+				var company_terms_fieldname = selling_doctypes.includes(me.frm.doc.doctype) ? "default_selling_terms" : "default_buying_terms";
+>>>>>>> version-15
 				if (company_doc && company_doc[company_terms_fieldname]) {
 					me.frm.set_value("tc_name", company_doc[company_terms_fieldname]);
 				}
 			}
+<<<<<<< HEAD
 		};
 
 		var set_letter_head = function () {
 			if (me.frm.fields_dict.letter_head) {
+=======
+		}
+
+		var set_letter_head = function() {
+			if(me.frm.fields_dict.letter_head) {
+>>>>>>> version-15
 				var company_doc = frappe.get_doc(":Company", me.frm.doc.company);
 				if (company_doc && company_doc.default_letter_head) {
 					me.frm.set_value("letter_head", company_doc.default_letter_head);
 				}
 			}
+<<<<<<< HEAD
 		};
 
 		var set_party_account = function (set_pricing) {
 			if (["Sales Invoice", "Purchase Invoice"].includes(me.frm.doc.doctype)) {
 				if (me.frm.doc.doctype == "Sales Invoice") {
+=======
+		}
+
+		var set_party_account = function(set_pricing) {
+			if (["Sales Invoice", "Purchase Invoice"].includes(me.frm.doc.doctype)) {
+				if(me.frm.doc.doctype=="Sales Invoice") {
+>>>>>>> version-15
 					var party_type = "Customer";
 					var party_account_field = "debit_to";
 				} else {
@@ -1141,11 +1447,15 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				}
 
 				var party = me.frm.doc[frappe.model.scrub(party_type)];
+<<<<<<< HEAD
 				if (
 					party &&
 					me.frm.doc.company &&
 					(!me.frm.doc.__onload?.load_after_mapping || !me.frm.doc[party_account_field])
 				) {
+=======
+				if(party && me.frm.doc.company && (!me.frm.doc.__onload?.load_after_mapping || !me.frm.doc[party_account_field])) {
+>>>>>>> version-15
 					return frappe.call({
 						method: "erpnext.accounts.party.get_party_account",
 						args: {
@@ -1168,11 +1478,25 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			}
 		};
 
+<<<<<<< HEAD
 		if (
 			frappe.meta.get_docfield(this.frm.doctype, "shipping_address") &&
 			["Purchase Order", "Purchase Receipt", "Purchase Invoice"].includes(this.frm.doctype)
 		) {
 			let is_drop_ship = me.frm.doc.items.some((item) => item.delivered_by_supplier);
+=======
+		}
+
+		if (frappe.meta.get_docfield(this.frm.doctype, "shipping_address") &&
+			['Purchase Order', 'Purchase Receipt', 'Purchase Invoice'].includes(this.frm.doctype)) {
+				let is_drop_ship = me.frm.doc.items.some(item => item.delivered_by_supplier);
+
+				if (!is_drop_ship) {
+					erpnext.utils.get_shipping_address(this.frm, function() {
+						set_party_account(set_pricing);
+					});
+				}
+>>>>>>> version-15
 
 			if (!is_drop_ship) {
 				erpnext.utils.get_shipping_address(this.frm, function () {
@@ -1239,17 +1563,31 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		}
 
 		// if there is only one row in payment schedule child table, set its due date as the due date
+<<<<<<< HEAD
 		if (doc.payment_schedule.length == 1) {
 			doc.payment_schedule[0].due_date = doc.due_date;
 			this.frm.refresh_field("payment_schedule");
 			return;
+=======
+		if (doc.payment_schedule.length == 1){
+			doc.payment_schedule[0].due_date = doc.due_date;
+			this.frm.refresh_field("payment_schedule");
+			return
+>>>>>>> version-15
 		}
 
 		if (
 			doc.due_date &&
 			!this.frm.updating_party_details &&
 			!doc.is_pos &&
+<<<<<<< HEAD
 			(doc.payment_terms_template || doc.payment_schedule?.length)
+=======
+			(
+				doc.payment_terms_template ||
+				doc.payment_schedule?.length
+			)
+>>>>>>> version-15
 		) {
 			const to_clear = [];
 			if (doc.payment_terms_template) {
@@ -1263,7 +1601,14 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			frappe.confirm(
 				__(
 					"For the new {0} to take effect, would you like to clear the current {1}?",
+<<<<<<< HEAD
 					[__(frappe.meta.get_label(cdt, "due_date")), frappe.utils.comma_and(to_clear)],
+=======
+					[
+						__(frappe.meta.get_label(cdt, "due_date")),
+						frappe.utils.comma_and(to_clear)
+					],
+>>>>>>> version-15
 					"Clear payment terms template and/or payment schedule when due date is changed"
 				),
 				() => {
@@ -1311,13 +1656,18 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	currency() {
 		// The transaction date be either transaction_date (from orders) or posting_date (from invoices)
 		let transaction_date = this.frm.doc.transaction_date || this.frm.doc.posting_date;
+<<<<<<< HEAD
 		let inter_company_reference =
 			this.frm.doc.inter_company_order_reference || this.frm.doc.inter_company_invoice_reference;
+=======
+		let inter_company_reference = this.frm.doc.inter_company_order_reference || this.frm.doc.inter_company_invoice_reference;
+>>>>>>> version-15
 
 		let me = this;
 		this.set_dynamic_labels();
 		let company_currency = this.get_company_currency();
 		// Added `load_after_mapping` to determine if document is loading after mapping from another doc
+<<<<<<< HEAD
 		if (
 			this.frm.doc.currency &&
 			this.frm.doc.currency !== company_currency &&
@@ -1329,6 +1679,14 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				company_currency,
 				function (exchange_rate) {
 					if (exchange_rate != me.frm.doc.conversion_rate) {
+=======
+		if(this.frm.doc.currency && this.frm.doc.currency !== company_currency
+				&& (!this.frm.doc.__onload?.load_after_mapping || inter_company_reference)) {
+
+			this.get_exchange_rate(transaction_date, this.frm.doc.currency, company_currency,
+				function(exchange_rate) {
+					if(exchange_rate != me.frm.doc.conversion_rate) {
+>>>>>>> version-15
 						me.set_margin_amount_based_on_currency(exchange_rate);
 						me.set_actual_charges_based_on_currency(exchange_rate);
 						me.frm.set_value("conversion_rate", exchange_rate);
@@ -1358,8 +1716,13 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			this.frm.set_value("plc_conversion_rate", this.frm.doc.conversion_rate);
 		}
 
+<<<<<<< HEAD
 		if (flt(this.frm.doc.conversion_rate) > 0.0) {
 			if (this.frm.doc.__onload?.load_after_mapping) {
+=======
+		if(flt(this.frm.doc.conversion_rate)>0.0) {
+			if(this.frm.doc.__onload?.load_after_mapping) {
+>>>>>>> version-15
 				this.calculate_taxes_and_totals();
 			} else if (!this.in_apply_price_list) {
 				this.apply_price_list();
@@ -1371,7 +1734,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 	apply_discount_on_item(doc, cdt, cdn, field) {
 		var item = frappe.get_doc(cdt, cdn);
+<<<<<<< HEAD
 		if (item && !item.price_list_rate) {
+=======
+		if(item && !item.price_list_rate) {
+>>>>>>> version-15
 			item[field] = 0.0;
 		} else {
 			this.price_list_rate(doc, cdt, cdn);
@@ -1466,6 +1833,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 		var company_currency = this.get_company_currency();
 		// Added `load_after_mapping` to determine if document is loading after mapping from another doc
+<<<<<<< HEAD
 		if (
 			this.frm.doc.price_list_currency !== company_currency &&
 			!this.frm.doc.__onload?.load_after_mapping
@@ -1475,6 +1843,12 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				this.frm.doc.price_list_currency,
 				company_currency,
 				function (exchange_rate) {
+=======
+		if(this.frm.doc.price_list_currency !== company_currency  &&
+				!this.frm.doc.__onload?.load_after_mapping) {
+			this.get_exchange_rate(this.frm.doc.posting_date, this.frm.doc.price_list_currency, company_currency,
+				function(exchange_rate) {
+>>>>>>> version-15
 					me.frm.set_value("plc_conversion_rate", exchange_rate);
 				}
 			);
@@ -1511,9 +1885,15 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 					item_code: item.item_code,
 					uom: item.uom,
 				},
+<<<<<<< HEAD
 				callback: function (r) {
 					if (!r.exc) {
 						frappe.model.set_value(cdt, cdn, "conversion_factor", r.message.conversion_factor);
+=======
+				callback: function(r) {
+					if(!r.exc) {
+						frappe.model.set_value(cdt, cdn, 'conversion_factor', r.message.conversion_factor);
+>>>>>>> version-15
 						me.apply_price_list(item, true);
 					}
 				},
@@ -1560,6 +1940,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		const mappped_fields = mapped_item_field_map[this.frm.doc.doctype] || [];
 
 		if (item) {
+<<<<<<< HEAD
 			return mappped_fields.map((field) => item[field]).filter(Boolean).length > 0;
 		} else if (this.frm.doc?.items) {
 			let first_row = this.frm.doc.items[0];
@@ -1568,6 +1949,18 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			}
 
 			let mapped_rows = mappped_fields.filter((d) => first_row[d]);
+=======
+			return mappped_fields
+				.map((field) => item[field])
+				.filter(Boolean).length > 0;
+		} else if (this.frm.doc?.items) {
+			let first_row = this.frm.doc.items[0];
+			if (!first_row) {
+				return false
+			};
+
+			let mapped_rows = mappped_fields.filter(d => first_row[d])
+>>>>>>> version-15
 
 			return mapped_rows?.length > 0;
 		}
@@ -1596,11 +1989,19 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				() => this.conversion_factor(doc, cdt, cdn, true),
 				() => this.apply_price_list(item, true), //reapply price list before applying pricing rule
 				() => this.calculate_stock_uom_rate(doc, cdt, cdn),
+<<<<<<< HEAD
 				() => this.apply_pricing_rule(item, true),
 			]);
 		} else {
 			this.conversion_factor(doc, cdt, cdn, true);
 			this.calculate_taxes_and_totals();
+=======
+				() => this.apply_pricing_rule(item, true)
+			]);
+		} else {
+			this.conversion_factor(doc, cdt, cdn, true)
+			this.calculate_taxes_and_totals()
+>>>>>>> version-15
 		}
 	}
 
@@ -1659,7 +2060,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		this.frm.trigger("calculate_net_weight");
 	}
 
+<<<<<<< HEAD
 	calculate_net_weight() {
+=======
+	calculate_net_weight(){
+>>>>>>> version-15
 		/* Calculate Total Net Weight then further applied shipping rule to calculate shipping charges.*/
 		var me = this;
 		this.frm.doc.total_net_weight = 0.0;
@@ -1739,6 +2144,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			this.frm.doc.party_account_currency
 		);
 
+<<<<<<< HEAD
 		this.frm.set_df_property(
 			"conversion_rate",
 			"description",
@@ -1751,6 +2157,14 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				"description",
 				"1 " + this.frm.doc.price_list_currency + " = [?] " + company_currency
 			);
+=======
+		this.frm.set_df_property("conversion_rate", "description", "1 " + this.frm.doc.currency
+			+ " = [?] " + company_currency);
+
+		if(this.frm.doc.price_list_currency && this.frm.doc.price_list_currency!=company_currency) {
+			this.frm.set_df_property("plc_conversion_rate", "description", "1 "
+				+ this.frm.doc.price_list_currency + " = [?] " + company_currency);
+>>>>>>> version-15
 		}
 
 		// toggle fields
@@ -1783,6 +2197,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			this.frm.doc.price_list_currency != company_currency
 		);
 
+<<<<<<< HEAD
 		let show =
 			cint(this.frm.doc.discount_amount) ||
 			(this.frm.doc.taxes || []).filter(function (d) {
@@ -1795,6 +2210,17 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 		if (this.frm.doc.doctype && frappe.meta.get_docfield(this.frm.doc.doctype, "base_net_total")) {
 			this.frm.toggle_display("base_net_total", show && me.frm.doc.currency != company_currency);
+=======
+		let show = cint(this.frm.doc.discount_amount) ||
+				((this.frm.doc.taxes || []).filter(function(d) {return d.included_in_print_rate===1}).length);
+
+		if(this.frm.doc.doctype && frappe.meta.get_docfield(this.frm.doc.doctype, "net_total")) {
+			this.frm.toggle_display("net_total", show);
+		}
+
+		if(this.frm.doc.doctype && frappe.meta.get_docfield(this.frm.doc.doctype, "base_net_total")) {
+			this.frm.toggle_display("base_net_total", (show && (me.frm.doc.currency != company_currency)));
+>>>>>>> version-15
 		}
 	}
 
@@ -1915,7 +2341,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		let row = locals[cdt][cdn];
 
 		if (row.batch_no) {
+<<<<<<< HEAD
 			row.use_serial_batch_fields = 1;
+=======
+			row.use_serial_batch_fields = 1
+>>>>>>> version-15
 		}
 
 		if (row.batch_no) {
@@ -1926,18 +2356,30 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			frappe.call({
 				method: "erpnext.stock.get_item_details.get_batch_based_item_price",
 				args: {
+<<<<<<< HEAD
 					pctx: params,
 					item_code: row.item_code,
 				},
 				callback: function (r) {
+=======
+					params: params,
+					item_code: row.item_code,
+				},
+				callback: function(r) {
+>>>>>>> version-15
 					if (!r.exc && r.message) {
 						row.price_list_rate = r.message;
 						row.rate = r.message;
 						refresh_field("rate", row.name, row.parentfield);
 						refresh_field("price_list_rate", row.name, row.parentfield);
 					}
+<<<<<<< HEAD
 				},
 			});
+=======
+				}
+			})
+>>>>>>> version-15
 		}
 	}
 
@@ -1963,9 +2405,23 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			if (frappe.meta.get_docfield(item_grid.doctype, fname)) item_grid.set_column_disp(fname, show);
 		});
 
+<<<<<<< HEAD
 		$.each(["base_net_rate", "base_net_amount"], function (i, fname) {
 			if (frappe.meta.get_docfield(item_grid.doctype, fname))
 				item_grid.set_column_disp(fname, show && me.frm.doc.currency != company_currency);
+=======
+		var show = (cint(this.frm.doc.discount_amount)) ||
+			((this.frm.doc.taxes || []).filter(function(d) {return d.included_in_print_rate===1}).length);
+
+		$.each(["net_rate", "net_amount"], function(i, fname) {
+			if(frappe.meta.get_docfield(item_grid.doctype, fname))
+				item_grid.set_column_disp(fname, show);
+		});
+
+		$.each(["base_net_rate", "base_net_amount"], function(i, fname) {
+			if(frappe.meta.get_docfield(item_grid.doctype, fname))
+				item_grid.set_column_disp(fname, (show && (me.frm.doc.currency != company_currency)));
+>>>>>>> version-15
 		});
 	}
 
@@ -1982,7 +2438,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	}
 
 	ignore_pricing_rule() {
+<<<<<<< HEAD
 		if (this.frm.doc.ignore_pricing_rule) {
+=======
+		if(this.frm.doc.ignore_pricing_rule) {
+>>>>>>> version-15
 			let me = this;
 			let item_list = [];
 
@@ -2026,13 +2486,18 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	remove_pricing_rule_for_item(item) {
 		// capture pricing rule before removing it to delete free items
 		let removed_pricing_rule = item.pricing_rules;
+<<<<<<< HEAD
 		if (item.pricing_rules) {
+=======
+		if (item.pricing_rules){
+>>>>>>> version-15
 			let me = this;
 			return this.frm.call({
 				method: "erpnext.accounts.doctype.pricing_rule.pricing_rule.remove_pricing_rule_for_item",
 				args: {
 					pricing_rules: item.pricing_rules,
 					item_details: {
+<<<<<<< HEAD
 						doctype: item.doctype,
 						name: item.name,
 						item_code: item.item_code,
@@ -2040,10 +2505,20 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 						parenttype: item.parenttype,
 						parent: item.parent,
 						price_list_rate: item.price_list_rate,
+=======
+						"doctype": item.doctype,
+						"name": item.name,
+						"item_code": item.item_code,
+						"pricing_rules": item.pricing_rules,
+						"parenttype": item.parenttype,
+						"parent": item.parent,
+						"price_list_rate": item.price_list_rate
+>>>>>>> version-15
 					},
 					item_code: item.item_code,
 					rate: item.price_list_rate,
 				},
+<<<<<<< HEAD
 				callback: function (r) {
 					if (!r.exc && r.message) {
 						me.remove_pricing_rule(r.message, removed_pricing_rule, item.name);
@@ -2051,6 +2526,15 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 						if (me.frm.doc.apply_discount_on) me.frm.trigger("apply_discount_on");
 					}
 				},
+=======
+				callback: function(r) {
+					if (!r.exc && r.message) {
+						me.remove_pricing_rule(r.message, removed_pricing_rule, item.name);
+						me.calculate_taxes_and_totals();
+						if(me.frm.doc.apply_discount_on) me.frm.trigger("apply_discount_on");
+					}
+				}
+>>>>>>> version-15
 			});
 		}
 	}
@@ -2087,6 +2571,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	_get_args(item) {
 		var me = this;
 		return {
+<<<<<<< HEAD
 			items: this._get_item_list(item),
 			customer: me.frm.doc.customer || me.frm.doc.party_name,
 			quotation_to: me.frm.doc.quotation_to,
@@ -2115,6 +2600,34 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			coupon_code: me.frm.doc.coupon_code,
 			is_internal_supplier: me.frm.doc.is_internal_supplier,
 			is_internal_customer: me.frm.doc.is_internal_customer,
+=======
+			"items": this._get_item_list(item),
+			"customer": me.frm.doc.customer || me.frm.doc.party_name,
+			"quotation_to": me.frm.doc.quotation_to,
+			"customer_group": me.frm.doc.customer_group,
+			"territory": me.frm.doc.territory,
+			"supplier": me.frm.doc.supplier,
+			"supplier_group": me.frm.doc.supplier_group,
+			"currency": me.frm.doc.currency,
+			"conversion_rate": me.frm.doc.conversion_rate,
+			"price_list": me.frm.doc.selling_price_list || me.frm.doc.buying_price_list,
+			"price_list_currency": me.frm.doc.price_list_currency,
+			"plc_conversion_rate": me.frm.doc.plc_conversion_rate,
+			"company": me.frm.doc.company,
+			"transaction_date": me.frm.doc.transaction_date || me.frm.doc.posting_date,
+			"campaign": me.frm.doc.campaign,
+			"sales_partner": me.frm.doc.sales_partner,
+			"ignore_pricing_rule": me.frm.doc.ignore_pricing_rule,
+			"doctype": me.frm.doc.doctype,
+			"name": me.frm.doc.name,
+			"is_return": cint(me.frm.doc.is_return),
+			"update_stock": ['Sales Invoice', 'Purchase Invoice'].includes(me.frm.doc.doctype) ? cint(me.frm.doc.update_stock) : 0,
+			"conversion_factor": me.frm.doc.conversion_factor,
+			"pos_profile": me.frm.doc.doctype == 'Sales Invoice' ? me.frm.doc.pos_profile : '',
+			"coupon_code": me.frm.doc.coupon_code,
+			"is_internal_supplier": me.frm.doc.is_internal_supplier,
+			"is_internal_customer": me.frm.doc.is_internal_customer,
+>>>>>>> version-15
 		};
 	}
 
@@ -2123,6 +2636,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		var append_item = function (d) {
 			if (d.item_code) {
 				item_list.push({
+<<<<<<< HEAD
 					doctype: d.doctype,
 					name: d.name,
 					child_docname: d.name,
@@ -2144,6 +2658,29 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 					conversion_factor: d.conversion_factor || 1.0,
 					discount_percentage: d.discount_percentage,
 					discount_amount: d.discount_amount,
+=======
+					"doctype": d.doctype,
+					"name": d.name,
+					"child_docname": d.name,
+					"item_code": d.item_code,
+					"item_group": d.item_group,
+					"brand": d.brand,
+					"qty": d.qty,
+					"stock_qty": d.stock_qty,
+					"uom": d.uom,
+					"stock_uom": d.stock_uom,
+					"parenttype": d.parenttype,
+					"parent": d.parent,
+					"pricing_rules": d.pricing_rules,
+					"is_free_item": d.is_free_item,
+					"warehouse": d.warehouse,
+					"serial_no": d.serial_no,
+					"batch_no": d.batch_no,
+					"price_list_rate": d.price_list_rate,
+					"conversion_factor": d.conversion_factor || 1.0,
+					"discount_percentage" : d.discount_percentage,
+					"discount_amount" : d.discount_amount,
+>>>>>>> version-15
 				});
 
 				// if doctype is Quotation Item / Sales Order Iten then add Margin Type and rate in item_list
@@ -2239,6 +2776,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			let data = args[k];
 
 			if (data && data.apply_rule_on_other_items && JSON.parse(data.apply_rule_on_other_items)) {
+<<<<<<< HEAD
 				fields.push(frappe.scrub(data.pricing_rule_for));
 				me.frm.doc.items.forEach((d) => {
 					if (JSON.parse(data.apply_rule_on_other_items).includes(d[data.apply_rule_on])) {
@@ -2248,6 +2786,14 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 								data[k] &&
 								(data.price_or_product_discount === "Price" || k === "pricing_rules")
 							) {
+=======
+				fields.push(frappe.scrub(data.pricing_rule_for))
+				me.frm.doc.items.forEach(d => {
+					if (JSON.parse(data.apply_rule_on_other_items).includes(d[data.apply_rule_on])) {
+						for(var k in data) {
+
+							if (in_list(fields, k) && data[k] && (data.price_or_product_discount === 'Price' || k === 'pricing_rules')) {
+>>>>>>> version-15
 								frappe.model.set_value(d.doctype, d.name, k, data[k]);
 							}
 						}
@@ -2260,6 +2806,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	apply_product_discount(args) {
 		const items = this.frm.doc.items.filter((d) => d.is_free_item) || [];
 
+<<<<<<< HEAD
 		const exist_items = items.map((row) => {
 			return { item_code: row.item_code, pricing_rules: row.pricing_rules };
 		});
@@ -2279,6 +2826,23 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				row_to_modify = items.filter(
 					(d) => d.item_code === pr_row.item_code && d.pricing_rules === pr_row.pricing_rules
 				)[0];
+=======
+		const exist_items = items.map(row => { return {item_code: row.item_code, pricing_rules: row.pricing_rules};});
+
+		args.free_item_data.forEach(async pr_row => {
+			let row_to_modify = {};
+
+			// If there are no free items, or if the current free item doesn't exist in the table, add it
+			if (!items || !exist_items.filter(e_row => {
+				return e_row.item_code == pr_row.item_code && e_row.pricing_rules == pr_row.pricing_rules;
+			}).length) {
+				row_to_modify = frappe.model.add_child(this.frm.doc,
+					this.frm.doc.doctype + ' Item', 'items');
+
+			} else if(items) {
+				row_to_modify = items.filter(d => (d.item_code === pr_row.item_code
+					&& d.pricing_rules === pr_row.pricing_rules))[0];
+>>>>>>> version-15
 			}
 
 			for (let key in pr_row) {
@@ -2292,10 +2856,14 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 				}
 			}
 
+<<<<<<< HEAD
 			this.frm.script_manager.copy_from_first_row("items", row_to_modify, [
 				"expense_account",
 				"income_account",
 			]);
+=======
+			this.frm.script_manager.copy_from_first_row("items", row_to_modify, ["expense_account", "income_account"]);
+>>>>>>> version-15
 		});
 
 		// free_item_data is a temporary variable
@@ -2307,6 +2875,10 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		// We need to reset plc_conversion_rate sometimes because the call to
 		// `erpnext.stock.get_item_details.apply_price_list` is sensitive to its value
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> version-15
 		if (this.frm.doc.doctype === "Material Request") {
 			return;
 		}
@@ -2324,6 +2896,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		if (me.in_apply_price_list == true) return;
 
 		me.in_apply_price_list = true;
+<<<<<<< HEAD
 		return this.frm
 			.call({
 				method: "erpnext.stock.get_item_details.apply_price_list",
@@ -2370,6 +2943,40 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			.always(() => {
 				me.in_apply_price_list = false;
 			});
+=======
+		return this.frm.call({
+			method: "erpnext.stock.get_item_details.apply_price_list",
+			args: {	args: args, doc: me.frm.doc },
+			callback: function(r) {
+				if (!r.exc) {
+					frappe.run_serially([
+						() => {
+							if (r.message.parent.price_list_currency)
+								me.frm.set_value("price_list_currency", r.message.parent.price_list_currency);
+						},
+						() => {
+							if (r.message.parent.plc_conversion_rate)
+								me.frm.set_value("plc_conversion_rate", r.message.parent.plc_conversion_rate);
+						},
+						() => {
+							if(args.items.length) {
+								me._set_values_for_item_list(r.message.children);
+								$.each(r.message.children || [], function(i, d) {
+									me.apply_discount_on_item(d, d.doctype, d.name, 'discount_percentage');
+								});
+							}
+						},
+						() => { me.in_apply_price_list = false; }
+					]);
+
+				} else {
+					me.in_apply_price_list = false;
+				}
+			}
+		}).always(() => {
+			me.in_apply_price_list = false;
+		});
+>>>>>>> version-15
 	}
 
 	remove_pricing_rule(item, removed_pricing_rule, row_name) {
@@ -2384,6 +2991,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 		if (!item) {
 			return;
 		}
+<<<<<<< HEAD
 
 		if (item.remove_free_item) {
 			let items = [];
@@ -2395,6 +3003,15 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 					!d.is_free_item ||
 					!removed_pricing_rule?.includes(d.pricing_rules)
 				) {
+=======
+
+		if(item.remove_free_item) {
+			let items = [];
+
+			me.frm.doc.items.forEach(d => {
+				// if same item was added as free item through a different pricing rule, keep it
+				if(d.item_code != item.remove_free_item || !d.is_free_item || !removed_pricing_rule?.includes(d.pricing_rules)) {
+>>>>>>> version-15
 					items.push(d);
 				}
 			});
@@ -2420,6 +3037,13 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			me.trigger_price_list_rate();
 		} else if (!item.is_free_item && row_name) {
 			me.frm.doc.items.forEach((d) => {
+				if (d.name != row_name) return;
+
+				Object.assign(d, item);
+			});
+		}
+		else if(!item.is_free_item && row_name){
+			me.frm.doc.items.forEach(d => {
 				if (d.name != row_name) return;
 
 				Object.assign(d, item);
@@ -2522,7 +3146,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 		if (me.frm.doc.is_return && me.frm.doc.return_against) return;
 
+<<<<<<< HEAD
 		$.each(this.frm.doc.items || [], function (i, item) {
+=======
+		$.each(this.frm.doc.items || [], function(i, item) {
+>>>>>>> version-15
 			if (item.item_code) {
 				// Use combination of name and item code in case same item is added multiple times
 				item_codes.push([item.item_code, item.name]);
@@ -2782,16 +3410,27 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 						fieldtype: "Data",
 						fieldname: "batch_no",
 						label: __("Batch No"),
+<<<<<<< HEAD
 						hidden: true,
+=======
+						hidden: true
+>>>>>>> version-15
 					},
 					{
 						fieldtype: "Data",
 						fieldname: "child_row_reference",
 						label: __("Child Row Reference"),
+<<<<<<< HEAD
 						hidden: true,
 					},
 				],
 			},
+=======
+						hidden: true
+					}
+				]
+			}
+>>>>>>> version-15
 		];
 
 		const me = this;
@@ -2806,14 +3445,21 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			fields: fields,
 			primary_action: function () {
 				const data = dialog.get_values();
+<<<<<<< HEAD
 				const selected_data = data.items.filter((item) => item?.__checked == 1);
+=======
+				const selected_data = data.items.filter(item => item?.__checked == 1 );
+>>>>>>> version-15
 				frappe.call({
 					method: "erpnext.controllers.stock_controller.make_quality_inspections",
 					args: {
 						doctype: me.frm.doc.doctype,
 						docname: me.frm.doc.name,
 						items: selected_data,
+<<<<<<< HEAD
 						inspection_type: inspection_type,
+=======
+>>>>>>> version-15
 					},
 					freeze: true,
 					callback: function (r) {
@@ -2839,6 +3485,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			method: "erpnext.controllers.stock_controller.check_item_quality_inspection",
 			args: {
 				doctype: this.frm.doc.doctype,
+<<<<<<< HEAD
 				items: this.frm.doc.items,
 			},
 			freeze: true,
@@ -2855,10 +3502,29 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 							batch_no: item.batch_no,
 							sample_size: item.sample_quantity,
 							child_row_reference: item.name,
+=======
+				items: this.frm.doc.items
+			},
+			freeze: true,
+			callback: function (r) {
+				r.message.forEach(item => {
+					if (me.has_inspection_required(item)) {
+						let dialog_items = dialog.fields_dict.items;
+						dialog_items.df.data.push({
+							"item_code": item.item_code,
+							"item_name": item.item_name,
+							"qty": item.qty,
+							"description": item.description,
+							"serial_no": item.serial_no,
+							"batch_no": item.batch_no,
+							"sample_size": item.sample_quantity,
+							"child_row_reference": item.name,
+>>>>>>> version-15
 						});
 						dialog_items.grid.refresh();
 					}
 				});
+<<<<<<< HEAD
 
 				data = dialog.fields_dict.items.df.data;
 				if (!data.length) {
@@ -2874,6 +3540,21 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 
 	has_inspection_required(item) {
 		if (this.frm.doc.doctype === "Stock Entry" && this.frm.doc.purpose == "Manufacture") {
+=======
+
+				data = dialog.fields_dict.items.df.data;
+				if (!data.length) {
+					frappe.msgprint(__("All items in this document already have a linked Quality Inspection."));
+				} else {
+					dialog.show();
+				}
+			}
+		});
+	}
+
+	has_inspection_required(item) {
+		if (this.frm.doc.doctype === "Stock Entry" && this.frm.doc.purpose == "Manufacture" ) {
+>>>>>>> version-15
 			if (item.is_finished_item && !item.quality_inspection) {
 				return true;
 			}
@@ -2883,6 +3564,7 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	}
 
 	get_method_for_payment() {
+<<<<<<< HEAD
 		let method = "erpnext.accounts.doctype.payment_entry.payment_entry.get_payment_entry";
 		if (this.frm.doc.__onload && this.frm.doc.__onload.make_payment_via_journal_entry) {
 			if (["Sales Invoice", "Purchase Invoice"].includes(this.frm.doc.doctype)) {
@@ -2891,6 +3573,14 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			} else {
 				method =
 					"erpnext.accounts.doctype.journal_entry.journal_entry.get_payment_entry_against_order";
+=======
+		var method = "erpnext.accounts.doctype.payment_entry.payment_entry.get_payment_entry";
+		if(cur_frm.doc.__onload && cur_frm.doc.__onload.make_payment_via_journal_entry){
+			if(['Sales Invoice', 'Purchase Invoice'].includes( cur_frm.doc.doctype)){
+				method = "erpnext.accounts.doctype.journal_entry.journal_entry.get_payment_entry_against_invoice";
+			}else {
+				method= "erpnext.accounts.doctype.journal_entry.journal_entry.get_payment_entry_against_order";
+>>>>>>> version-15
 			}
 		}
 
@@ -2940,11 +3630,19 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 			return doc.company ? { filters: { company: doc.company } } : {};
 		} else {
 			let filters = {
+<<<<<<< HEAD
 				item_code: item.item_code,
 				valid_from: ["<=", doc.transaction_date || doc.bill_date || doc.posting_date],
 				item_group: item.item_group,
 				base_net_rate: item.base_net_rate,
 			};
+=======
+				'item_code': item.item_code,
+				'valid_from': ["<=", doc.transaction_date || doc.bill_date || doc.posting_date],
+				'item_group': item.item_group,
+				"base_net_rate": item.base_net_rate,
+			}
+>>>>>>> version-15
 
 			if (doc.tax_category) filters["tax_category"] = doc.tax_category;
 			if (doc.company) filters["company"] = doc.company;
@@ -2958,7 +3656,11 @@ erpnext.TransactionController = class TransactionController extends erpnext.taxe
 	payment_terms_template() {
 		var me = this;
 		const doc = this.frm.doc;
+<<<<<<< HEAD
 		if (doc.payment_terms_template && doc.doctype !== "Delivery Note" && !doc.is_return) {
+=======
+		if(doc.payment_terms_template && doc.doctype !== 'Delivery Note' && !doc.is_return) {
+>>>>>>> version-15
 			var posting_date = doc.posting_date || doc.transaction_date;
 			frappe.call({
 				method: "erpnext.controllers.accounts_controller.get_payment_terms",
@@ -3153,6 +3855,7 @@ erpnext.show_serial_batch_selector = function (frm, item_row, callback, on_close
 	new erpnext.SerialBatchPackageSelector(frm, item_row, (r) => {
 		if (r) {
 			let update_values = {
+<<<<<<< HEAD
 				serial_and_batch_bundle: r.name,
 				qty: Math.abs(r.total_qty),
 			};
@@ -3160,6 +3863,20 @@ erpnext.show_serial_batch_selector = function (frm, item_row, callback, on_close
 			if (r.warehouse) {
 				update_values[warehouse_field] = r.warehouse;
 			}
+=======
+				"serial_and_batch_bundle": r.name,
+				"qty": Math.abs(r.total_qty)
+			}
+
+			if (r.warehouse) {
+				update_values[warehouse_field] = r.warehouse;
+			}
+
+			frappe.model.set_value(item_row.doctype, item_row.name, update_values);
+		}
+	});
+}
+>>>>>>> version-15
 
 			frappe.model.set_value(item_row.doctype, item_row.name, update_values);
 		}
@@ -3202,9 +3919,13 @@ erpnext.set_unit_price_items_note = (frm) => {
 	if (frm.doc.has_unit_price_items && !frm.is_new()) {
 		// Remove existing note
 		const $note = $(frm.layout.wrapper.find(".unit-price-items-note"));
+<<<<<<< HEAD
 		if ($note.length) {
 			$note.parent().remove();
 		}
+=======
+		if ($note.length) { $note.parent().remove(); }
+>>>>>>> version-15
 
 		frm.layout.show_message(
 			`<div class="unit-price-items-note">

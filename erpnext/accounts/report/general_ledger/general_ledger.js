@@ -223,8 +223,11 @@ frappe.query_reports["General Ledger"] = {
 			fieldtype: "Check",
 		},
 	],
+<<<<<<< HEAD
 	collapsible_filters: true,
 	seperate_check_filters: true,
+=======
+>>>>>>> version-15
 };
 
 erpnext.utils.add_dimensions("General Ledger", 15);

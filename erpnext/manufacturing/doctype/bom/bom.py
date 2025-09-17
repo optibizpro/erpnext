@@ -125,8 +125,11 @@ class BOM(WebsiteGenerator):
 		company: DF.Link
 		conversion_rate: DF.Float
 		currency: DF.Link
+<<<<<<< HEAD
 		default_source_warehouse: DF.Link | None
 		default_target_warehouse: DF.Link | None
+=======
+>>>>>>> version-15
 		description: DF.SmallText | None
 		exploded_items: DF.Table[BOMExplosionItem]
 		fg_based_operating_cost: DF.Check
@@ -138,7 +141,10 @@ class BOM(WebsiteGenerator):
 		item: DF.Link
 		item_name: DF.Data | None
 		items: DF.Table[BOMItem]
+<<<<<<< HEAD
 		track_semi_finished_goods: DF.Check
+=======
+>>>>>>> version-15
 		operating_cost: DF.Currency
 		operating_cost_per_bom_quantity: DF.Currency
 		operations: DF.Table[BOMOperation]
@@ -1420,12 +1426,20 @@ def add_additional_cost(stock_entry, work_order):
 	company_account = frappe.db.get_value(
 		"Company",
 		work_order.company,
+<<<<<<< HEAD
 		["default_expense_account", "default_operating_cost_account"],
+=======
+		["expenses_included_in_valuation", "default_operating_cost_account"],
+>>>>>>> version-15
 		as_dict=1,
 	)
 
 	expense_account = (
+<<<<<<< HEAD
 		company_account.default_operating_cost_account or company_account.default_expense_account
+=======
+		company_account.default_operating_cost_account or company_account.expenses_included_in_valuation
+>>>>>>> version-15
 	)
 	add_non_stock_items_cost(stock_entry, work_order, expense_account)
 	add_operations_cost(stock_entry, work_order, expense_account)
@@ -1777,6 +1791,12 @@ def get_scrap_items_from_sub_assemblies(bom_no, company, qty, scrap_items=None):
 		fields=["bom_no", "qty"],
 		order_by="idx asc",
 	)
+<<<<<<< HEAD
+=======
+	# fetch Scrap Items for Parent Bom
+	items = get_bom_items_as_dict(bom_no, company, qty=qty, fetch_exploded=0, fetch_scrap_items=1)
+	scrap_items.update(items)
+>>>>>>> version-15
 
 	for row in bom_items:
 		if not row.bom_no:

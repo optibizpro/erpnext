@@ -191,6 +191,7 @@ frappe.ui.form.on("Bank Statement Import", {
 				frm.dashboard.set_headline(message);
 			},
 		});
+<<<<<<< HEAD
 	},
 
 	import_mt940_fromat(frm) {
@@ -209,6 +210,8 @@ frappe.ui.form.on("Bank Statement Import", {
 			frm.set_df_property("html_5", "hidden", 1);
 		}
 		frm.set_value("import_mt940_fromat", frm.doc.import_mt940_fromat);
+=======
+>>>>>>> version-15
 	},
 
 	show_report_error_button(frm) {

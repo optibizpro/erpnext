@@ -656,7 +656,11 @@
  "icon": "fa fa-info-sign",
  "idx": 195,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-11 13:35:39.476016",
+=======
+ "modified": "2025-06-26 11:16:13.665866",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "CRM",
  "name": "Opportunity",

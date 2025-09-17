@@ -52,7 +52,10 @@ class PurchaseOrderItem(Document):
 		item_name: DF.Data
 		item_tax_rate: DF.Code | None
 		item_tax_template: DF.Link | None
+<<<<<<< HEAD
 		job_card: DF.Link | None
+=======
+>>>>>>> version-15
 		last_purchase_rate: DF.Currency
 		manufacturer: DF.Link | None
 		manufacturer_part_no: DF.Data | None

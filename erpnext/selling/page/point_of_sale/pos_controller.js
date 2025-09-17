@@ -148,11 +148,15 @@ erpnext.PointOfSale.Controller = class {
 				const profile = res.message;
 				Object.assign(this.settings, profile);
 				this.settings.customer_groups = profile.customer_groups.map((group) => group.name);
+<<<<<<< HEAD
 				this.settings.frm_doctype = invoice_doctype;
+=======
+>>>>>>> version-15
 				this.make_app();
 			},
 		});
 
+<<<<<<< HEAD
 		this.fetch_invoice_fields();
 		this.setup_listener_for_pos_closing();
 		this.check_outdated_pos_opening_entry();
@@ -191,6 +195,18 @@ erpnext.PointOfSale.Controller = class {
 					title: title,
 					indicator: "orange",
 					message: msg,
+=======
+		frappe.realtime.on(`poe_${this.pos_opening}_closed`, (data) => {
+			const route = frappe.get_route_str();
+			if (data && route == "point-of-sale") {
+				frappe.dom.freeze();
+				frappe.msgprint({
+					title: __("POS Closed"),
+					indicator: "orange",
+					message: __("POS has been closed at {0}. Please refresh the page.", [
+						frappe.datetime.str_to_user(data.creation).bold(),
+					]),
+>>>>>>> version-15
 					primary_action_label: __("Refresh"),
 					primary_action: {
 						action() {
@@ -228,7 +244,11 @@ erpnext.PointOfSale.Controller = class {
 		this.prepare_dom();
 		this.prepare_components();
 		this.prepare_menu();
+<<<<<<< HEAD
 		this.prepare_btns();
+=======
+		this.prepare_fullscreen_btn();
+>>>>>>> version-15
 		this.make_new_invoice();
 	}
 
@@ -253,6 +273,7 @@ erpnext.PointOfSale.Controller = class {
 		this.page.add_menu_item(__("Close the POS"), this.close_pos.bind(this), false, "Shift+Ctrl+C");
 	}
 
+<<<<<<< HEAD
 	prepare_btns() {
 		this.page.clear_custom_actions();
 		this.page.clear_icons();
@@ -285,6 +306,53 @@ erpnext.PointOfSale.Controller = class {
 	toggle_fullscreen_btn(show, hide) {
 		this.page.page_actions.find(hide).addClass("hide");
 		this.page.page_actions.find(show).removeClass("hide");
+=======
+		this.page.add_menu_item(__("Open Form View"), this.open_form_view.bind(this), false, "Ctrl+F");
+
+		this.page.add_menu_item(
+			__("Toggle Recent Orders"),
+			this.toggle_recent_order.bind(this),
+			false,
+			"Ctrl+O"
+		);
+
+		this.page.add_menu_item(__("Save as Draft"), this.save_draft_invoice.bind(this), false, "Ctrl+S");
+
+		this.page.add_menu_item(__("Close the POS"), this.close_pos.bind(this), false, "Shift+Ctrl+C");
+	}
+
+	prepare_fullscreen_btn() {
+		this.page.page_actions.find(".custom-actions").empty();
+
+		this.page.add_button(__("Full Screen"), null, { btn_class: "btn-default fullscreen-btn" });
+
+		this.bind_fullscreen_events();
+	}
+
+	bind_fullscreen_events() {
+		this.$fullscreen_btn = this.page.page_actions.find(".fullscreen-btn");
+
+		this.$fullscreen_btn.on("click", function () {
+			if (!document.fullscreenElement) {
+				document.documentElement.requestFullscreen();
+			} else if (document.exitFullscreen) {
+				document.exitFullscreen();
+			}
+		});
+
+		$(document).on("fullscreenchange", this.handle_fullscreen_change_event.bind(this));
+	}
+
+	handle_fullscreen_change_event() {
+		let enable_fullscreen_label = __("Full Screen");
+		let exit_fullscreen_label = __("Exit Full Screen");
+
+		if (document.fullscreenElement) {
+			this.$fullscreen_btn[0].innerText = exit_fullscreen_label;
+		} else {
+			this.$fullscreen_btn[0].innerText = enable_fullscreen_label;
+		}
+>>>>>>> version-15
 	}
 
 	open_form_view() {
@@ -294,7 +362,10 @@ erpnext.PointOfSale.Controller = class {
 
 	toggle_recent_order() {
 		const show = this.recent_order_list.$component.is(":hidden");
+<<<<<<< HEAD
 		this.page.btn_secondary.get(0).innerText = show ? __("Hide Recent Orders") : __("Recent Orders");
+=======
+>>>>>>> version-15
 		this.toggle_recent_order_list(show);
 	}
 
@@ -302,6 +373,7 @@ erpnext.PointOfSale.Controller = class {
 		const me = this;
 		if (!this.$components_wrapper.is(":visible")) return;
 
+<<<<<<< HEAD
 		if (this.frm.doc.items.length !== 0 && (this.frm.is_new() || this.frm.is_dirty())) {
 			if (this.settings.action_on_new_invoice === "Always Ask") {
 				frappe.confirm(
@@ -336,6 +408,32 @@ erpnext.PointOfSale.Controller = class {
 			() => this.toggle_components(true),
 			() => frappe.dom.unfreeze(),
 		]);
+=======
+		if (this.frm.doc.items.length == 0) {
+			frappe.show_alert({
+				message: __("You must add atleast one item to save it as draft."),
+				indicator: "red",
+			});
+			frappe.utils.play_sound("error");
+			return;
+		}
+
+		this.frm
+			.save(undefined, undefined, undefined, () => {
+				frappe.show_alert({
+					message: __("There was an error saving the document."),
+					indicator: "red",
+				});
+				frappe.utils.play_sound("error");
+			})
+			.then(() => {
+				frappe.run_serially([
+					() => frappe.dom.freeze(),
+					() => this.make_new_invoice(),
+					() => frappe.dom.unfreeze(),
+				]);
+			});
+>>>>>>> version-15
 	}
 
 	close_pos() {
@@ -485,10 +583,18 @@ erpnext.PointOfSale.Controller = class {
 				submit_invoice: () => {
 					this.frm.savesubmit().then((r) => {
 						this.toggle_components(false);
+<<<<<<< HEAD
 						this.toggle_submitted_invoice_summary(true);
 						frappe.show_alert({
 							indicator: "green",
 							message: __("POS invoice {0} created successfully", [r.doc.name]),
+=======
+						this.order_summary.toggle_component(true);
+						this.order_summary.load_summary_of(this.frm.doc, true);
+						frappe.show_alert({
+							indicator: "green",
+							message: __("POS invoice {0} created succesfully", [r.doc.name]),
+>>>>>>> version-15
 						});
 					});
 				},
@@ -500,9 +606,14 @@ erpnext.PointOfSale.Controller = class {
 		this.recent_order_list = new erpnext.PointOfSale.PastOrderList({
 			wrapper: this.$components_wrapper,
 			events: {
+<<<<<<< HEAD
 				open_invoice_data: (doctype, name) => {
 					if (!["POS Invoice", "Sales Invoice"].includes(doctype)) return;
 					frappe.db.get_doc(doctype, name).then((doc) => {
+=======
+				open_invoice_data: (name) => {
+					frappe.db.get_doc("POS Invoice", name).then((doc) => {
+>>>>>>> version-15
 						this.order_summary.load_summary_of(doc);
 					});
 				},
@@ -520,14 +631,22 @@ erpnext.PointOfSale.Controller = class {
 
 				process_return: (doctype, name) => {
 					this.recent_order_list.toggle_component(false);
+<<<<<<< HEAD
 					frappe.db.get_doc(doctype, name).then((doc) => {
+=======
+					frappe.db.get_doc("POS Invoice", name).then((doc) => {
+>>>>>>> version-15
 						frappe.run_serially([
 							() => frappe.dom.freeze(),
 							() => this.make_invoice_frm(doc.doctype),
 							() => this.make_return_invoice(doc),
 							() => this.cart.load_invoice(),
+<<<<<<< HEAD
 							() => this.toggle_components(true),
 							() => frappe.dom.unfreeze(),
+=======
+							() => this.item_selector.toggle_component(true),
+>>>>>>> version-15
 						]);
 					});
 				},
@@ -539,7 +658,11 @@ erpnext.PointOfSale.Controller = class {
 						() => this.frm.refresh(name),
 						() => this.frm.call("reset_mode_of_payments"),
 						() => this.cart.load_invoice(),
+<<<<<<< HEAD
 						() => this.toggle_components(true),
+=======
+						() => this.item_selector.toggle_component(true),
+>>>>>>> version-15
 					]);
 				},
 				delete_order: (doctype, name) => {
@@ -553,6 +676,7 @@ erpnext.PointOfSale.Controller = class {
 					frappe.run_serially([
 						() => frappe.dom.freeze(),
 						() => this.make_new_invoice(),
+<<<<<<< HEAD
 						() => this.toggle_components(true),
 						() => frappe.dom.unfreeze(),
 					]);
@@ -564,6 +688,13 @@ erpnext.PointOfSale.Controller = class {
 						() => frappe.dom.unfreeze(),
 					]);
 				},
+=======
+						() => this.item_selector.toggle_component(true),
+						() => this.cart.enable_customer_selection(),
+						() => frappe.dom.unfreeze(),
+					]);
+				},
+>>>>>>> version-15
 			},
 		});
 	}
@@ -586,11 +717,14 @@ erpnext.PointOfSale.Controller = class {
 
 		// do not show item details or payment if recent order is toggled off
 		!show ? this.item_details.toggle_component(false) || this.payment.toggle_component(false) : "";
+<<<<<<< HEAD
 	}
 
 	toggle_submitted_invoice_summary(show) {
 		this.order_summary.toggle_component(show);
 		this.order_summary.load_summary_of(this.frm.doc, true);
+=======
+>>>>>>> version-15
 	}
 
 	make_new_invoice() {
@@ -604,6 +738,7 @@ erpnext.PointOfSale.Controller = class {
 		]);
 	}
 
+<<<<<<< HEAD
 	make_invoice_frm(doctype) {
 		return new Promise((resolve) => {
 			if (this.frm && this.frm.doctype == doctype) {
@@ -611,20 +746,37 @@ erpnext.PointOfSale.Controller = class {
 				this.frm.doc.items = [];
 				this.frm.doc.is_pos = 1;
 				if (doctype == "Sales Invoice") this.frm.doc.is_created_using_pos = 1;
+=======
+	make_sales_invoice_frm() {
+		const doctype = "POS Invoice";
+		return new Promise((resolve) => {
+			if (this.frm) {
+				this.frm = this.get_new_frm(this.frm);
+				this.frm.doc.items = [];
+				this.frm.doc.is_pos = 1;
+>>>>>>> version-15
 				resolve();
 			} else {
 				frappe.model.with_doctype(doctype, () => {
 					this.frm = this.get_new_frm(undefined, doctype);
 					this.frm.doc.items = [];
 					this.frm.doc.is_pos = 1;
+<<<<<<< HEAD
 					if (doctype == "Sales Invoice") this.frm.doc.is_created_using_pos = 1;
+=======
+>>>>>>> version-15
 					resolve();
 				});
 			}
 		});
 	}
 
+<<<<<<< HEAD
 	get_new_frm(_frm, doctype = this.settings.frm_doctype) {
+=======
+	get_new_frm(_frm) {
+		const doctype = "POS Invoice";
+>>>>>>> version-15
 		const page = $("<div>");
 		const frm = _frm || new frappe.ui.form.Form(doctype, page, false);
 		const name = frappe.model.make_new_doc_and_get_name(doctype, true);
@@ -652,7 +804,13 @@ erpnext.PointOfSale.Controller = class {
 			callback: (r) => {
 				frappe.model.sync(r.message);
 				frappe.get_doc(r.message.doctype, r.message.name).__run_link_triggers = false;
+<<<<<<< HEAD
 				this.set_pos_profile_data();
+=======
+				this.set_pos_profile_data().then(() => {
+					frappe.dom.unfreeze();
+				});
+>>>>>>> version-15
 			},
 		});
 	}

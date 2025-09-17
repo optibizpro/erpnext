@@ -61,6 +61,12 @@ class TaxRule(Document):
 		to_date: DF.Date | None
 		use_for_shopping_cart: DF.Check
 	# end: auto-generated types
+<<<<<<< HEAD
+=======
+
+	def __setup__(self):
+		self.flags.ignore_these_exceptions_in_test = [ConflictingTaxRule]
+>>>>>>> version-15
 
 	def validate(self):
 		self.validate_tax_template()

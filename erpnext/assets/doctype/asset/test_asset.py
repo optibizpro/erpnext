@@ -255,6 +255,7 @@ class TestAsset(AssetSetup):
 			asset.gross_purchase_amount - asset.finance_books[0].value_after_depreciation,
 			asset.precision("gross_purchase_amount"),
 		)
+<<<<<<< HEAD
 
 		second_asset_depr_schedule.depreciation_amount = 9006.17
 		second_asset_depr_schedule.asset_doc = asset
@@ -265,6 +266,14 @@ class TestAsset(AssetSetup):
 			add_days(get_last_day(add_months(purchase_date, 1)), 1),
 			date,
 			original_schedule_date=get_last_day(date),
+=======
+		pro_rata_amount, _, _ = _get_pro_rata_amt(
+			asset.finance_books[0],
+			9000,
+			add_days(get_last_day(add_months(purchase_date, 1)), 1),
+			date,
+			original_schedule_date=get_last_day(nowdate()),
+>>>>>>> version-15
 		)
 		pro_rata_amount = flt(pro_rata_amount, asset.precision("gross_purchase_amount"))
 		self.assertEqual(
@@ -345,10 +354,19 @@ class TestAsset(AssetSetup):
 		self.assertEqual(second_asset_depr_schedule.status, "Active")
 		self.assertEqual(first_asset_depr_schedule.status, "Cancelled")
 
+<<<<<<< HEAD
 		asset.load_from_db()
 		accumulated_depr_amount = flt(
 			asset.gross_purchase_amount - asset.finance_books[0].value_after_depreciation,
 			asset.precision("gross_purchase_amount"),
+=======
+		pro_rata_amount, _, _ = _get_pro_rata_amt(
+			asset.finance_books[0],
+			9000,
+			add_days(get_last_day(add_months(purchase_date, 1)), 1),
+			date,
+			original_schedule_date=get_last_day(nowdate()),
+>>>>>>> version-15
 		)
 		pro_rata_amount = flt(accumulated_depr_amount - 18000)
 
@@ -370,6 +388,33 @@ class TestAsset(AssetSetup):
 		self.assertSequenceEqual(gle, expected_gle)
 
 		si.cancel()
+		self.assertEqual(frappe.db.get_value("Asset", asset.name, "status"), "Partially Depreciated")
+
+	def test_asset_status_after_sales_invoice_cancel(self):
+		from erpnext.accounts.doctype.sales_invoice.test_sales_invoice import create_sales_invoice
+
+		asset = create_asset(
+			calculate_depreciation=1,
+			available_for_use_date="2020-04-01",
+			purchase_date="2020-04-01",
+			expected_value_after_useful_life=0,
+			total_number_of_depreciations=5,
+			opening_number_of_booked_depreciations=2,
+			frequency_of_depreciation=12,
+			depreciation_start_date="2023-03-31",
+			opening_accumulated_depreciation=24000,
+			gross_purchase_amount=60000,
+			submit=1,
+		)
+
+		si = create_sales_invoice(
+			item_code="Macbook Pro", asset=asset.name, qty=1, rate=40000, posting_date=getdate("2023-05-23")
+		)
+		asset.load_from_db()
+		self.assertEqual(frappe.db.get_value("Asset", asset.name, "status"), "Sold")
+
+		si.cancel()
+		asset.load_from_db()
 		self.assertEqual(frappe.db.get_value("Asset", asset.name, "status"), "Partially Depreciated")
 
 	def test_gle_made_by_asset_sale_for_existing_asset(self):
@@ -471,6 +516,27 @@ class TestAsset(AssetSetup):
 
 		self.assertEqual(frappe.db.get_value("Asset", asset.name, "status"), "Sold")
 
+	def test_asset_splitting_without_depreciation(self):
+		asset = create_asset(
+			calculate_depreciation=0,
+			asset_quantity=10,
+			available_for_use_date="2020-01-01",
+			purchase_date="2020-01-01",
+			gross_purchase_amount=120000,
+			submit=1,
+		)
+
+		self.assertEqual(asset.asset_quantity, 10)
+		self.assertEqual(asset.gross_purchase_amount, 120000)
+
+		new_asset = split_asset(asset.name, 2)
+		asset.load_from_db()
+		self.assertEqual(asset.asset_quantity, 8)
+		self.assertEqual(asset.gross_purchase_amount, 96000)
+
+		self.assertEqual(new_asset.asset_quantity, 2)
+		self.assertEqual(new_asset.gross_purchase_amount, 24000)
+
 	def test_asset_splitting(self):
 		asset = create_asset(
 			calculate_depreciation=1,
@@ -480,10 +546,17 @@ class TestAsset(AssetSetup):
 			expected_value_after_useful_life=0,
 			total_number_of_depreciations=6,
 			opening_number_of_booked_depreciations=1,
+<<<<<<< HEAD
 			frequency_of_depreciation=12,
 			depreciation_start_date="2024-03-31",
 			opening_accumulated_depreciation=493.15,
 			gross_purchase_amount=12000,
+=======
+			frequency_of_depreciation=10,
+			depreciation_start_date="2021-01-01",
+			opening_accumulated_depreciation=20000,
+			gross_purchase_amount=120000,
+>>>>>>> version-15
 			submit=1,
 		)
 
@@ -1026,6 +1099,7 @@ class TestDepreciationBasics(AssetSetup):
 		asset.submit()
 
 		asset_depr_schedule_doc = get_asset_depr_schedule_doc(asset.name, "Active")
+<<<<<<< HEAD
 		asset_depr_schedule_doc.asset_doc = asset
 		asset_depr_schedule_doc.get_finance_book_row()
 		asset_depr_schedule_doc.fetch_asset_details()
@@ -1034,6 +1108,12 @@ class TestDepreciationBasics(AssetSetup):
 		asset_depr_schedule_doc.initialize_variables()
 
 		depreciation_amount = asset_depr_schedule_doc.get_depreciation_amount(0)
+=======
+
+		depreciation_amount, prev_per_day_depr = get_depreciation_amount(
+			asset_depr_schedule_doc, asset, 100000, 100000, asset.finance_books[0]
+		)
+>>>>>>> version-15
 		self.assertEqual(depreciation_amount, 30000)
 
 	def test_make_depr_schedule(self):
@@ -1329,8 +1409,28 @@ class TestDepreciationBasics(AssetSetup):
 			d.reference_name = asset.name
 		jv.voucher_type = "Depreciation Entry"
 
+<<<<<<< HEAD
 		with self.assertRaises(frappe.ValidationError):
 			jv.insert()
+=======
+		je = frappe.get_doc("Journal Entry", get_depr_schedule(asset.name, "Active")[0].journal_entry)
+		accounting_entries = [
+			{"account": entry.account, "debit": entry.debit, "credit": entry.credit} for entry in je.accounts
+		]
+
+		for entry in accounting_entries:
+			if entry["account"] == "_Test Depreciations - _TC":
+				self.assertTrue(entry["credit"])
+				self.assertFalse(entry["debit"])
+			else:
+				self.assertTrue(entry["debit"])
+				self.assertFalse(entry["credit"])
+
+		# resetting
+		depr_expense_account.root_type = "Expense"
+		depr_expense_account.parent_account = "Expenses - _TC"
+		depr_expense_account.save()
+>>>>>>> version-15
 
 	def test_clear_depr_schedule(self):
 		"""Tests if clear_depr_schedule() works as expected."""
@@ -1398,6 +1498,7 @@ class TestDepreciationBasics(AssetSetup):
 		asset.load_from_db()
 
 		asset_depr_schedule_doc_1 = get_asset_depr_schedule_doc(asset.name, "Active", "Test Finance Book 1")
+<<<<<<< HEAD
 		asset_depr_schedule_doc_1.clear()
 		self.assertEqual(len(asset_depr_schedule_doc_1.get("depreciation_schedule")), 3)
 
@@ -1407,6 +1508,17 @@ class TestDepreciationBasics(AssetSetup):
 
 		asset_depr_schedule_doc_3 = get_asset_depr_schedule_doc(asset.name, "Active", "Test Finance Book 3")
 		asset_depr_schedule_doc_3.clear()
+=======
+		asset_depr_schedule_doc_1.clear_depr_schedule()
+		self.assertEqual(len(asset_depr_schedule_doc_1.get("depreciation_schedule")), 3)
+
+		asset_depr_schedule_doc_2 = get_asset_depr_schedule_doc(asset.name, "Active", "Test Finance Book 2")
+		asset_depr_schedule_doc_2.clear_depr_schedule()
+		self.assertEqual(len(asset_depr_schedule_doc_2.get("depreciation_schedule")), 3)
+
+		asset_depr_schedule_doc_3 = get_asset_depr_schedule_doc(asset.name, "Active", "Test Finance Book 3")
+		asset_depr_schedule_doc_3.clear_depr_schedule()
+>>>>>>> version-15
 		self.assertEqual(len(asset_depr_schedule_doc_3.get("depreciation_schedule")), 0)
 
 	def test_depreciation_schedules_are_set_up_for_multiple_finance_books(self):
@@ -1532,7 +1644,10 @@ class TestDepreciationBasics(AssetSetup):
 		)
 
 		self.assertSequenceEqual(gle, expected_gle)
+<<<<<<< HEAD
 		self.assertEqual(asset.get("value_after_depreciation"), 70000)
+=======
+>>>>>>> version-15
 
 	def test_expected_value_change(self):
 		"""

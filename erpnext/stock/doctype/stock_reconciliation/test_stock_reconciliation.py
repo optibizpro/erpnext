@@ -7,7 +7,11 @@
 import json
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 from frappe.utils import add_days, cstr, flt, nowdate, nowtime
 
 from erpnext.accounts.utils import get_stock_and_account_balance
@@ -673,7 +677,11 @@ class TestStockReconciliation(IntegrationTestCase, StockTestMixin):
 		self.assertEqual(flt(sl_entry.actual_qty), 1.0)
 		self.assertEqual(flt(sl_entry.qty_after_transaction), 1.0)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Stock Reposting Settings", {"item_based_reposting": 0})
+=======
+	@change_settings("Stock Reposting Settings", {"item_based_reposting": 0})
+>>>>>>> version-15
 	def test_backdated_stock_reco_entry(self):
 		from erpnext.stock.doctype.stock_entry.test_stock_entry import make_stock_entry
 

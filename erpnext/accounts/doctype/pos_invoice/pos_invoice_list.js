@@ -18,13 +18,19 @@ frappe.listview_settings["POS Invoice"] = {
 			Draft: "red",
 			Unpaid: "orange",
 			Paid: "green",
+<<<<<<< HEAD
 			"Partly Paid": "yellow",
+=======
+>>>>>>> version-15
 			Submitted: "blue",
 			Consolidated: "green",
 			Return: "darkgrey",
 			"Unpaid and Discounted": "orange",
 			"Overdue and Discounted": "red",
+<<<<<<< HEAD
 			"Partly Paid and Discounted": "yellow",
+=======
+>>>>>>> version-15
 			Overdue: "red",
 		};
 		return [__(doc.status), status_color[doc.status], "status,=," + doc.status];

@@ -4,7 +4,11 @@
 
 import frappe
 from frappe import qb
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 from frappe.utils import add_days, add_years, flt, getdate, nowdate, today
 from frappe.utils.data import getdate as convert_to_date
 
@@ -2040,9 +2044,13 @@ class TestPaymentReconciliation(IntegrationTestCase):
 
 	def test_reconciliation_on_closed_period_payment(self):
 		# create backdated fiscal year
+<<<<<<< HEAD
 		first_fy_start_date = frappe.db.get_value(
 			"Fiscal Year", {"disabled": 0}, [{"MIN": "year_start_date"}]
 		)
+=======
+		first_fy_start_date = frappe.db.get_value("Fiscal Year", {"disabled": 0}, "min(year_start_date)")
+>>>>>>> version-15
 		prev_fy_start_date = add_years(first_fy_start_date, -1)
 		prev_fy_end_date = add_days(first_fy_start_date, -1)
 		create_fiscal_year(
@@ -2222,9 +2230,13 @@ class TestPaymentReconciliation(IntegrationTestCase):
 			],
 			as_dict=True,
 		)
+<<<<<<< HEAD
 		first_fy_start_date = frappe.db.get_value(
 			"Fiscal Year", {"disabled": 0}, [{"MIN": "year_start_date"}]
 		)
+=======
+		first_fy_start_date = frappe.db.get_value("Fiscal Year", {"disabled": 0}, "min(year_start_date)")
+>>>>>>> version-15
 		prev_fy_start_date = add_years(first_fy_start_date, -1)
 		prev_fy_end_date = add_days(first_fy_start_date, -1)
 

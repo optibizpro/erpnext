@@ -31,6 +31,7 @@ frappe.ui.form.on("Job Card", {
 			};
 		});
 
+<<<<<<< HEAD
 		frm.set_query("operation", "time_logs", () => {
 			let operations = (frm.doc.sub_operations || []).map((d) => d.sub_operation);
 			return {
@@ -51,6 +52,8 @@ frappe.ui.form.on("Job Card", {
 			};
 		});
 
+=======
+>>>>>>> version-15
 		frm.set_indicator_formatter("sub_operation", function (doc) {
 			if (doc.status == "Pending") {
 				return "red";
@@ -60,6 +63,7 @@ frappe.ui.form.on("Job Card", {
 		});
 	},
 
+<<<<<<< HEAD
 	set_company_filters(frm, fieldname) {
 		frm.set_query(fieldname, () => {
 			return {
@@ -123,16 +127,26 @@ frappe.ui.form.on("Job Card", {
 		let has_items = frm.doc.items && frm.doc.items.length;
 		frm.trigger("make_fields_read_only");
 
+=======
+	refresh: function (frm) {
+		frappe.flags.pause_job = 0;
+		frappe.flags.resume_job = 0;
+		let has_items = frm.doc.items && frm.doc.items.length;
+
+>>>>>>> version-15
 		if (!frm.is_new() && frm.doc.__onload?.work_order_closed) {
 			frm.disable_save();
 			return;
 		}
 
+<<<<<<< HEAD
 		if (frm.doc.is_subcontracted) {
 			frm.trigger("make_subcontracting_po");
 			return;
 		}
 
+=======
+>>>>>>> version-15
 		let has_stock_entry = frm.doc.__onload && frm.doc.__onload.has_stock_entry ? true : false;
 
 		frm.toggle_enable("for_quantity", !has_stock_entry);
@@ -146,7 +160,11 @@ frappe.ui.form.on("Job Card", {
 			let to_request = frm.doc.for_quantity > frm.doc.transferred_qty;
 			let excess_transfer_allowed = frm.doc.__onload.job_card_excess_transfer;
 
+<<<<<<< HEAD
 			if (has_items && (to_request || excess_transfer_allowed)) {
+=======
+			if (to_request || excess_transfer_allowed) {
+>>>>>>> version-15
 				frm.add_custom_button(
 					__("Material Request"),
 					() => {
@@ -160,7 +178,11 @@ frappe.ui.form.on("Job Card", {
 			// in case of multiple items in JC
 			let to_transfer = frm.doc.items.some((row) => row.transferred_qty < row.required_qty);
 
+<<<<<<< HEAD
 			if (has_items && (to_transfer || excess_transfer_allowed)) {
+=======
+			if (to_transfer || excess_transfer_allowed) {
+>>>>>>> version-15
 				frm.add_custom_button(
 					__("Material Transfer"),
 					() => {
@@ -171,7 +193,11 @@ frappe.ui.form.on("Job Card", {
 			}
 		}
 
+<<<<<<< HEAD
 		if (frm.doc.docstatus == 1 && !frm.doc.is_corrective_job_card && !frm.doc.finished_good) {
+=======
+		if (frm.doc.docstatus == 1 && !frm.doc.is_corrective_job_card) {
+>>>>>>> version-15
 			frm.trigger("setup_corrective_job_card");
 		}
 
@@ -188,6 +214,7 @@ frappe.ui.form.on("Job Card", {
 		frm.trigger("toggle_operation_number");
 
 		if (
+<<<<<<< HEAD
 			frm.doc.for_quantity + frm.doc.process_loss_qty > frm.doc.total_completed_qty &&
 			(frm.doc.skip_material_transfer ||
 				frm.doc.transferred_qty >= frm.doc.for_quantity + frm.doc.process_loss_qty ||
@@ -232,6 +259,31 @@ frappe.ui.form.on("Job Card", {
 						},
 					});
 				});
+=======
+			frm.doc.docstatus == 0 &&
+			!frm.is_new() &&
+			(frm.doc.for_quantity > frm.doc.total_completed_qty || !frm.doc.for_quantity) &&
+			(frm.doc.items || !frm.doc.items.length || frm.doc.for_quantity == frm.doc.transferred_qty)
+		) {
+			// if Job Card is link to Work Order, the job card must not be able to start if Work Order not "Started"
+			// and if stock mvt for WIP is required
+			if (frm.doc.work_order) {
+				frappe.db.get_value(
+					"Work Order",
+					frm.doc.work_order,
+					["skip_transfer", "status"],
+					(result) => {
+						if (
+							result.skip_transfer === 1 ||
+							result.status == "In Process" ||
+							frm.doc.transferred_qty > 0 ||
+							!frm.doc.items.length
+						) {
+							frm.trigger("prepare_timer_buttons");
+						}
+					}
+				);
+>>>>>>> version-15
 			} else {
 				let manufactured_qty = frm.doc.manufactured_qty || frm.doc.total_completed_qty;
 				if (frm.doc.for_quantity - (manufactured_qty + frm.doc.process_loss_qty) > 0) {
@@ -263,7 +315,11 @@ frappe.ui.form.on("Job Card", {
 
 		if (frm.doc.work_order) {
 			frappe.db.get_value("Work Order", frm.doc.work_order, "transfer_material_against").then((r) => {
+<<<<<<< HEAD
 				if (r.message.transfer_material_against == "Work Order" && !frm.doc.operation_row_id) {
+=======
+				if (r.message.transfer_material_against == "Work Order") {
+>>>>>>> version-15
 					frm.set_df_property("items", "hidden", 1);
 				}
 			});
@@ -281,6 +337,7 @@ frappe.ui.form.on("Job Card", {
 		}
 	},
 
+<<<<<<< HEAD
 	complete_job_card(frm) {
 		let fields = [
 			{
@@ -437,6 +494,8 @@ frappe.ui.form.on("Job Card", {
 		);
 	},
 
+=======
+>>>>>>> version-15
 	setup_quality_inspection: function (frm) {
 		let quality_inspection_field = frm.get_docfield("quality_inspection");
 		quality_inspection_field.get_route_options_for_new_doc = function (frm) {
@@ -565,6 +624,93 @@ frappe.ui.form.on("Job Card", {
 		frm.toggle_reqd("operation_row_number", !frm.doc.operation_id && frm.doc.operation);
 	},
 
+<<<<<<< HEAD
+=======
+	prepare_timer_buttons: function (frm) {
+		frm.trigger("make_dashboard");
+
+		if (!frm.doc.started_time && !frm.doc.current_time) {
+			frm.add_custom_button(__("Start Job"), () => {
+				if ((frm.doc.employee && !frm.doc.employee.length) || !frm.doc.employee) {
+					frappe.prompt(
+						{
+							fieldtype: "Table MultiSelect",
+							label: __("Select Employees"),
+							options: "Job Card Time Log",
+							fieldname: "employees",
+						},
+						(d) => {
+							frm.events.start_job(frm, "Work In Progress", d.employees);
+						},
+						__("Assign Job to Employee")
+					);
+				} else {
+					frm.events.start_job(frm, "Work In Progress", frm.doc.employee);
+				}
+			}).addClass("btn-primary");
+		} else if (frm.doc.status == "On Hold") {
+			frm.add_custom_button(__("Resume Job"), () => {
+				frm.events.start_job(frm, "Resume Job", frm.doc.employee);
+			}).addClass("btn-primary");
+		} else {
+			frm.add_custom_button(__("Pause Job"), () => {
+				frm.events.complete_job(frm, "On Hold");
+			});
+
+			frm.add_custom_button(__("Complete Job"), () => {
+				var sub_operations = frm.doc.sub_operations;
+
+				let set_qty = true;
+				if (sub_operations && sub_operations.length > 1) {
+					set_qty = false;
+					let last_op_row = sub_operations[sub_operations.length - 2];
+
+					if (last_op_row.status == "Complete") {
+						set_qty = true;
+					}
+				}
+
+				if (set_qty) {
+					frappe.prompt(
+						{
+							fieldtype: "Float",
+							label: __("Completed Quantity"),
+							fieldname: "qty",
+							default: frm.doc.for_quantity - frm.doc.total_completed_qty,
+						},
+						(data) => {
+							frm.events.complete_job(frm, "Complete", data.qty);
+						},
+						__("Enter Value")
+					);
+				} else {
+					frm.events.complete_job(frm, "Complete", 0.0);
+				}
+			}).addClass("btn-primary");
+		}
+	},
+
+	start_job: function (frm, status, employee) {
+		const args = {
+			job_card_id: frm.doc.name,
+			start_time: frappe.datetime.now_datetime(),
+			employees: employee,
+			status: status,
+		};
+		frm.events.make_time_log(frm, args);
+	},
+
+	complete_job: function (frm, status, completed_qty) {
+		const args = {
+			job_card_id: frm.doc.name,
+			complete_time: frappe.datetime.now_datetime(),
+			status: status,
+			completed_qty: completed_qty,
+		};
+		frm.events.make_time_log(frm, args);
+	},
+
+>>>>>>> version-15
 	make_time_log: function (frm, args) {
 		frm.events.update_sub_operation(frm, args);
 
@@ -611,7 +757,11 @@ frappe.ui.form.on("Job Card", {
 		function updateStopwatch(increment) {
 			var hours = Math.floor(increment / 3600);
 			var minutes = Math.floor((increment - hours * 3600) / 60);
+<<<<<<< HEAD
 			var seconds = flt(increment - hours * 3600 - minutes * 60, 2);
+=======
+			var seconds = increment - hours * 3600 - minutes * 60;
+>>>>>>> version-15
 
 			$(section)
 				.find(".hours")
@@ -643,6 +793,7 @@ frappe.ui.form.on("Job Card", {
 			</div>`;
 
 		var section = frm.toolbar.page.add_inner_message(timer);
+<<<<<<< HEAD
 		let currentIncrement = frm.events.get_current_time(frm);
 		if (frm.doc.time_logs?.length && frm.doc.time_logs[cint(frm.doc.time_logs.length) - 1].to_time) {
 			updateStopwatch(currentIncrement);
@@ -671,6 +822,23 @@ frappe.ui.form.on("Job Card", {
 		return current_time;
 	},
 
+=======
+
+		let currentIncrement = frm.doc.current_time || 0;
+		if (frm.doc.started_time || frm.doc.current_time) {
+			if (frm.doc.status == "On Hold") {
+				updateStopwatch(currentIncrement);
+			} else {
+				currentIncrement += moment(frappe.datetime.now_datetime()).diff(
+					moment(frm.doc.started_time),
+					"seconds"
+				);
+				initialiseTimer();
+			}
+		}
+	},
+
+>>>>>>> version-15
 	hide_timer: function (frm) {
 		frm.toolbar.page.inner_toolbar.find(".stopwatch").remove();
 	},
@@ -724,6 +892,7 @@ frappe.ui.form.on("Job Card", {
 
 		refresh_field("total_completed_qty");
 	},
+<<<<<<< HEAD
 
 	source_warehouse(frm) {
 		if (frm.doc.source_warehouse) {
@@ -744,12 +913,19 @@ frappe.ui.form.on("Job Card Time Log", {
 			});
 		}
 
+=======
+});
+
+frappe.ui.form.on("Job Card Time Log", {
+	completed_qty: function (frm) {
+>>>>>>> version-15
 		frm.events.set_total_completed_qty(frm);
 	},
 
 	to_time: function (frm) {
 		frm.set_value("started_time", "");
 	},
+<<<<<<< HEAD
 
 	time_in_mins(frm, cdt, cdn) {
 		let d = locals[cdt][cdn];
@@ -782,3 +958,6 @@ function get_last_completed_row(time_logs) {
 function get_last_row(time_logs) {
 	return time_logs[time_logs.length - 1] || {};
 }
+=======
+});
+>>>>>>> version-15

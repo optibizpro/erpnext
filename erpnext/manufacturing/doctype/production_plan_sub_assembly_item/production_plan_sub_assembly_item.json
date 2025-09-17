@@ -20,6 +20,11 @@
   "qty",
   "subcontracting_section",
   "supplier",
+<<<<<<< HEAD
+=======
+  "work_order_details_section",
+  "wo_produced_qty",
+>>>>>>> version-15
   "purchase_order",
   "work_order_details_section",
   "production_plan_item",
@@ -53,7 +58,11 @@
    "depends_on": "eval:doc.type_of_manufacturing == \"In House\"",
    "fieldname": "work_order_details_section",
    "fieldtype": "Section Break",
+<<<<<<< HEAD
    "label": "Manufacturing"
+=======
+   "label": "Reference"
+>>>>>>> version-15
   },
   {
    "fieldname": "column_break_7",
@@ -156,6 +165,7 @@
    "columns": 2,
    "fieldname": "fg_warehouse",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Target Warehouse",
    "options": "Warehouse"
   },
@@ -176,7 +186,11 @@
    "options": "Supplier"
   },
   {
+<<<<<<< HEAD
    "columns": 2,
+=======
+   "columns": 1,
+>>>>>>> version-15
    "fieldname": "schedule_date",
    "fieldtype": "Datetime",
    "label": "Schedule Date"
@@ -214,6 +228,7 @@
    "read_only": 1
   },
   {
+<<<<<<< HEAD
    "columns": 2,
    "fieldname": "required_qty",
    "fieldtype": "Float",
@@ -234,6 +249,8 @@
    "read_only": 1
   },
   {
+=======
+>>>>>>> version-15
    "fieldname": "ordered_qty",
    "fieldtype": "Float",
    "label": "Ordered Qty",

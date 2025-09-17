@@ -18,11 +18,15 @@ class BinWiseValuation(ABC):
 
 	@abstractmethod
 	def remove_stock(
+<<<<<<< HEAD
 		self,
 		qty: float,
 		outgoing_rate: float = 0.0,
 		rate_generator: Callable[[], float] | None = None,
 		is_return_purchase_entry: bool = False,
+=======
+		self, qty: float, outgoing_rate: float = 0.0, rate_generator: Callable[[], float] | None = None
+>>>>>>> version-15
 	) -> list[StockBin]:
 		pass
 
@@ -100,11 +104,15 @@ class FIFOValuation(BinWiseValuation):
 					self.queue[-1][QTY] = qty
 
 	def remove_stock(
+<<<<<<< HEAD
 		self,
 		qty: float,
 		outgoing_rate: float = 0.0,
 		rate_generator: Callable[[], float] | None = None,
 		is_return_purchase_entry: bool = False,
+=======
+		self, qty: float, outgoing_rate: float = 0.0, rate_generator: Callable[[], float] | None = None
+>>>>>>> version-15
 	) -> list[StockBin]:
 		"""Remove stock from the queue and return popped bins.
 
@@ -210,11 +218,15 @@ class LIFOValuation(BinWiseValuation):
 					self.stack[-1][QTY] = qty
 
 	def remove_stock(
+<<<<<<< HEAD
 		self,
 		qty: float,
 		outgoing_rate: float = 0.0,
 		rate_generator: Callable[[], float] | None = None,
 		is_return_purchase_entry: bool = False,
+=======
+		self, qty: float, outgoing_rate: float = 0.0, rate_generator: Callable[[], float] | None = None
+>>>>>>> version-15
 	) -> list[StockBin]:
 		"""Remove stock from the stack and return popped bins.
 

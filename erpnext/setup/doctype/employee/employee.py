@@ -86,6 +86,12 @@ class Employee(NestedSet):
 
 	def update_user_permissions(self):
 		if not self.has_value_changed("user_id") and not self.has_value_changed("create_user_permission"):
+<<<<<<< HEAD
+=======
+			return
+
+		if not has_permission("User Permission", ptype="write", raise_exception=False):
+>>>>>>> version-15
 			return
 
 		employee_user_permission_exists = frappe.db.exists(
@@ -234,6 +240,27 @@ def validate_employee_role(doc, method=None, ignore_emp_check=False):
 	# called via User hook
 	if not ignore_emp_check:
 		if frappe.db.get_value("Employee", {"user_id": doc.name}):
+<<<<<<< HEAD
+=======
+			return
+
+	user_roles = [d.role for d in doc.get("roles")]
+	if "Employee" in user_roles:
+		frappe.msgprint(_("User {0}: Removed Employee role as there is no mapped employee.").format(doc.name))
+		doc.get("roles").remove(doc.get("roles", {"role": "Employee"})[0])
+
+	if "Employee Self Service" in user_roles:
+		frappe.msgprint(
+			_("User {0}: Removed Employee Self Service role as there is no mapped employee.").format(doc.name)
+		)
+		doc.get("roles").remove(doc.get("roles", {"role": "Employee Self Service"})[0])
+
+
+def update_user_permissions(doc, method):
+	# called via User hook
+	if "Employee" in [d.role for d in doc.get("roles")]:
+		if not has_permission("User Permission", ptype="write", raise_exception=False):
+>>>>>>> version-15
 			return
 
 	user_roles = [d.role for d in doc.get("roles")]

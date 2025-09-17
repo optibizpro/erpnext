@@ -6,7 +6,11 @@ import json
 from collections import defaultdict
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase, change_settings
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 from frappe.utils import add_days, cstr, flt, getdate, nowdate, nowtime, today
 
 from erpnext.accounts.doctype.account.test_account import get_inventory_account
@@ -45,7 +49,11 @@ from erpnext.stock.doctype.warehouse.test_warehouse import get_warehouse
 from erpnext.stock.stock_ledger import get_previous_sle
 
 
+<<<<<<< HEAD
 class TestDeliveryNote(IntegrationTestCase):
+=======
+class TestDeliveryNote(FrappeTestCase):
+>>>>>>> version-15
 	def test_delivery_note_qty(self):
 		dn = create_delivery_note(qty=0, do_not_save=True)
 		with self.assertRaises(InvalidQtyError):
@@ -2492,7 +2500,11 @@ class TestDeliveryNote(IntegrationTestCase):
 			make_stock_entry(item_code=item.name, target="_Test Warehouse - _TC", qty=5, basic_rate=100)
 
 		dn = create_delivery_note(
+<<<<<<< HEAD
 			item_code=batch_item.name,
+=======
+			item_code=batch_item,
+>>>>>>> version-15
 			qty=5,
 			rate=500,
 			use_serial_batch_fields=1,
@@ -2524,10 +2536,13 @@ class TestDeliveryNote(IntegrationTestCase):
 			if row.item_code == serial_item.name:
 				self.assertTrue(row.serial_no)
 
+<<<<<<< HEAD
 			if row.item_code == batch_serial_item.name:
 				self.assertTrue(row.batch_no)
 				self.assertTrue(row.serial_no)
 
+=======
+>>>>>>> version-15
 	def test_delivery_note_return_for_batch_item_with_different_warehouse(self):
 		from erpnext.stock.doctype.delivery_note.delivery_note import make_sales_return
 		from erpnext.stock.doctype.warehouse.test_warehouse import create_warehouse
@@ -2620,6 +2635,7 @@ class TestDeliveryNote(IntegrationTestCase):
 		self.assertEqual(dn.per_billed, 100)
 		self.assertEqual(dn.per_returned, 100)
 
+<<<<<<< HEAD
 	def test_packed_item_serial_no_status(self):
 		from erpnext.selling.doctype.product_bundle.test_product_bundle import make_product_bundle
 		from erpnext.stock.doctype.item.test_item import make_item
@@ -2663,6 +2679,8 @@ class TestDeliveryNote(IntegrationTestCase):
 			status = frappe.db.get_value("Serial No", row, "status")
 			self.assertEqual(status, "Active")
 
+=======
+>>>>>>> version-15
 
 def create_delivery_note(**args):
 	dn = frappe.new_doc("Delivery Note")
@@ -2715,8 +2733,13 @@ def create_delivery_note(**args):
 		{
 			"item_code": args.item or args.item_code or "_Test Item",
 			"warehouse": args.warehouse or "_Test Warehouse - _TC",
+<<<<<<< HEAD
 			"qty": args.get("qty", 1),
 			"rate": args.get("rate", 100),
+=======
+			"qty": args.qty if args.get("qty") is not None else 1,
+			"rate": args.rate if args.get("rate") is not None else 100,
+>>>>>>> version-15
 			"conversion_factor": 1.0,
 			"serial_and_batch_bundle": bundle_id,
 			"allow_zero_valuation_rate": args.allow_zero_valuation_rate or 1,

@@ -202,7 +202,17 @@ frappe.ui.form.on("Work Order", {
 				frm.doc.operations &&
 				frm.doc.operations.length
 			) {
+<<<<<<< HEAD
 				if (frm.doc.__onload?.show_create_job_card_button) {
+=======
+				const not_completed = frm.doc.operations.filter((d) => {
+					if (d.status != "Completed") {
+						return true;
+					}
+				});
+
+				if (not_completed && not_completed.length) {
+>>>>>>> version-15
 					frm.add_custom_button(__("Create Job Card"), () => {
 						frm.trigger("make_job_card");
 					}).addClass("btn-primary");
@@ -238,6 +248,7 @@ frappe.ui.form.on("Work Order", {
 
 		frm.trigger("add_custom_button_to_return_components");
 		frm.trigger("allow_alternative_item");
+<<<<<<< HEAD
 		frm.trigger("hide_reserve_stock_button");
 	},
 
@@ -262,6 +273,10 @@ frappe.ui.form.on("Work Order", {
 		return has_reserved_stock;
 	},
 
+=======
+	},
+
+>>>>>>> version-15
 	add_custom_button_to_return_components: function (frm) {
 		if (frm.doc.docstatus === 1 && ["Closed", "Completed"].includes(frm.doc.status)) {
 			let non_consumed_items = frm.doc.required_items.filter((d) => {
@@ -345,6 +360,7 @@ frappe.ui.form.on("Work Order", {
 						read_only: 1,
 					},
 					{
+<<<<<<< HEAD
 						fieldtype: "Check",
 						fieldname: "skip_material_transfer",
 						label: __("Skip Material Transfer"),
@@ -354,6 +370,11 @@ frappe.ui.form.on("Work Order", {
 						fieldtype: "Check",
 						fieldname: "backflush_from_wip_warehouse",
 						label: __("Backflush Materials From WIP Warehouse"),
+=======
+						fieldtype: "Link",
+						fieldname: "bom",
+						label: __("BOM"),
+>>>>>>> version-15
 						read_only: 1,
 					},
 				],
@@ -401,8 +422,12 @@ frappe.ui.form.on("Work Order", {
 						qty: pending_qty,
 						pending_qty: pending_qty,
 						sequence_id: data.sequence_id,
+<<<<<<< HEAD
 						skip_material_transfer: data.skip_material_transfer,
 						backflush_from_wip_warehouse: data.backflush_from_wip_warehouse,
+=======
+						bom: data.bom,
+>>>>>>> version-15
 					});
 				}
 			}
@@ -722,6 +747,7 @@ erpnext.work_order = {
 				);
 			}
 
+<<<<<<< HEAD
 			erpnext.work_order.setup_stock_reservation(frm);
 
 			if (!frm.doc.track_semi_finished_goods) {
@@ -764,6 +790,24 @@ erpnext.work_order = {
 							});
 						}
 					}
+=======
+			const show_start_btn =
+				frm.doc.skip_transfer || frm.doc.transfer_material_against == "Job Card" ? 0 : 1;
+
+			if (show_start_btn) {
+				let pending_to_transfer = frm.doc.required_items.some(
+					(item) => flt(item.transferred_qty) < flt(item.required_qty)
+				);
+				if (pending_to_transfer && frm.doc.status != "Stopped") {
+					frm.has_start_btn = true;
+					frm.add_custom_button(__("Create Pick List"), function () {
+						erpnext.work_order.create_pick_list(frm);
+					});
+					var start_btn = frm.add_custom_button(__("Start"), function () {
+						erpnext.work_order.make_se(frm, "Material Transfer for Manufacture");
+					});
+					start_btn.addClass("btn-primary");
+>>>>>>> version-15
 				}
 			}
 
@@ -795,6 +839,10 @@ erpnext.work_order = {
 									);
 								}
 							);
+<<<<<<< HEAD
+=======
+							consumption_btn.addClass("btn-primary");
+>>>>>>> version-15
 						}
 					}
 				}
@@ -837,6 +885,7 @@ erpnext.work_order = {
 			}
 		}
 	},
+<<<<<<< HEAD
 
 	setup_stock_reservation(frm) {
 		if (frm.doc.docstatus === 1 && frm.doc.reserve_stock) {
@@ -892,6 +941,31 @@ erpnext.work_order = {
 		frm.set_value("total_operating_cost", flt(frm.doc.additional_operating_cost) + variable_cost);
 	},
 
+=======
+	calculate_cost: function (doc) {
+		if (doc.operations) {
+			var op = doc.operations;
+			doc.planned_operating_cost = 0.0;
+			for (var i = 0; i < op.length; i++) {
+				var planned_operating_cost = flt((flt(op[i].hour_rate) * flt(op[i].time_in_mins)) / 60, 2);
+				frappe.model.set_value(
+					"Work Order Operation",
+					op[i].name,
+					"planned_operating_cost",
+					planned_operating_cost
+				);
+				doc.planned_operating_cost += planned_operating_cost;
+			}
+			refresh_field("planned_operating_cost");
+		}
+	},
+
+	calculate_total_cost: function (frm) {
+		let variable_cost = flt(frm.doc.actual_operating_cost) || flt(frm.doc.planned_operating_cost);
+		frm.set_value("total_operating_cost", flt(frm.doc.additional_operating_cost) + variable_cost);
+	},
+
+>>>>>>> version-15
 	set_default_warehouse: function (frm) {
 		if (!(frm.doc.wip_warehouse || frm.doc.fg_warehouse)) {
 			frappe.call({
@@ -988,6 +1062,7 @@ erpnext.work_order = {
 		});
 	},
 
+<<<<<<< HEAD
 	make_se: function (frm, purpose, qty) {
 		if (qty) {
 			frappe
@@ -1017,6 +1092,21 @@ erpnext.work_order = {
 					frappe.set_route("Form", stock_entry.doctype, stock_entry.name);
 				});
 		}
+=======
+	make_se: function (frm, purpose) {
+		this.show_prompt_for_qty_input(frm, purpose)
+			.then((data) => {
+				return frappe.xcall("erpnext.manufacturing.doctype.work_order.work_order.make_stock_entry", {
+					work_order_id: frm.doc.name,
+					purpose: purpose,
+					qty: data.qty,
+				});
+			})
+			.then((stock_entry) => {
+				frappe.model.sync(stock_entry);
+				frappe.set_route("Form", stock_entry.doctype, stock_entry.name);
+			});
+>>>>>>> version-15
 	},
 
 	create_pick_list: function (frm, purpose = "Material Transfer for Manufacture") {

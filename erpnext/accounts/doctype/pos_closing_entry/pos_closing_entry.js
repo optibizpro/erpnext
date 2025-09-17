@@ -2,8 +2,13 @@
 // For license information, please see license.txt
 
 frappe.ui.form.on("POS Closing Entry", {
+<<<<<<< HEAD
 	onload: async function (frm) {
 		frm.ignore_doctypes_on_cancel_all = ["POS Invoice Merge Log", "Sales Invoice"];
+=======
+	onload: function (frm) {
+		frm.ignore_doctypes_on_cancel_all = ["POS Invoice Merge Log"];
+>>>>>>> version-15
 		frm.set_query("pos_profile", function (doc) {
 			return {
 				filters: { user: doc.user },
@@ -80,7 +85,11 @@ frappe.ui.form.on("POS Closing Entry", {
 			frappe.run_serially([
 				() => frappe.dom.freeze(__("Loading Invoices! Please Wait...")),
 				() => frm.trigger("set_opening_amounts"),
+<<<<<<< HEAD
 				() => frm.trigger("get_invoices"),
+=======
+				() => frm.trigger("get_pos_invoices"),
+>>>>>>> version-15
 				() => frappe.dom.unfreeze(),
 			]);
 		}
@@ -102,7 +111,11 @@ frappe.ui.form.on("POS Closing Entry", {
 
 	get_invoices(frm) {
 		return frappe.call({
+<<<<<<< HEAD
 			method: "erpnext.accounts.doctype.pos_closing_entry.pos_closing_entry.get_invoices",
+=======
+			method: "erpnext.accounts.doctype.pos_closing_entry.pos_closing_entry.get_pos_invoices",
+>>>>>>> version-15
 			args: {
 				start: frappe.datetime.get_datetime_as_string(frm.doc.period_start_date),
 				end: frappe.datetime.get_datetime_as_string(frm.doc.period_end_date),
@@ -115,9 +128,54 @@ frappe.ui.form.on("POS Closing Entry", {
 				refresh_payments(r.message.payments, frm);
 				add_taxes(r.message.taxes, frm);
 				refresh_fields(frm);
+<<<<<<< HEAD
 			},
 		});
 	},
+=======
+				set_html_data(frm);
+			},
+		});
+	},
+
+	before_save: async function (frm) {
+		frappe.dom.freeze(__("Processing Sales! Please Wait..."));
+
+		frm.set_value("grand_total", 0);
+		frm.set_value("net_total", 0);
+		frm.set_value("total_quantity", 0);
+		frm.set_value("taxes", []);
+
+		for (let row of frm.doc.payment_reconciliation) {
+			row.expected_amount = row.opening_amount;
+		}
+
+		await Promise.all([
+			frappe.call({
+				method: "erpnext.accounts.doctype.pos_closing_entry.pos_closing_entry.get_pos_invoices",
+				args: {
+					start: frappe.datetime.get_datetime_as_string(frm.doc.period_start_date),
+					end: frappe.datetime.get_datetime_as_string(frm.doc.period_end_date),
+					pos_profile: frm.doc.pos_profile,
+					user: frm.doc.user,
+				},
+				callback: (r) => {
+					let pos_invoices = r.message;
+					for (let doc of pos_invoices) {
+						frm.doc.grand_total += flt(doc.grand_total);
+						frm.doc.net_total += flt(doc.net_total);
+						frm.doc.total_quantity += flt(doc.total_qty);
+						refresh_payments(doc, frm, false);
+						refresh_taxes(doc, frm);
+						refresh_fields(frm);
+						set_html_data(frm);
+					}
+				},
+			}),
+		]);
+		frappe.dom.unfreeze();
+	},
+>>>>>>> version-15
 });
 
 frappe.ui.form.on("POS Closing Entry Detail", {
@@ -127,6 +185,7 @@ frappe.ui.form.on("POS Closing Entry Detail", {
 	},
 });
 
+<<<<<<< HEAD
 function set_transaction_form_data(data, frm) {
 	data.forEach((d) => {
 		add_to_transaction(d, frm);
@@ -134,6 +193,16 @@ function set_transaction_form_data(data, frm) {
 		frm.doc.net_total += flt(d.net_total);
 		frm.doc.total_quantity += flt(d.total_qty);
 		frm.doc.total_taxes_and_charges += flt(d.total_taxes_and_charges);
+=======
+function set_form_data(data, frm) {
+	data.forEach((d) => {
+		add_to_pos_transaction(d, frm);
+		frm.doc.grand_total += flt(d.grand_total);
+		frm.doc.net_total += flt(d.net_total);
+		frm.doc.total_quantity += flt(d.total_qty);
+		refresh_payments(d, frm, true);
+		refresh_taxes(d, frm);
+>>>>>>> version-15
 	});
 }
 
@@ -143,6 +212,7 @@ function add_to_transaction(d, frm) {
 		posting_date: d.posting_date,
 		grand_total: d.grand_total,
 		customer: d.customer,
+<<<<<<< HEAD
 		is_return: d.is_return,
 		return_against: d.return_against,
 		...(d.doctype === "POS Invoice" && { pos_invoice: d.name }),
@@ -155,9 +225,22 @@ function refresh_payments(payments, frm) {
 		const payment = frm.doc.payment_reconciliation.find(
 			(pay) => pay.mode_of_payment === p.mode_of_payment
 		);
+=======
+	});
+}
+
+function refresh_payments(d, frm, is_new) {
+	d.payments.forEach((p) => {
+		const payment = frm.doc.payment_reconciliation.find(
+			(pay) => pay.mode_of_payment === p.mode_of_payment
+		);
+		if (p.account == d.account_for_change_amount) {
+			p.amount -= flt(d.change_amount);
+		}
+>>>>>>> version-15
 		if (payment) {
 			payment.expected_amount += flt(p.amount);
-			payment.closing_amount = payment.expected_amount;
+			if (is_new) payment.closing_amount = payment.expected_amount;
 			payment.difference = payment.closing_amount - payment.expected_amount;
 		} else {
 			frm.add_child("payment_reconciliation", {
@@ -170,12 +253,27 @@ function refresh_payments(payments, frm) {
 	});
 }
 
+<<<<<<< HEAD
 function add_taxes(taxes, frm) {
 	taxes.forEach((t) => {
 		frm.add_child("taxes", {
 			account_head: t.account_head,
 			amount: t.tax_amount,
 		});
+=======
+function refresh_taxes(d, frm) {
+	d.taxes.forEach((t) => {
+		const tax = frm.doc.taxes.find((tx) => tx.account_head === t.account_head && tx.rate === t.rate);
+		if (tax) {
+			tax.amount += flt(t.tax_amount);
+		} else {
+			frm.add_child("taxes", {
+				account_head: t.account_head,
+				rate: t.rate,
+				amount: t.tax_amount,
+			});
+		}
+>>>>>>> version-15
 	});
 }
 
@@ -200,3 +298,18 @@ function refresh_fields(frm) {
 	frm.refresh_field("total_taxes_and_charges");
 	frm.refresh_field("total_quantity");
 }
+<<<<<<< HEAD
+=======
+
+function set_html_data(frm) {
+	if (frm.doc.docstatus === 1 && frm.doc.status == "Submitted") {
+		frappe.call({
+			method: "get_payment_reconciliation_details",
+			doc: frm.doc,
+			callback: (r) => {
+				frm.get_field("payment_reconciliation_details").$wrapper.html(r.message);
+			},
+		});
+	}
+}
+>>>>>>> version-15

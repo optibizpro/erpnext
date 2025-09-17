@@ -88,7 +88,10 @@ class ProductionPlan(Document):
 		posting_date: DF.Date
 		prod_plan_references: DF.Table[ProductionPlanItemReference]
 		project: DF.Link | None
+<<<<<<< HEAD
 		reserve_stock: DF.Check
+=======
+>>>>>>> version-15
 		sales_order_status: DF.Literal["", "To Deliver and Bill", "To Bill", "To Deliver"]
 		sales_orders: DF.Table[ProductionPlanSalesOrder]
 		skip_available_sub_assembly_item: DF.Check
@@ -113,12 +116,15 @@ class ProductionPlan(Document):
 		warehouses: DF.TableMultiSelect[ProductionPlanMaterialRequestWarehouse]
 	# end: auto-generated types
 
+<<<<<<< HEAD
 	def onload(self):
 		self.set_onload(
 			"enable_stock_reservation",
 			frappe.db.get_single_value("Stock Settings", "enable_stock_reservation"),
 		)
 
+=======
+>>>>>>> version-15
 	def validate(self):
 		self.set_pending_qty_in_row_without_reference()
 		self.calculate_total_planned_qty()
@@ -1022,8 +1028,11 @@ class ProductionPlan(Document):
 
 			bom_data = []
 
+<<<<<<< HEAD
 			track_semi_finished_goods = False
 
+=======
+>>>>>>> version-15
 			get_sub_assembly_items(
 				[item.production_item for item in sub_assembly_items_store],
 				bin_details,
@@ -1037,11 +1046,15 @@ class ProductionPlan(Document):
 			self.set_sub_assembly_items_based_on_level(row, bom_data, manufacturing_type)
 			sub_assembly_items_store.extend(bom_data)
 
+<<<<<<< HEAD
 		if (
 			not track_semi_finished_goods
 			and not sub_assembly_items_store
 			and self.skip_available_sub_assembly_item
 		):
+=======
+		if not sub_assembly_items_store and self.skip_available_sub_assembly_item:
+>>>>>>> version-15
 			message = (
 				_(
 					"As there are sufficient Sub Assembly Items, Work Order is not required for Warehouse {0}."
@@ -1426,6 +1439,7 @@ def get_material_request_items(
 			get_conversion_factor(row.item_code, item_details.purchase_uom).get("conversion_factor") or 1.0
 		)
 
+<<<<<<< HEAD
 	return {
 		"item_code": row.item_code,
 		"item_name": row.item_name,
@@ -1449,6 +1463,32 @@ def get_material_request_items(
 		"uom": row.get("purchase_uom") or row.get("stock_uom"),
 		"main_bom_item": row.get("main_bom_item"),
 	}
+=======
+	if required_qty > 0:
+		return {
+			"item_code": row.item_code,
+			"item_name": row.item_name,
+			"quantity": required_qty / conversion_factor,
+			"conversion_factor": conversion_factor,
+			"required_bom_qty": total_qty,
+			"stock_uom": row.get("stock_uom"),
+			"warehouse": warehouse
+			or row.get("source_warehouse")
+			or row.get("default_warehouse")
+			or item_group_defaults.get("default_warehouse"),
+			"safety_stock": row.safety_stock,
+			"actual_qty": bin_dict.get("actual_qty", 0),
+			"projected_qty": bin_dict.get("projected_qty", 0),
+			"ordered_qty": bin_dict.get("ordered_qty", 0),
+			"reserved_qty_for_production": bin_dict.get("reserved_qty_for_production", 0),
+			"min_order_qty": row["min_order_qty"],
+			"material_request_type": row.get("default_material_request_type"),
+			"sales_order": sales_order,
+			"description": row.get("description"),
+			"uom": row.get("purchase_uom") or row.get("stock_uom"),
+			"main_bom_item": row.get("main_bom_item"),
+		}
+>>>>>>> version-15
 
 
 def get_sales_orders(self):
@@ -1652,6 +1692,7 @@ def get_items_for_material_requests(doc, warehouses=None, get_parent_warehouse_d
 				frappe.throw(_("For row {0}: Enter Planned Qty").format(data.get("idx")))
 
 			if bom_no:
+<<<<<<< HEAD
 				if (
 					data.get("include_exploded_items")
 					and doc.get("skip_available_sub_assembly_item")
@@ -1666,6 +1707,20 @@ def get_items_for_material_requests(doc, warehouses=None, get_parent_warehouse_d
 						sub_assembly_items,
 						planned_qty=planned_qty,
 					)
+=======
+				if data.get("include_exploded_items") and doc.get("skip_available_sub_assembly_item"):
+					item_details = {}
+					if doc.get("sub_assembly_items"):
+						item_details = get_raw_materials_of_sub_assembly_items(
+							so_item_details[doc.get("sales_order")].keys() if so_item_details else [],
+							item_details,
+							company,
+							bom_no,
+							include_non_stock_items,
+							sub_assembly_items,
+							planned_qty=planned_qty,
+						)
+>>>>>>> version-15
 
 				elif data.get("include_exploded_items") and include_subcontracted_items:
 					# fetch exploded items from BOM
@@ -1857,6 +1912,7 @@ def get_sub_assembly_items(
 				bin_details.setdefault(d.item_code, get_bin_details(d, company, for_warehouse=warehouse))
 
 				for _bin_dict in bin_details[d.item_code]:
+<<<<<<< HEAD
 					_bin_dict.original_projected_qty = _bin_dict.projected_qty
 					if _bin_dict.original_projected_qty > 0:
 						if _bin_dict.original_projected_qty >= stock_qty:
@@ -1865,10 +1921,20 @@ def get_sub_assembly_items(
 							continue
 						else:
 							stock_qty = stock_qty - _bin_dict.original_projected_qty
+=======
+					if _bin_dict.projected_qty > 0:
+						if _bin_dict.projected_qty >= stock_qty:
+							_bin_dict.projected_qty -= stock_qty
+							stock_qty = 0
+							continue
+						else:
+							stock_qty = stock_qty - _bin_dict.projected_qty
+>>>>>>> version-15
 							sub_assembly_items.append(d.item_code)
 			elif warehouse:
 				bin_details.setdefault(d.item_code, get_bin_details(d, company, for_warehouse=warehouse))
 
+<<<<<<< HEAD
 			bom_data.append(
 				frappe._dict(
 					{
@@ -1891,9 +1957,31 @@ def get_sub_assembly_items(
 						if bin_details.get(d.item_code)
 						else 0,
 					}
+=======
+			if stock_qty > 0:
+				bom_data.append(
+					frappe._dict(
+						{
+							"actual_qty": bin_details[d.item_code][0].get("actual_qty", 0)
+							if bin_details.get(d.item_code)
+							else 0,
+							"parent_item_code": parent_item_code,
+							"description": d.description,
+							"production_item": d.item_code,
+							"item_name": d.item_name,
+							"stock_uom": d.stock_uom,
+							"uom": d.stock_uom,
+							"bom_no": d.value,
+							"is_sub_contracted_item": d.is_sub_contracted_item,
+							"bom_level": indent,
+							"indent": indent,
+							"stock_qty": stock_qty,
+						}
+					)
+>>>>>>> version-15
 				)
-			)
 
+<<<<<<< HEAD
 			if d.value:
 				get_sub_assembly_items(
 					sub_assembly_items,
@@ -1906,6 +1994,20 @@ def get_sub_assembly_items(
 					indent=indent + 1,
 					skip_available_sub_assembly_item=skip_available_sub_assembly_item,
 				)
+=======
+				if d.value:
+					get_sub_assembly_items(
+						sub_assembly_items,
+						bin_details,
+						d.value,
+						bom_data,
+						stock_qty,
+						company,
+						warehouse,
+						indent=indent + 1,
+						skip_available_sub_assembly_item=skip_available_sub_assembly_item,
+					)
+>>>>>>> version-15
 
 
 def set_default_warehouses(row, default_warehouses):
@@ -2100,12 +2202,16 @@ def get_reserved_qty_for_sub_assembly(item_code, warehouse):
 		frappe.qb.from_(table)
 		.inner_join(child)
 		.on(table.name == child.parent)
+<<<<<<< HEAD
 		.select(
 			Sum(
 				Case().when(child.qty > 0, child.qty).else_(child.required_qty)
 				- IfNull(child.wo_produced_qty, 0)
 			)
 		)
+=======
+		.select(Sum(child.qty - IfNull(child.wo_produced_qty, 0)))
+>>>>>>> version-15
 		.where(
 			(table.docstatus == 1)
 			& (child.production_item == item_code)
@@ -2121,6 +2227,7 @@ def get_reserved_qty_for_sub_assembly(item_code, warehouse):
 
 	qty = flt(query[0][0])
 	return qty if qty > 0 else 0.0
+<<<<<<< HEAD
 
 
 @frappe.whitelist()
@@ -2170,3 +2277,5 @@ def cancel_stock_reservation_entries(doc, sre_list):
 	sre.cancel_stock_reservation_entries(sre_list)
 
 	doc.reload()
+=======
+>>>>>>> version-15

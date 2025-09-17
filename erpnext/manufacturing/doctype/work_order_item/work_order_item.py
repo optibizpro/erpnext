@@ -22,7 +22,10 @@ class WorkOrderItem(Document):
 		consumed_qty: DF.Float
 		description: DF.Text | None
 		include_item_in_manufacturing: DF.Check
+<<<<<<< HEAD
 		is_additional_item: DF.Check
+=======
+>>>>>>> version-15
 		item_code: DF.Link | None
 		item_name: DF.Data | None
 		operation: DF.Link | None
@@ -34,10 +37,15 @@ class WorkOrderItem(Document):
 		required_qty: DF.Float
 		returned_qty: DF.Float
 		source_warehouse: DF.Link | None
+<<<<<<< HEAD
 		stock_reserved_qty: DF.Float
 		stock_uom: DF.Link | None
 		transferred_qty: DF.Float
 		voucher_detail_reference: DF.Data | None
+=======
+		stock_uom: DF.Link | None
+		transferred_qty: DF.Float
+>>>>>>> version-15
 	# end: auto-generated types
 
 	pass

@@ -237,6 +237,7 @@ class TransactionBase(StatusUpdater):
 						)
 					)
 
+<<<<<<< HEAD
 	def fetch_item_details(self, item: dict) -> dict:
 		return get_item_details(
 			frappe._dict(
@@ -510,6 +511,8 @@ class TransactionBase(StatusUpdater):
 		# TODO: test method call impact on document
 		apply_price_list(cts=args, as_doc=True, doc=self)
 
+=======
+>>>>>>> version-15
 
 def delete_events(ref_type, ref_name):
 	events = (

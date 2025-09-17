@@ -5,7 +5,11 @@
 from urllib.parse import urlparse
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase, change_settings
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 from frappe.utils import nowdate
 
 from erpnext.buying.doctype.request_for_quotation.request_for_quotation import (
@@ -21,7 +25,11 @@ from erpnext.stock.doctype.item.test_item import make_item
 from erpnext.templates.pages.rfq import check_supplier_has_docname_access
 
 
+<<<<<<< HEAD
 class TestRequestforQuotation(IntegrationTestCase):
+=======
+class TestRequestforQuotation(FrappeTestCase):
+>>>>>>> version-15
 	def test_rfq_qty(self):
 		rfq = make_request_for_quotation(qty=0, do_not_save=True)
 		with self.assertRaises(InvalidQtyError):
@@ -182,7 +190,11 @@ class TestRequestforQuotation(IntegrationTestCase):
 		supplier_doc.reload()
 		self.assertTrue(supplier_doc.portal_users[0].user)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Buying Settings", {"allow_zero_qty_in_request_for_quotation": 1})
+=======
+	@change_settings("Buying Settings", {"allow_zero_qty_in_request_for_quotation": 1})
+>>>>>>> version-15
 	def test_supplier_quotation_from_zero_qty_rfq(self):
 		rfq = make_request_for_quotation(qty=0)
 		sq = make_supplier_quotation_from_rfq(rfq.name, for_supplier=rfq.get("suppliers")[0].supplier)
@@ -191,7 +203,11 @@ class TestRequestforQuotation(IntegrationTestCase):
 		self.assertEqual(sq.items[0].qty, 0)
 		self.assertEqual(sq.items[0].item_code, rfq.items[0].item_code)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
+=======
+	@change_settings(
+>>>>>>> version-15
 		"Buying Settings",
 		{
 			"allow_zero_qty_in_request_for_quotation": 1,

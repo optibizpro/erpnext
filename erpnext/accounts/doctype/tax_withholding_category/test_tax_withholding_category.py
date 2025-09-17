@@ -6,7 +6,11 @@ import unittest
 
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 from frappe.utils import add_days, add_months, today
 
 from erpnext.accounts.doctype.payment_entry.payment_entry import get_payment_entry
@@ -16,7 +20,11 @@ from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_i
 EXTRA_TEST_RECORD_DEPENDENCIES = ["Supplier Group", "Customer Group"]
 
 
+<<<<<<< HEAD
 class TestTaxWithholdingCategory(IntegrationTestCase):
+=======
+class TestTaxWithholdingCategory(FrappeTestCase):
+>>>>>>> version-15
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()

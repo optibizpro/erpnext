@@ -149,7 +149,11 @@
   }
  ],
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-03-27 13:10:47.998597",
+=======
+ "modified": "2024-01-14 17:59:34.687977",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Subscription Plan",

@@ -102,6 +102,7 @@ class SalesInvoiceItem(Document):
 		weight_uom: DF.Link | None
 	# end: auto-generated types
 
+<<<<<<< HEAD
 	def validate_cost_center(self, company: str):
 		cost_center_company = frappe.get_cached_value("Cost Center", self.cost_center, "company")
 		if cost_center_company != company:
@@ -130,3 +131,6 @@ class SalesInvoiceItem(Document):
 		self.income_account = disposal_account
 		if not self.cost_center:
 			self.cost_center = depreciation_cost_center
+=======
+	pass
+>>>>>>> version-15

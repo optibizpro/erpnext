@@ -23,7 +23,10 @@ class SerialandBatchEntry(Document):
 		parentfield: DF.Data
 		parenttype: DF.Data
 		qty: DF.Float
+<<<<<<< HEAD
 		reference_for_reservation: DF.Data | None
+=======
+>>>>>>> version-15
 		serial_no: DF.Link | None
 		stock_queue: DF.SmallText | None
 		stock_value_difference: DF.Float

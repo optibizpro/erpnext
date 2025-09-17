@@ -9,16 +9,30 @@
  "field_order": [
   "title",
   "naming_series",
+<<<<<<< HEAD
   "target_asset",
   "target_asset_name",
   "target_item_code",
   "finance_book",
   "target_qty",
+=======
+  "capitalization_method",
+  "target_item_code",
+  "target_item_name",
+  "target_asset",
+  "target_asset_name",
+  "target_qty",
+  "target_asset_location",
+>>>>>>> version-15
   "column_break_9",
   "company",
   "posting_date",
   "posting_time",
   "set_posting_time",
+<<<<<<< HEAD
+=======
+  "finance_book",
+>>>>>>> version-15
   "target_batch_no",
   "target_serial_no",
   "amended_from",
@@ -51,12 +65,28 @@
    "label": "Title"
   },
   {
+<<<<<<< HEAD
    "depends_on": "eval:(doc.target_item_code && !doc.__islocal)",
+=======
+   "depends_on": "eval:(doc.target_item_code && !doc.__islocal && doc.capitalization_method !== 'Choose a WIP composite asset') || doc.capitalization_method=='Create a new composite asset'",
+>>>>>>> version-15
    "fieldname": "target_item_code",
    "fieldtype": "Link",
    "in_standard_filter": 1,
    "label": "Target Item Code",
+<<<<<<< HEAD
    "options": "Item",
+=======
+   "mandatory_depends_on": "eval:doc.capitalization_method=='Create a new composite asset'",
+   "options": "Item"
+  },
+  {
+   "depends_on": "eval:doc.target_item_code && doc.target_item_name != doc.target_item_code",
+   "fetch_from": "target_item_code.item_name",
+   "fieldname": "target_item_name",
+   "fieldtype": "Data",
+   "label": "Target Item Name",
+>>>>>>> version-15
    "read_only": 1
   },
   {
@@ -69,14 +99,28 @@
    "read_only": 1
   },
   {
+<<<<<<< HEAD
+=======
+   "depends_on": "eval:(doc.target_asset && !doc.__islocal) || doc.capitalization_method=='Choose a WIP composite asset'",
+>>>>>>> version-15
    "fieldname": "target_asset",
    "fieldtype": "Link",
    "in_standard_filter": 1,
    "label": "Target Asset",
+<<<<<<< HEAD
    "no_copy": 1,
    "options": "Asset"
   },
   {
+=======
+   "mandatory_depends_on": "eval:doc.capitalization_method=='Choose a WIP composite asset'",
+   "no_copy": 1,
+   "options": "Asset",
+   "read_only_depends_on": "eval:doc.capitalization_method=='Create a new composite asset'"
+  },
+  {
+   "depends_on": "eval:(doc.target_asset_name && !doc.__islocal) || (doc.target_asset && doc.capitalization_method=='Choose a WIP composite asset')",
+>>>>>>> version-15
    "fetch_from": "target_asset.asset_name",
    "fieldname": "target_asset_name",
    "fieldtype": "Data",
@@ -161,9 +205,13 @@
    "default": "1",
    "fieldname": "target_qty",
    "fieldtype": "Float",
+<<<<<<< HEAD
    "hidden": 1,
    "label": "Target Qty",
    "read_only": 1
+=======
+   "label": "Target Qty"
+>>>>>>> version-15
   },
   {
    "default": "0",
@@ -285,12 +333,33 @@
    "label": "Target Fixed Asset Account",
    "options": "Account",
    "read_only": 1
+<<<<<<< HEAD
+=======
+  },
+  {
+   "depends_on": "eval:doc.capitalization_method=='Create a new composite asset'",
+   "fieldname": "target_asset_location",
+   "fieldtype": "Link",
+   "label": "Target Asset Location",
+   "mandatory_depends_on": "eval:doc.capitalization_method=='Create a new composite asset'",
+   "options": "Location"
+  },
+  {
+   "fieldname": "capitalization_method",
+   "fieldtype": "Select",
+   "label": "Capitalization Method",
+   "options": "\nCreate a new composite asset\nChoose a WIP composite asset"
+>>>>>>> version-15
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-05-20 15:15:12.110035",
+=======
+ "modified": "2025-01-08 13:14:33.008458",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Assets",
  "name": "Asset Capitalization",

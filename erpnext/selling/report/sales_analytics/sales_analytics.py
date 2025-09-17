@@ -34,6 +34,7 @@ def execute(filters=None):
 		return Analytics(filters).run()
 
 
+<<<<<<< HEAD
 def append_report(dt, org, new):
 	# idx 1 is data, 3 is chart
 	new[1].insert(0, {"entity": dt})  # heading
@@ -50,6 +51,8 @@ def append_report(dt, org, new):
 		return new
 
 
+=======
+>>>>>>> version-15
 class Analytics:
 	def __init__(self, filters=None):
 		self.filters = frappe._dict(filters or {})
@@ -240,6 +243,15 @@ class Analytics:
 				entity = "party as entity"
 				entity_name = "party_name as entity_name"
 				value_field = "base_paid_amount as value_field"
+
+		filters = {
+			"docstatus": 1,
+			"company": ["in", self.filters.company],
+			self.date_field: ("between", [self.filters.from_date, self.filters.to_date]),
+		}
+
+		if self.filters.doc_type in ["Sales Invoice", "Purchase Invoice", "Payment Entry"]:
+			filters.update({"is_opening": "No"})
 
 		filters = {
 			"docstatus": 1,

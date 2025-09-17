@@ -226,7 +226,11 @@
  "idx": 1,
  "index_web_pages_for_search": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-03-19 20:27:21.382369",
+=======
+ "modified": "2024-04-02 22:18:00.450641",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Item Price",

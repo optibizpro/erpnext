@@ -12,7 +12,10 @@
   "finance_book",
   "amended_from",
   "depreciation_schedule_section",
+<<<<<<< HEAD
   "column_break_jomc",
+=======
+>>>>>>> version-15
   "depreciation_schedule"
  ],
  "fields": [
@@ -58,9 +61,13 @@
    "fieldname": "depreciation_schedule",
    "fieldtype": "Table",
    "label": "Depreciation Schedule",
+<<<<<<< HEAD
    "no_copy": 1,
    "options": "Depreciation Schedule",
    "read_only": 1
+=======
+   "options": "Depreciation Schedule"
+>>>>>>> version-15
   },
   {
    "fieldname": "naming_series",
@@ -68,16 +75,23 @@
    "label": "Naming Series",
    "options": "ACC-ASA-.YYYY.-",
    "reqd": 1
+<<<<<<< HEAD
   },
   {
    "fieldname": "column_break_jomc",
    "fieldtype": "Column Break"
+=======
+>>>>>>> version-15
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-01-10 16:25:31.397325",
+=======
+ "modified": "2023-11-29 04:05:04.683518",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Assets",
  "name": "Asset Shift Allocation",
@@ -112,7 +126,11 @@
    "write": 1
   }
  ],
+<<<<<<< HEAD
  "sort_field": "creation",
+=======
+ "sort_field": "modified",
+>>>>>>> version-15
  "sort_order": "DESC",
  "states": []
 }

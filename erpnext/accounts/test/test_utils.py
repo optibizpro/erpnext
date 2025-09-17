@@ -158,11 +158,14 @@ class TestUtils(IntegrationTestCase):
 		self.assertSequenceEqual(doc_name[0:2], ("SUP", fiscal_year))
 		frappe.db.set_default("supp_master_name", "Supplier Name")
 
+<<<<<<< HEAD
 	def test_get_zero_cutoff(self):
 		self.assertEqual(get_zero_cutoff(None), 0.005)
 		self.assertEqual(get_zero_cutoff("EUR"), 0.005)
 		self.assertEqual(get_zero_cutoff("BHD"), 0.0005)
 
+=======
+>>>>>>> version-15
 
 ADDRESS_RECORDS = [
 	{

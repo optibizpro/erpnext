@@ -34,7 +34,11 @@ from erpnext.stock.doctype.stock_entry.stock_entry_utils import make_stock_entry
 from erpnext.stock.get_item_details import get_bin_details
 
 
+<<<<<<< HEAD
 class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
+=======
+class TestSalesOrder(AccountsTestMixin, FrappeTestCase):
+>>>>>>> version-15
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
@@ -177,6 +181,10 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 		so.load_from_db()
 		self.assertEqual(so.per_billed, 0)
 
+	@change_settings(
+		"Accounts Settings",
+		{"add_taxes_from_item_tax_template": 0, "add_taxes_from_taxes_and_charges_template": 1},
+	)
 	def test_make_sales_invoice_with_terms(self):
 		so = make_sales_order(do_not_submit=True)
 
@@ -556,11 +564,23 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 				frappe.ValidationError, update_child_qty_rate, "Sales Order", trans_item, so.name
 			)
 
+<<<<<<< HEAD
 			# add new item
 			trans_item = json.dumps([{"item_code": "_Test Item", "rate": 100, "qty": 2}])
 			self.assertRaises(
 				frappe.ValidationError, update_child_qty_rate, "Sales Order", trans_item, so.name
 			)
+=======
+		# update qty
+		trans_item = json.dumps(
+			[{"item_code": "_Test Item", "rate": 200, "qty": 7, "docname": so.items[0].name}]
+		)
+		self.assertRaises(frappe.ValidationError, update_child_qty_rate, "Sales Order", trans_item, so.name)
+
+		# add new item
+		trans_item = json.dumps([{"item_code": "_Test Item", "rate": 100, "qty": 2}])
+		self.assertRaises(frappe.ValidationError, update_child_qty_rate, "Sales Order", trans_item, so.name)
+>>>>>>> version-15
 
 	def test_update_child_qty_rate_with_workflow(self):
 		from frappe.model.workflow import apply_workflow
@@ -581,6 +601,16 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 				frappe.ValidationError, update_child_qty_rate, "Sales Order", trans_item, so.name
 			)
 
+<<<<<<< HEAD
+=======
+		# user shouldn't be able to edit since grand_total will become > 200 if qty is doubled
+		trans_item = json.dumps(
+			[{"item_code": "_Test Item", "rate": 150, "qty": 2, "docname": so.items[0].name}]
+		)
+		self.assertRaises(frappe.ValidationError, update_child_qty_rate, "Sales Order", trans_item, so.name)
+
+		frappe.set_user("Administrator")
+>>>>>>> version-15
 		user2 = "test2@example.com"
 		test_user2 = frappe.get_doc("User", user2)
 		test_user2.add_roles("Sales User", "Test Approver")
@@ -1830,6 +1860,10 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 		self.assertEqual(so.items[0].work_order_qty, wo.produced_qty)
 		self.assertEqual(mr.status, "Ordered")
 
+	@change_settings(
+		"Accounts Settings",
+		{"add_taxes_from_item_tax_template": 0, "add_taxes_from_taxes_and_charges_template": 0},
+	)
 	def test_sales_order_with_shipping_rule(self):
 		from erpnext.accounts.doctype.shipping_rule.test_shipping_rule import create_shipping_rule
 
@@ -1855,6 +1889,10 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 		sales_order.save()
 		self.assertEqual(sales_order.taxes[0].tax_amount, 0)
 
+	@change_settings(
+		"Accounts Settings",
+		{"add_taxes_from_item_tax_template": 0, "add_taxes_from_taxes_and_charges_template": 1},
+	)
 	def test_sales_order_partial_advance_payment(self):
 		from erpnext.accounts.doctype.payment_entry.test_payment_entry import (
 			create_payment_entry,
@@ -2069,6 +2107,7 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 				self.assertEqual(so.items[0].rate, scenario.get("expected_rate"))
 				self.assertEqual(so.packed_items[0].rate, scenario.get("expected_rate"))
 
+<<<<<<< HEAD
 	@patch(
 		# this also shadows one (1) call to _get_payment_gateway_controller
 		"erpnext.accounts.doctype.payment_request.payment_request.PaymentRequest.get_payment_url",
@@ -2139,6 +2178,8 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 			frappe.db.get_value(so.doctype, so.name, "advance_payment_status"), "Not Requested"
 		)  # here: reset
 
+=======
+>>>>>>> version-15
 	def test_pick_list_without_rejected_materials(self):
 		serial_and_batch_item = make_item(
 			"_Test Serial and Batch Item for Rejected Materials",
@@ -2329,7 +2370,11 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 
 		self.assertEqual(dn.items[0].rate, 90)
 
+<<<<<<< HEAD
 	def test_credit_limit_on_so_reopning(self):
+=======
+	def test_credit_limit_on_so_reopening(self):
+>>>>>>> version-15
 		# set credit limit
 		company = "_Test Company"
 		customer = frappe.get_doc("Customer", self.customer)
@@ -2341,16 +2386,25 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 
 		so1 = make_sales_order(qty=9, rate=100, do_not_submit=True)
 		so1.customer = self.customer
+<<<<<<< HEAD
+=======
+		so1.customer_address = so1.shipping_address_name = None
+>>>>>>> version-15
 		so1.save().submit()
 
 		so1.update_status("Closed")
 
 		so2 = make_sales_order(qty=9, rate=100, do_not_submit=True)
 		so2.customer = self.customer
+<<<<<<< HEAD
+=======
+		so2.customer_address = so2.shipping_address_name = None
+>>>>>>> version-15
 		so2.save().submit()
 
 		self.assertRaises(frappe.ValidationError, so1.update_status, "Draft")
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Stock Settings", {"enable_stock_reservation": True})
 	def test_warehouse_mapping_based_on_stock_reservation(self):
 		self.create_company(company_name="Glass Ceiling", abbr="GC")
@@ -2370,10 +2424,35 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 				"rate": 2000,
 				"warehouse": self.warehouse_stores,
 				"delivery_date": today(),
+=======
+	def test_item_tax_transfer_from_sales_to_purchase(self):
+		from erpnext.selling.doctype.sales_order.sales_order import make_purchase_order
+
+		item_tax = frappe.new_doc("Item Tax Template")
+		item_tax.title = "Test Item Tax Template"
+		item_tax.company = "_Test Company"
+		item_tax.append("taxes", {"tax_type": "_Test Account Service Tax - _TC", "tax_rate": 2})
+		item_tax.save()
+
+		item_group = frappe.get_doc("Item Group", "_Test Item Group")
+		item_group.append("taxes", {"item_tax_template": "Test Item Tax Template - _TC"})
+		item_group.save()
+
+		so = make_sales_order(item_code="_Test Item", qty=1, do_not_submit=1)
+		so.append(
+			"taxes",
+			{
+				"account_head": "_Test Account Service Tax - _TC",
+				"charge_type": "On Net Total",
+				"description": "TDS",
+				"doctype": "Sales Taxes and Charges",
+				"rate": 2,
+>>>>>>> version-15
 			},
 		)
 		so.submit()
 
+<<<<<<< HEAD
 		# Create stock
 		se = frappe.get_doc(
 			{
@@ -2466,6 +2545,15 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 		self.assertTrue(sre_doc.status == "Delivered")
 
 	@IntegrationTestCase.change_settings("Selling Settings", {"allow_zero_qty_in_sales_order": 1})
+=======
+		po = make_purchase_order(so.name, selected_items=so.items)
+		po.supplier = "_Test Supplier"
+		po.items[0].rate = 100
+		po.submit()
+		self.assertEqual(po.taxes[0].tax_amount, 2)
+
+	@change_settings("Selling Settings", {"allow_zero_qty_in_sales_order": 1})
+>>>>>>> version-15
 	def test_deliver_zero_qty_purchase_order(self):
 		"""
 		Test the flow of a Unit Price SO and DN creation against it until completion.
@@ -2513,7 +2601,11 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 		self.assertEqual(so.per_delivered, 100.0)
 		self.assertEqual(so.status, "To Bill")
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Selling Settings", {"allow_zero_qty_in_sales_order": 1})
+=======
+	@change_settings("Selling Settings", {"allow_zero_qty_in_sales_order": 1})
+>>>>>>> version-15
 	def test_bill_zero_qty_sales_order(self):
 		so = make_sales_order(qty=0)
 
@@ -2536,6 +2628,7 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 		self.assertFalse(so.per_billed)
 		self.assertEqual(so.status, "To Deliver and Bill")
 
+<<<<<<< HEAD
 	def test_item_tax_transfer_from_sales_to_purchase(self):
 		from erpnext.selling.doctype.sales_order.sales_order import make_purchase_order
 
@@ -2568,6 +2661,8 @@ class TestSalesOrder(AccountsTestMixin, IntegrationTestCase):
 		po.submit()
 		self.assertEqual(po.taxes[0].tax_amount, 2)
 
+=======
+>>>>>>> version-15
 	def test_pending_quantity_after_update_item_during_invoice_creation(self):
 		so = make_sales_order(qty=30, rate=100)
 

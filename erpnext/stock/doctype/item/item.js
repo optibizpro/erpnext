@@ -16,11 +16,19 @@ frappe.ui.form.on("Item", {
 				let msg = __(
 					"Changing the valuation method to Moving Average will affect new transactions. If backdated entries are added, earlier FIFO-based entries will be reposted, which may change closing balances."
 				);
+<<<<<<< HEAD
 				msg += "<br><br>";
 				msg += __(
 					"Also you can't switch back to FIFO after setting the valuation method to Moving Average for this item."
 				);
 				msg += "<br><br>";
+=======
+				msg += "<br>";
+				msg += __(
+					"Also you can't switch back to FIFO after setting the valuation method to Moving Average for this item."
+				);
+				msg += "<br>";
+>>>>>>> version-15
 				msg += __("Do you want to change valuation method?");
 
 				frappe.confirm(
@@ -574,12 +582,17 @@ $.extend(erpnext.item, {
 
 		function make_fields_from_attribute_values(attr_dict) {
 			let fields = [];
+<<<<<<< HEAD
 			let att_key = frm.doc.attributes.map((idx) => idx.attribute);
 			att_key.forEach((name, i) => {
+=======
+			Object.keys(attr_dict).forEach((name, i) => {
+>>>>>>> version-15
 				if (i % 3 === 0) {
 					fields.push({ fieldtype: "Section Break" });
 				}
 				fields.push({ fieldtype: "Column Break", label: name });
+<<<<<<< HEAD
 				fields.push({
 					fieldtype: "Data",
 					placeholder: "Search",
@@ -598,6 +611,8 @@ $.extend(erpnext.item, {
 						});
 					},
 				});
+=======
+>>>>>>> version-15
 				attr_dict[name].forEach((value) => {
 					fields.push({
 						fieldtype: "Check",

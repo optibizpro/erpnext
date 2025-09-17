@@ -1,9 +1,12 @@
 # Copyright (c) 2015, Frappe Technologies Pvt. Ltd. and Contributors
 # License: GNU General Public License v3. See license.txt
 
+<<<<<<< HEAD
 
 import json
 
+=======
+>>>>>>> version-15
 import frappe
 from frappe import _, throw
 from frappe.contacts.address_and_contact import load_address_and_contact
@@ -33,7 +36,10 @@ class Warehouse(NestedSet):
 		disabled: DF.Check
 		email_id: DF.Data | None
 		is_group: DF.Check
+<<<<<<< HEAD
 		is_rejected_warehouse: DF.Check
+=======
+>>>>>>> version-15
 		lft: DF.Int
 		mobile_no: DF.Data | None
 		old_parent: DF.Link | None

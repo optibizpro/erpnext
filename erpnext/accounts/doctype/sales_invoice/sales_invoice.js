@@ -59,10 +59,17 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 			me.frm.script_manager.trigger("is_pos");
 			me.frm.refresh_fields();
 			frappe.db
+<<<<<<< HEAD
 				.get_value("POS Profile", this.frm.doc.pos_profile, "set_grand_total_to_default_mop")
 				.then((r) => {
 					if (!r.exc) {
 						me.frm.set_default_payment = r.message.set_grand_total_to_default_mop;
+=======
+				.get_value("POS Profile", this.frm.doc.pos_profile, "disable_grand_total_to_default_mop")
+				.then((r) => {
+					if (!r.exc) {
+						me.frm.skip_default_payment = r.message.disable_grand_total_to_default_mop;
+>>>>>>> version-15
 					}
 				});
 		}
@@ -72,6 +79,10 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 	refresh(doc, dt, dn) {
 		const me = this;
 		super.refresh();
+<<<<<<< HEAD
+=======
+
+>>>>>>> version-15
 		if (this.frm?.msgbox && this.frm.msgbox.$wrapper.is(":visible")) {
 			// hide new msgbox
 			this.frm.msgbox.hide();
@@ -99,37 +110,60 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 		if (doc.docstatus == 1 && !doc.is_return) {
 			var is_delivered_by_supplier = false;
 
+<<<<<<< HEAD
 			is_delivered_by_supplier = this.frm.doc.items.some(function (item) {
+=======
+			is_delivered_by_supplier = cur_frm.doc.items.some(function (item) {
+>>>>>>> version-15
 				return item.is_delivered_by_supplier ? true : false;
 			});
 
 			if (doc.outstanding_amount >= 0 || Math.abs(flt(doc.outstanding_amount)) < flt(doc.grand_total)) {
+<<<<<<< HEAD
 				this.frm.add_custom_button(
 					__("Return / Credit Note"),
 					this.make_sales_return.bind(this),
 					__("Create")
 				);
 				this.frm.page.set_inner_btn_group_as_primary(__("Create"));
+=======
+				cur_frm.add_custom_button(__("Return / Credit Note"), this.make_sales_return, __("Create"));
+				cur_frm.page.set_inner_btn_group_as_primary(__("Create"));
+>>>>>>> version-15
 			}
 
 			if (cint(doc.update_stock) != 1) {
 				// show Make Delivery Note button only if Sales Invoice is not created from Delivery Note
 				var from_delivery_note = false;
+<<<<<<< HEAD
 				from_delivery_note = this.frm.doc.items.some(function (item) {
+=======
+				from_delivery_note = cur_frm.doc.items.some(function (item) {
+>>>>>>> version-15
 					return item.delivery_note ? true : false;
 				});
 
 				if (!from_delivery_note && !is_delivered_by_supplier) {
+<<<<<<< HEAD
 					this.frm.add_custom_button(
 						__("Delivery"),
 						this.frm.cscript["Make Delivery Note"],
+=======
+					cur_frm.add_custom_button(
+						__("Delivery"),
+						cur_frm.cscript["Make Delivery Note"],
+>>>>>>> version-15
 						__("Create")
 					);
 				}
 			}
 
 			if (doc.outstanding_amount > 0) {
+<<<<<<< HEAD
 				this.frm.add_custom_button(
+=======
+				cur_frm.add_custom_button(
+>>>>>>> version-15
 					__("Payment Request"),
 					function () {
 						me.make_payment_request();
@@ -152,7 +186,11 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 			}
 
 			if (doc.docstatus === 1) {
+<<<<<<< HEAD
 				this.frm.add_custom_button(
+=======
+				cur_frm.add_custom_button(
+>>>>>>> version-15
 					__("Maintenance Schedule"),
 					this.make_maintenance_schedule.bind(this),
 					__("Create")
@@ -161,7 +199,11 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 		}
 
 		// Show buttons only when pos view is active
+<<<<<<< HEAD
 		if (cint(doc.docstatus == 0) && this.frm.page.current_view_name !== "pos" && !doc.is_return) {
+=======
+		if (cint(doc.docstatus == 0) && cur_frm.page.current_view_name !== "pos" && !doc.is_return) {
+>>>>>>> version-15
 			this.frm.cscript.sales_order_btn();
 			this.frm.cscript.delivery_note_btn();
 			this.frm.cscript.quotation_btn();
@@ -187,10 +229,13 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 		}
 
 		erpnext.accounts.unreconcile_payment.add_unreconcile_btn(me.frm);
+<<<<<<< HEAD
 
 		if (this.frm.doc.is_created_using_pos && !this.frm.doc.is_return) {
 			erpnext.accounts.dimensions.update_dimension(this.frm, this.frm.doctype);
 		}
+=======
+>>>>>>> version-15
 	}
 
 	make_invoice_discounting() {
@@ -210,7 +255,11 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 	make_maintenance_schedule() {
 		frappe.model.open_mapped_doc({
 			method: "erpnext.accounts.doctype.sales_invoice.sales_invoice.make_maintenance_schedule",
+<<<<<<< HEAD
 			frm: this.frm,
+=======
+			frm: cur_frm,
+>>>>>>> version-15
 		});
 	}
 
@@ -229,6 +278,7 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 
 	set_default_print_format() {
 		// set default print format to POS type or Credit Note
+<<<<<<< HEAD
 		if (this.frm.doc.is_pos) {
 			if (this.frm.pos_print_format) {
 				this.frm.meta._default_print_format = this.frm.meta.default_print_format;
@@ -250,6 +300,30 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 			) {
 				this.frm.meta.default_print_format = null;
 				this.frm.meta._default_print_format = null;
+=======
+		if (cur_frm.doc.is_pos) {
+			if (cur_frm.pos_print_format) {
+				cur_frm.meta._default_print_format = cur_frm.meta.default_print_format;
+				cur_frm.meta.default_print_format = cur_frm.pos_print_format;
+			}
+		} else if (cur_frm.doc.is_return && !cur_frm.meta.default_print_format) {
+			if (cur_frm.return_print_format) {
+				cur_frm.meta._default_print_format = cur_frm.meta.default_print_format;
+				cur_frm.meta.default_print_format = cur_frm.return_print_format;
+			}
+		} else {
+			if (cur_frm.meta._default_print_format) {
+				cur_frm.meta.default_print_format = cur_frm.meta._default_print_format;
+				cur_frm.meta._default_print_format = null;
+			} else if (
+				in_list(
+					[cur_frm.pos_print_format, cur_frm.return_print_format],
+					cur_frm.meta.default_print_format
+				)
+			) {
+				cur_frm.meta.default_print_format = null;
+				cur_frm.meta._default_print_format = null;
+>>>>>>> version-15
 			}
 		}
 	}
@@ -473,7 +547,11 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 	make_sales_return() {
 		frappe.model.open_mapped_doc({
 			method: "erpnext.accounts.doctype.sales_invoice.sales_invoice.make_sales_return",
+<<<<<<< HEAD
 			frm: this.frm,
+=======
+			frm: cur_frm,
+>>>>>>> version-15
 		});
 	}
 
@@ -521,7 +599,11 @@ erpnext.accounts.SalesInvoiceController = class SalesInvoiceController extends (
 						if (!r.exc) {
 							if (r.message) {
 								me.frm.pos_print_format = r.message.print_format;
+<<<<<<< HEAD
 								me.frm.set_default_payment = r.message.set_default_payment;
+=======
+								me.frm.skip_default_payment = r.message.skip_default_payment;
+>>>>>>> version-15
 							}
 							me.frm.trigger("update_stock");
 							if (me.frm.doc.taxes_and_charges) {
@@ -602,6 +684,52 @@ cur_frm.cscript["Make Delivery Note"] = function () {
 	});
 };
 
+<<<<<<< HEAD
+=======
+cur_frm.fields_dict.cash_bank_account.get_query = function (doc) {
+	return {
+		filters: [
+			["Account", "account_type", "in", ["Cash", "Bank"]],
+			["Account", "root_type", "=", "Asset"],
+			["Account", "is_group", "=", 0],
+			["Account", "company", "=", doc.company],
+		],
+	};
+};
+
+cur_frm.fields_dict.write_off_account.get_query = function (doc) {
+	return {
+		filters: {
+			report_type: "Profit and Loss",
+			is_group: 0,
+			company: doc.company,
+		},
+	};
+};
+
+// Write off cost center
+//-----------------------
+cur_frm.fields_dict.write_off_cost_center.get_query = function (doc) {
+	return {
+		filters: {
+			is_group: 0,
+			company: doc.company,
+		},
+	};
+};
+
+// Cost Center in Details Table
+// -----------------------------
+cur_frm.fields_dict["items"].grid.get_field("cost_center").get_query = function (doc) {
+	return {
+		filters: {
+			company: doc.company,
+			is_group: 0,
+		},
+	};
+};
+
+>>>>>>> version-15
 cur_frm.cscript.income_account = function (doc, cdt, cdn) {
 	erpnext.utils.copy_value_in_all_rows(doc, cdt, cdn, "items", "income_account");
 };
@@ -614,6 +742,7 @@ cur_frm.cscript.cost_center = function (doc, cdt, cdn) {
 	erpnext.utils.copy_value_in_all_rows(doc, cdt, cdn, "items", "cost_center");
 };
 
+<<<<<<< HEAD
 frappe.ui.form.on("Sales Invoice", {
 	setup: function (frm) {
 		frm.add_fetch("customer", "tax_id", "tax_id");
@@ -635,6 +764,50 @@ frappe.ui.form.on("Sales Invoice", {
 		});
 
 		frm.set_query("write_off_account", function (doc) {
+=======
+cur_frm.set_query("debit_to", function (doc) {
+	return {
+		filters: {
+			account_type: "Receivable",
+			is_group: 0,
+			company: doc.company,
+		},
+	};
+});
+
+cur_frm.set_query("asset", "items", function (doc, cdt, cdn) {
+	var d = locals[cdt][cdn];
+	return {
+		filters: [
+			["Asset", "item_code", "=", d.item_code],
+			["Asset", "docstatus", "=", 1],
+			["Asset", "status", "in", ["Submitted", "Partially Depreciated", "Fully Depreciated"]],
+			["Asset", "company", "=", doc.company],
+		],
+	};
+});
+
+frappe.ui.form.on("Sales Invoice", {
+	setup: function (frm) {
+		frm.add_fetch("customer", "tax_id", "tax_id");
+		frm.add_fetch("payment_term", "invoice_portion", "invoice_portion");
+		frm.add_fetch("payment_term", "description", "description");
+
+		frm.set_df_property("packed_items", "cannot_add_rows", true);
+		frm.set_df_property("packed_items", "cannot_delete_rows", true);
+
+		frm.set_query("account_for_change_amount", function () {
+			return {
+				filters: {
+					account_type: ["in", ["Cash", "Bank"]],
+					company: frm.doc.company,
+					is_group: 0,
+				},
+			};
+		});
+
+		frm.set_query("unrealized_profit_loss_account", function () {
+>>>>>>> version-15
 			return {
 				filters: {
 					report_type: "Profit and Loss",
@@ -704,23 +877,36 @@ frappe.ui.form.on("Sales Invoice", {
 			};
 		});
 
+<<<<<<< HEAD
 		frm.set_query("adjustment_against", function (doc) {
 			return {
 				filters: {
 					company: doc.company,
 					customer: doc.customer,
+=======
+		frm.set_query("adjustment_against", function () {
+			return {
+				filters: {
+					company: frm.doc.company,
+					customer: frm.doc.customer,
+>>>>>>> version-15
 					docstatus: 1,
 				},
 			};
 		});
 
+<<<<<<< HEAD
 		frm.set_query("additional_discount_account", function (doc) {
+=======
+		frm.set_query("additional_discount_account", function () {
+>>>>>>> version-15
 			return {
 				filters: {
 					company: doc.company,
 					is_group: 0,
 					report_type: "Profit and Loss",
 				},
+<<<<<<< HEAD
 			};
 		});
 
@@ -735,29 +921,87 @@ frappe.ui.form.on("Sales Invoice", {
 		});
 
 		frm.custom_make_buttons = {
+=======
+			};
+		});
+
+		frm.set_query("income_account", "items", function () {
+			return {
+				query: "erpnext.controllers.queries.get_income_account",
+				filters: {
+					company: frm.doc.company,
+					disabled: 0,
+				},
+			};
+		});
+
+		(frm.custom_make_buttons = {
+>>>>>>> version-15
 			"Delivery Note": "Delivery",
 			"Sales Invoice": "Return / Credit Note",
 			"Payment Request": "Payment Request",
 			"Payment Entry": "Payment",
+<<<<<<< HEAD
 		};
 
 		frm.set_query("time_sheet", "timesheets", function (doc, cdt, cdn) {
 			return {
 				query: "erpnext.projects.doctype.timesheet.timesheet.get_timesheet",
 				filters: { project: doc.project },
-			};
-		});
+=======
+		}),
+			(frm.fields_dict["timesheets"].grid.get_field("time_sheet").get_query = function (doc, cdt, cdn) {
+				return {
+					query: "erpnext.projects.doctype.timesheet.timesheet.get_timesheet",
+					filters: { project: doc.project },
+				};
+			});
 
-		frm.set_query("discount_account", "items", function (doc) {
+		// discount account
+		frm.fields_dict["items"].grid.get_field("discount_account").get_query = function (doc) {
 			return {
 				filters: {
 					report_type: "Profit and Loss",
 					company: doc.company,
 					is_group: 0,
 				},
+>>>>>>> version-15
+			};
+		};
+
+<<<<<<< HEAD
+		frm.set_query("discount_account", "items", function (doc) {
+			return {
+				filters: {
+					report_type: "Profit and Loss",
+					company: doc.company,
+					is_group: 0,
+=======
+		frm.fields_dict["items"].grid.get_field("deferred_revenue_account").get_query = function (doc) {
+			return {
+				filters: {
+					root_type: "Liability",
+					company: doc.company,
+					is_group: 0,
+				},
+			};
+		};
+
+		frm.set_query("pos_profile", function (doc) {
+			if (!doc.company) {
+				frappe.throw(__("Please set Company"));
+			}
+
+			return {
+				query: "erpnext.accounts.doctype.pos_profile.pos_profile.pos_profile_query",
+				filters: {
+					company: doc.company,
+>>>>>>> version-15
+				},
 			};
 		});
 
+<<<<<<< HEAD
 		frm.set_query("deferred_revenue_account", "items", function (doc) {
 			return {
 				filters: {
@@ -783,11 +1027,27 @@ frappe.ui.form.on("Sales Invoice", {
 
 		frm.set_query("loyalty_redemption_account", function () {
 			return {
+=======
+		// set get_query for loyalty redemption account
+		frm.fields_dict["loyalty_redemption_account"].get_query = function () {
+			return {
 				filters: {
 					company: frm.doc.company,
 					is_group: 0,
 				},
 			};
+		};
+
+		// set get_query for loyalty redemption cost center
+		frm.fields_dict["loyalty_redemption_cost_center"].get_query = function () {
+			return {
+>>>>>>> version-15
+				filters: {
+					company: frm.doc.company,
+					is_group: 0,
+				},
+			};
+<<<<<<< HEAD
 		});
 
 		frm.set_query("loyalty_redemption_cost_center", function () {
@@ -798,6 +1058,9 @@ frappe.ui.form.on("Sales Invoice", {
 				},
 			};
 		});
+=======
+		};
+>>>>>>> version-15
 	},
 	onload: function (frm) {
 		frm.redemption_conversion_factor = null;
@@ -837,9 +1100,13 @@ frappe.ui.form.on("Sales Invoice", {
 			"project",
 			"due_date",
 			"is_opening",
+<<<<<<< HEAD
 			"utm_source",
 			"utm_campaign",
 			"utm_medium",
+=======
+			"source",
+>>>>>>> version-15
 			"total_advance",
 			"get_advances",
 			"advances",

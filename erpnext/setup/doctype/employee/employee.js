@@ -36,11 +36,14 @@ frappe.ui.form.on("Employee", {
 			};
 		});
 	},
+<<<<<<< HEAD
 
 	refresh: function (frm) {
 		frm.fields_dict.date_of_birth.datepicker.update({ maxDate: new Date() });
 	},
 
+=======
+>>>>>>> version-15
 	prefered_contact_email: function (frm) {
 		frm.events.update_contact(frm);
 	},

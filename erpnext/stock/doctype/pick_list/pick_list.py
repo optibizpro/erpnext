@@ -343,11 +343,25 @@ class PickList(TransactionBase):
 					doc.submit()
 
 	def update_status(self, status=None, update_modified=True):
+<<<<<<< HEAD
 		if not status:
 			status = self.get_status().get("status")
 
+=======
+>>>>>>> version-15
 		if status:
-			self.db_set("status", status)
+			self.db_set("status", status, update_modified=update_modified)
+		else:
+			self.set_status(update=True)
+
+	def stock_entry_exists(self):
+		if self.docstatus != 1:
+			return False
+
+		if self.purpose == "Delivery":
+			return False
+
+		return stock_entry_exists(self.name)
 
 	def stock_entry_exists(self):
 		if self.docstatus != 1:
@@ -569,6 +583,7 @@ class PickList(TransactionBase):
 		item_map = OrderedDict()
 		for item in locations:
 			if item.picked_qty:
+<<<<<<< HEAD
 				continue
 
 			if not item.item_code:
@@ -576,7 +591,24 @@ class PickList(TransactionBase):
 			if not cint(
 				frappe.get_cached_value("Item", item.item_code, "is_stock_item")
 			) and not frappe.db.exists("Product Bundle", {"new_item_code": item.item_code, "disabled": 0}):
+=======
+>>>>>>> version-15
 				continue
+
+			if not item.item_code:
+				frappe.throw(f"Row #{item.idx}: Item Code is Mandatory")
+
+			# Check if item is stock item or product bundle
+			is_stock_item = cint(frappe.get_cached_value("Item", item.item_code, "is_stock_item"))
+			is_product_bundle = frappe.db.exists(
+				"Product Bundle", {"new_item_code": item.item_code, "disabled": 0}
+			)
+
+			# Include non-stock items for delivery purposes, but skip them for warehouse assignment
+			if not is_stock_item and not is_product_bundle:
+				# For non-stock items, set warehouse to None and continue processing
+				item.warehouse = None
+
 			item_code = item.item_code
 			reference = item.sales_order_item or item.material_request_item
 			key = (item_code, item.uom, item.warehouse, item.batch_no, reference)
@@ -1130,7 +1162,11 @@ def get_available_item_locations_for_batched_item(
 			{
 				"item_code": item_code,
 				"warehouse": from_warehouses,
+<<<<<<< HEAD
 				"based_on": frappe.get_single_value("Stock Settings", "pick_serial_and_batch_based_on"),
+=======
+				"based_on": frappe.db.get_single_value("Stock Settings", "pick_serial_and_batch_based_on"),
+>>>>>>> version-15
 			}
 		)
 	)
@@ -1216,6 +1252,8 @@ def create_delivery_note(source_name, target_doc=None):
 
 	if not all(item.sales_order for item in pick_list.locations):
 		delivery_note = create_dn_wo_so(pick_list)
+		delivery_note.flags.ignore_mandatory = True
+		delivery_note.save()
 
 	return delivery_note
 
@@ -1235,8 +1273,11 @@ def create_dn_wo_so(pick_list, delivery_note=None):
 		},
 	}
 	map_pl_locations(pick_list, item_table_mapper_without_so, delivery_note)
+<<<<<<< HEAD
 	delivery_note.flags.ignore_mandatory = True
 	delivery_note.save()
+=======
+>>>>>>> version-15
 
 	return delivery_note
 

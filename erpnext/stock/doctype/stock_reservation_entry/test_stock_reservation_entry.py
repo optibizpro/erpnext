@@ -4,8 +4,13 @@
 from random import randint
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
 from frappe.utils import cint, today
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+from frappe.utils import today
+>>>>>>> version-15
 
 from erpnext.selling.doctype.sales_order.sales_order import create_pick_list, make_delivery_note
 from erpnext.selling.doctype.sales_order.test_sales_order import make_sales_order
@@ -27,7 +32,11 @@ class TestStockReservationEntry(IntegrationTestCase):
 		self.sr_item = make_item(properties={"is_stock_item": 1, "valuation_rate": 100})
 		create_material_receipt(items={self.sr_item.name: self.sr_item}, warehouse=self.warehouse, qty=100)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Stock Settings", {"allow_negative_stock": 0})
+=======
+	@change_settings("Stock Settings", {"allow_negative_stock": 0})
+>>>>>>> version-15
 	def test_validate_stock_reservation_settings(self) -> None:
 		from erpnext.stock.doctype.stock_reservation_entry.stock_reservation_entry import (
 			validate_stock_reservation_settings,
@@ -583,7 +592,11 @@ class TestStockReservationEntry(IntegrationTestCase):
 				# Test - 3: Reserved Serial/Batch Nos should be equal to Picked Serial/Batch Nos.
 				self.assertSetEqual(picked_sb_details, reserved_sb_details)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
+=======
+	@change_settings(
+>>>>>>> version-15
 		"Stock Settings",
 		{
 			"allow_negative_stock": 0,
@@ -663,7 +676,11 @@ class TestStockReservationEntry(IntegrationTestCase):
 				# Test - 3: Reserved Serial/Batch Nos should be equal to PR Item Serial/Batch Nos.
 				self.assertEqual(set(sb_details), set(reserved_sb_details))
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
+=======
+	@change_settings(
+>>>>>>> version-15
 		"Stock Settings",
 		{
 			"allow_negative_stock": 0,

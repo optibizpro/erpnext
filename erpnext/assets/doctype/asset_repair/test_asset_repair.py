@@ -3,7 +3,10 @@
 import unittest
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+>>>>>>> version-15
 from frappe.utils import add_days, add_months, flt, get_first_day, nowdate, nowtime, today
 
 from erpnext.assets.doctype.asset.asset import (
@@ -417,7 +420,10 @@ def create_asset_repair(**args):
 				expense_account=args.pi_expense_account1 or "Administrative Expenses - _TC",
 				cost_center=asset_repair.cost_center,
 				warehouse=args.warehouse or create_warehouse("Test Warehouse", company=asset.company),
+<<<<<<< HEAD
 				rate="50",
+=======
+>>>>>>> version-15
 			)
 			pi2 = make_purchase_invoice(
 				company=asset.company,

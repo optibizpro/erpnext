@@ -32,7 +32,10 @@ class SellingSettings(Document):
 		dont_reserve_sales_order_qty_on_sales_return: DF.Check
 		editable_bundle_item_rates: DF.Check
 		editable_price_list_rate: DF.Check
+<<<<<<< HEAD
 		enable_cutoff_date_on_bulk_delivery_note_creation: DF.Check
+=======
+>>>>>>> version-15
 		enable_discount_accounting: DF.Check
 		hide_tax_id: DF.Check
 		maintain_same_rate_action: DF.Literal["Stop", "Warn"]
@@ -42,7 +45,10 @@ class SellingSettings(Document):
 		selling_price_list: DF.Link | None
 		so_required: DF.Literal["No", "Yes"]
 		territory: DF.Link | None
+<<<<<<< HEAD
 		use_server_side_reactivity: DF.Check
+=======
+>>>>>>> version-15
 		validate_selling_price: DF.Check
 	# end: auto-generated types
 

@@ -513,7 +513,11 @@
  "search_fields": "project_name,customer, status, priority, is_active",
  "show_name_in_global_search": 1,
  "show_title_field_in_link": 1,
+<<<<<<< HEAD
  "sort_field": "creation",
+=======
+ "sort_field": "modified",
+>>>>>>> version-15
  "sort_order": "DESC",
  "states": [],
  "timeline_field": "customer",

@@ -877,6 +877,10 @@
    "type": "Dashboard"
   }
  ],
+<<<<<<< HEAD
  "title": "Stock",
  "type": "Workspace"
+=======
+ "title": "Stock"
+>>>>>>> version-15
 }

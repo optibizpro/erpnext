@@ -2,6 +2,12 @@
 # License: GNU General Public License v3. See license.txt
 
 
+<<<<<<< HEAD
+=======
+import copy
+from collections import OrderedDict
+
+>>>>>>> version-15
 import frappe
 from frappe import _, _dict
 from frappe.query_builder import Criterion
@@ -16,6 +22,7 @@ from erpnext.accounts.report.financial_statements import get_cost_centers_with_c
 from erpnext.accounts.report.utils import convert_to_presentation_currency, get_currency
 from erpnext.accounts.utils import get_account_currency
 
+<<<<<<< HEAD
 DEBIT_CREDIT_DICT = {
 	"debit": 0.0,
 	"credit": 0.0,
@@ -25,6 +32,8 @@ DEBIT_CREDIT_DICT = {
 	"credit_in_transaction_currency": None,
 }
 
+=======
+>>>>>>> version-15
 
 def execute(filters=None):
 	if not filters:
@@ -163,7 +172,11 @@ def get_gl_entries(filters, accounting_dimensions):
 		credit_in_account_currency """
 
 	if filters.get("show_remarks"):
+<<<<<<< HEAD
 		if remarks_length := frappe.get_single_value("Accounts Settings", "general_ledger_remarks_length"):
+=======
+		if remarks_length := frappe.db.get_single_value("Accounts Settings", "general_ledger_remarks_length"):
+>>>>>>> version-15
 			select_fields += f",substr(remarks, 1, {remarks_length}) as 'remarks'"
 		else:
 			select_fields += """,remarks"""
@@ -224,7 +237,13 @@ def get_gl_entries(filters, accounting_dimensions):
 def get_conditions(filters):
 	conditions = []
 
+<<<<<<< HEAD
 	ignore_is_opening = frappe.get_single_value("Accounts Settings", "ignore_is_opening_check_for_reporting")
+=======
+	ignore_is_opening = frappe.db.get_single_value(
+		"Accounts Settings", "ignore_is_opening_check_for_reporting"
+	)
+>>>>>>> version-15
 
 	if filters.get("account"):
 		filters.account = get_accounts_with_children(filters.account)
@@ -387,6 +406,7 @@ def set_bill_no(gl_entries):
 	inv_details = get_supplier_invoice_details()
 	for gl in gl_entries:
 		gl["bill_no"] = inv_details.get(gl.get("against_voucher"), "")
+<<<<<<< HEAD
 
 
 def get_translated_labels_for_totals():
@@ -398,6 +418,8 @@ def get_translated_labels_for_totals():
 		"total": wrap_in_quotes(_("Total")),
 		"closing": wrap_in_quotes(_("Closing (Opening + Total)")),
 	}
+=======
+>>>>>>> version-15
 
 
 def get_data_with_opening_closing(filters, account_details, accounting_dimensions, gl_entries):
@@ -409,26 +431,45 @@ def get_data_with_opening_closing(filters, account_details, accounting_dimension
 	labels = get_translated_labels_for_totals()
 
 	data = []
+	totals_dict = get_totals_dict()
 
 	set_bill_no(gl_entries)
+<<<<<<< HEAD
 
 	gle_map = initialize_gle_map(gl_entries, filters)
+=======
+>>>>>>> version-15
 
-	totals, entries = get_accountwise_gle(filters, accounting_dimensions, gl_entries, gle_map)
+	gle_map = initialize_gle_map(gl_entries, filters, totals_dict)
+
+	totals, entries = get_accountwise_gle(filters, accounting_dimensions, gl_entries, gle_map, totals_dict)
 
 	# Opening for filtered account
 	add_total_to_data(totals, "opening")
 
 	if filters.get("categorize_by") != "Categorize by Voucher (Consolidated)":
+<<<<<<< HEAD
 		set_opening_closing = (not filters.get("categorize_by") and not filters.get("voucher_no")) or (
 			filters.get("categorize_by") and filters.get("categorize_by") != "Categorize by Voucher"
 		)
 		set_total = filters.get("categorize_by") or not filters.voucher_no
+=======
+		for _acc, acc_dict in gle_map.items():
+			# acc
+			if acc_dict.entries:
+				# opening
+				data.append({"debit_in_transaction_currency": None, "credit_in_transaction_currency": None})
+				if (not filters.get("categorize_by") and not filters.get("voucher_no")) or (
+					filters.get("categorize_by") and filters.get("categorize_by") != "Categorize by Voucher"
+				):
+					data.append(acc_dict.totals.opening)
+>>>>>>> version-15
 
 		for acc_dict in gle_map.values():
 			if not acc_dict.entries:
 				continue
 
+<<<<<<< HEAD
 			# opening
 			data.append({"debit_in_transaction_currency": None, "credit_in_transaction_currency": None})
 			if set_opening_closing:
@@ -443,6 +484,17 @@ def get_data_with_opening_closing(filters, account_details, accounting_dimension
 			# closing
 			if set_opening_closing:
 				add_total_to_data(acc_dict.totals, "closing")
+=======
+				# totals
+				if filters.get("categorize_by") or not filters.voucher_no:
+					data.append(acc_dict.totals.total)
+
+				# closing
+				if (not filters.get("categorize_by") and not filters.get("voucher_no")) or (
+					filters.get("categorize_by") and filters.get("categorize_by") != "Categorize by Voucher"
+				):
+					data.append(acc_dict.totals.closing)
+>>>>>>> version-15
 
 		data.append({"debit_in_transaction_currency": None, "credit_in_transaction_currency": None})
 	else:
@@ -458,6 +510,7 @@ def get_data_with_opening_closing(filters, account_details, accounting_dimension
 
 
 def get_totals_dict():
+<<<<<<< HEAD
 	return _dict(
 		opening=_dict(DEBIT_CREDIT_DICT),
 		total=_dict(DEBIT_CREDIT_DICT),
@@ -466,6 +519,27 @@ def get_totals_dict():
 
 
 def get_group_by_field(group_by):
+=======
+	def _get_debit_credit_dict(label):
+		return _dict(
+			account=f"'{label}'",
+			debit=0.0,
+			credit=0.0,
+			debit_in_account_currency=0.0,
+			credit_in_account_currency=0.0,
+			debit_in_transaction_currency=None,
+			credit_in_transaction_currency=None,
+		)
+
+	return _dict(
+		opening=_get_debit_credit_dict(_("Opening")),
+		total=_get_debit_credit_dict(_("Total")),
+		closing=_get_debit_credit_dict(_("Closing (Opening + Total)")),
+	)
+
+
+def group_by_field(group_by):
+>>>>>>> version-15
 	if group_by == "Categorize by Party":
 		return "party"
 	elif group_by in ["Categorize by Voucher (Consolidated)", "Categorize by Account"]:
@@ -474,6 +548,7 @@ def get_group_by_field(group_by):
 		return "voucher_no"
 
 
+<<<<<<< HEAD
 def initialize_gle_map(gl_entries, filters):
 	gle_map = {}
 	group_by = get_group_by_field(filters.get("categorize_by"))
@@ -493,12 +568,31 @@ def get_accountwise_gle(filters, accounting_dimensions, gl_entries, gle_map):
 	entries = []
 	consolidated_gle = {}
 	group_by = get_group_by_field(filters.get("categorize_by"))
+=======
+def initialize_gle_map(gl_entries, filters, totals_dict):
+	gle_map = OrderedDict()
+	group_by = group_by_field(filters.get("categorize_by"))
+
+	for gle in gl_entries:
+		gle_map.setdefault(gle.get(group_by), _dict(totals=copy.deepcopy(totals_dict), entries=[]))
+	return gle_map
+
+
+def get_accountwise_gle(filters, accounting_dimensions, gl_entries, gle_map, totals):
+	entries = []
+	consolidated_gle = OrderedDict()
+	group_by = group_by_field(filters.get("categorize_by"))
+>>>>>>> version-15
 	group_by_voucher_consolidated = filters.get("categorize_by") == "Categorize by Voucher (Consolidated)"
 
 	if filters.get("show_net_values_in_party_account"):
 		account_type_map = get_account_type_map(filters.get("company"))
 
+<<<<<<< HEAD
 	immutable_ledger = frappe.get_single_value("Accounts Settings", "enable_immutable_ledger")
+=======
+	immutable_ledger = frappe.db.get_single_value("Accounts Settings", "enable_immutable_ledger")
+>>>>>>> version-15
 
 	def update_value_in_dict(data, key, gle):
 		data[key].debit += gle.debit
@@ -541,10 +635,14 @@ def get_accountwise_gle(filters, accounting_dimensions, gl_entries, gle_map):
 	totals = get_totals_dict()
 	for gle in gl_entries:
 		group_by_value = gle.get(group_by)
+<<<<<<< HEAD
 		gle.voucher_subtype = _(gle.voucher_subtype)
 		gle.against_voucher_type = _(gle.against_voucher_type)
 		gle.remarks = _(gle.remarks)
 		gle.party_type = _(gle.party_type)
+=======
+		gle.voucher_type = gle.voucher_type
+>>>>>>> version-15
 
 		if gle.posting_date < from_date or (cstr(gle.is_opening) == "Yes" and not show_opening_entries):
 			if not group_by_voucher_consolidated:

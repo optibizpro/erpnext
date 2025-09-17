@@ -95,7 +95,16 @@ class TestItem(IntegrationTestCase):
 		# trick! works because it hasn't been rolled back :D
 		self.test_basic_tree()
 
+<<<<<<< HEAD
 		self._move_it_back()
+=======
+		self.move_it_back()
+
+	def print_tree(self):
+		import json
+
+		print(json.dumps(frappe.db.sql("select name, lft, rgt from `tabItem Group` order by lft"), indent=1))
+>>>>>>> version-15
 
 	def test_move_leaf_into_another_group(self):
 		# before move

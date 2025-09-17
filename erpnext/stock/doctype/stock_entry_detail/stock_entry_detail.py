@@ -37,7 +37,10 @@ class StockEntryDetail(Document):
 		item_group: DF.Data | None
 		item_name: DF.Data | None
 		job_card_item: DF.Data | None
+<<<<<<< HEAD
 		landed_cost_voucher_amount: DF.Currency
+=======
+>>>>>>> version-15
 		material_request: DF.Link | None
 		material_request_item: DF.Link | None
 		original_item: DF.Link | None

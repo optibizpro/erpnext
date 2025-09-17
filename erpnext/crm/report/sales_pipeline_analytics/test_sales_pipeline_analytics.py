@@ -1,13 +1,23 @@
 import unittest
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 
 from erpnext.crm.report.sales_pipeline_analytics.sales_pipeline_analytics import execute
 
 
+<<<<<<< HEAD
 class TestSalesPipelineAnalytics(IntegrationTestCase):
 	def setUp(self):
+=======
+class TestSalesPipelineAnalytics(FrappeTestCase):
+	def setUp(self):
+		frappe.db.delete("Opportunity")
+>>>>>>> version-15
 		create_company()
 		create_customer()
 		create_opportunity()

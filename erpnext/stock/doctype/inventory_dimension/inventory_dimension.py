@@ -239,6 +239,14 @@ class InventoryDimension(Document):
 			"Maintenance Visit Purpose",
 		]
 
+		filter_custom_fields = {}
+		ignore_doctypes = [
+			"Serial and Batch Bundle",
+			"Serial and Batch Entry",
+			"Pick List Item",
+			"Maintenance Visit Purpose",
+		]
+
 		if custom_fields:
 			for doctype, fields in custom_fields.items():
 				if doctype in ignore_doctypes:
@@ -379,6 +387,7 @@ def get_document_wise_inventory_dimensions(doctype) -> dict:
 @frappe.whitelist()
 @request_cache
 def get_inventory_dimensions():
+<<<<<<< HEAD
 	return frappe.get_all(
 		"Inventory Dimension",
 		fields=[
@@ -391,6 +400,26 @@ def get_inventory_dimensions():
 		filters={"disabled": 0},
 		order_by="creation",
 	)
+=======
+	if not hasattr(frappe.local, "inventory_dimensions"):
+		frappe.local.inventory_dimensions = {}
+
+	if not frappe.local.inventory_dimensions:
+		dimensions = frappe.get_all(
+			"Inventory Dimension",
+			fields=[
+				"distinct target_fieldname as fieldname",
+				"source_fieldname",
+				"reference_document as doctype",
+				"validate_negative_stock",
+			],
+			filters={"disabled": 0},
+		)
+
+		frappe.local.inventory_dimensions = dimensions
+
+	return frappe.local.inventory_dimensions
+>>>>>>> version-15
 
 
 @frappe.whitelist()

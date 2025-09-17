@@ -20,6 +20,7 @@ frappe.ui.form.on("Journal Entry", {
 			"Unreconcile Payment Entries",
 			"Bank Transaction",
 		];
+<<<<<<< HEAD
 
 		frm.trigger("set_queries");
 	},
@@ -55,6 +56,10 @@ frappe.ui.form.on("Journal Entry", {
 		});
 	},
 
+=======
+	},
+
+>>>>>>> version-15
 	refresh: function (frm) {
 		erpnext.toggle_naming_series();
 
@@ -478,11 +483,19 @@ frappe.ui.form.on("Journal Entry Account", {
 	},
 
 	debit: function (frm, dt, dn) {
+<<<<<<< HEAD
 		frm.cscript.update_totals(frm.doc);
 	},
 
 	credit: function (frm, dt, dn) {
 		frm.cscript.update_totals(frm.doc);
+=======
+		cur_frm.cscript.update_totals(frm.doc);
+	},
+
+	credit: function (frm, dt, dn) {
+		cur_frm.cscript.update_totals(frm.doc);
+>>>>>>> version-15
 	},
 
 	exchange_rate: function (frm, cdt, cdn) {
@@ -498,7 +511,11 @@ frappe.ui.form.on("Journal Entry Account", {
 });
 
 frappe.ui.form.on("Journal Entry Account", "accounts_remove", function (frm) {
+<<<<<<< HEAD
 	frm.cscript.update_totals(frm.doc);
+=======
+	cur_frm.cscript.update_totals(frm.doc);
+>>>>>>> version-15
 });
 
 $.extend(erpnext.journal_entry, {
@@ -682,10 +699,17 @@ $.extend(erpnext.journal_entry, {
 		return { filters: filters };
 	},
 
+<<<<<<< HEAD
 	reverse_journal_entry: function (frm) {
 		frappe.model.open_mapped_doc({
 			method: "erpnext.accounts.doctype.journal_entry.journal_entry.make_reverse_journal_entry",
 			frm: frm,
+=======
+	reverse_journal_entry: function () {
+		frappe.model.open_mapped_doc({
+			method: "erpnext.accounts.doctype.journal_entry.journal_entry.make_reverse_journal_entry",
+			frm: cur_frm,
+>>>>>>> version-15
 		});
 	},
 });

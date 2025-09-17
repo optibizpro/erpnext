@@ -29,15 +29,23 @@ class AccountClosingBalance(Document):
 		cost_center: DF.Link | None
 		credit: DF.Currency
 		credit_in_account_currency: DF.Currency
+<<<<<<< HEAD
 		credit_in_reporting_currency: DF.Currency
 		debit: DF.Currency
 		debit_in_account_currency: DF.Currency
 		debit_in_reporting_currency: DF.Currency
+=======
+		debit: DF.Currency
+		debit_in_account_currency: DF.Currency
+>>>>>>> version-15
 		finance_book: DF.Link | None
 		is_period_closing_voucher_entry: DF.Check
 		period_closing_voucher: DF.Link | None
 		project: DF.Link | None
+<<<<<<< HEAD
 		reporting_currency_exchange_rate: DF.Float
+=======
+>>>>>>> version-15
 	# end: auto-generated types
 
 	pass

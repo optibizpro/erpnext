@@ -28,7 +28,12 @@ BOM_ITEM_FIELDS = [
 	"stock_uom",
 	"conversion_factor",
 	"do_not_explode",
+<<<<<<< HEAD
 	"operation",
+=======
+	"source_warehouse",
+	"allow_alternative_item",
+>>>>>>> version-15
 ]
 
 
@@ -61,7 +66,10 @@ class BOMCreator(Document):
 		raw_material_cost: DF.Currency
 		remarks: DF.TextEditor | None
 		rm_cost_as_per: DF.Literal["Valuation Rate", "Last Purchase Rate", "Price List"]
+<<<<<<< HEAD
 		routing: DF.Link | None
+=======
+>>>>>>> version-15
 		set_rate_based_on_warehouse: DF.Check
 		status: DF.Literal["Draft", "Submitted", "In Progress", "Completed", "Failed", "Cancelled"]
 		uom: DF.Link | None
@@ -295,7 +303,6 @@ class BOMCreator(Document):
 				"item": row.item_code,
 				"bom_type": "Production",
 				"quantity": row.qty,
-				"allow_alternative_item": 1,
 				"bom_creator": self.name,
 				"bom_creator_item": bom_creator_item,
 			}
@@ -324,7 +331,6 @@ class BOMCreator(Document):
 			item_args.update(
 				{
 					"bom_no": bom_no,
-					"allow_alternative_item": 1,
 					"allow_scrap_items": 1,
 					"include_item_in_manufacturing": 1,
 				}
@@ -448,7 +454,11 @@ def add_sub_assembly(**kwargs):
 				"do_not_explode": 1,
 				"is_expandable": 1,
 				"stock_uom": item_info.stock_uom,
+<<<<<<< HEAD
 				"operation": bom_item.operation,
+=======
+				"allow_alternative_item": kwargs.allow_alternative_item,
+>>>>>>> version-15
 			},
 		)
 

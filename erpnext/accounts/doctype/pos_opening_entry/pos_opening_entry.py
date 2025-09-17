@@ -89,6 +89,7 @@ class POSOpeningEntry(StatusUpdater):
 	def on_submit(self):
 		self.set_status(update=True)
 
+<<<<<<< HEAD
 	def before_cancel(self):
 		self.check_poe_is_cancellable()
 
@@ -111,3 +112,7 @@ class POSOpeningEntry(StatusUpdater):
 				title=_("POS Opening Entry Cancellation Error"),
 				msg=_("POS Opening Entry cannot be cancelled as unconsolidated Invoices exists."),
 			)
+=======
+	def on_cancel(self):
+		self.set_status(update=True)
+>>>>>>> version-15

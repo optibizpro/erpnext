@@ -60,6 +60,7 @@ erpnext.accounts.ledger_preview = {
 	},
 
 	make_dialog(label, fieldname, columns, data) {
+<<<<<<< HEAD
 		if (data.length === 0 && fieldname === "accounting_ledger_preview_html") {
 			frappe.msgprint("<strong>" + __("No Impact on Accounting Ledger") + "</strong>");
 		} else {
@@ -78,6 +79,23 @@ erpnext.accounts.ledger_preview = {
 			setTimeout(function () {
 				me.get_datatable(columns, data, dialog.get_field(fieldname).wrapper);
 			}, 200);
+=======
+		let me = this;
+		let dialog = new frappe.ui.Dialog({
+			size: "extra-large",
+			title: __(label),
+			fields: [
+				{
+					fieldtype: "HTML",
+					fieldname: fieldname,
+				},
+			],
+		});
+
+		setTimeout(function () {
+			me.get_datatable(columns, data, dialog.get_field(fieldname).wrapper);
+		}, 200);
+>>>>>>> version-15
 
 			dialog.show();
 		}

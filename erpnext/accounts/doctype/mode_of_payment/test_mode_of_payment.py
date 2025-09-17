@@ -3,7 +3,10 @@
 import unittest
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+>>>>>>> version-15
 
 
 class TestModeofPayment(IntegrationTestCase):

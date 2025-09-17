@@ -12,6 +12,15 @@
   "voucher_type",
   "voucher_no",
   "voucher_detail_no",
+<<<<<<< HEAD
+=======
+  "column_break_7dxj",
+  "from_voucher_type",
+  "from_voucher_no",
+  "from_voucher_detail_no",
+  "section_break_xt4m",
+  "stock_uom",
+>>>>>>> version-15
   "column_break_grdt",
   "voucher_qty",
   "available_qty",
@@ -288,7 +297,11 @@
    "fieldtype": "Select",
    "label": "From Voucher Type",
    "no_copy": 1,
+<<<<<<< HEAD
    "options": "\nPick List\nPurchase Receipt\nStock Entry\nWork Order\nProduction Plan",
+=======
+   "options": "\nPick List\nPurchase Receipt",
+>>>>>>> version-15
    "print_hide": 1,
    "read_only": 1,
    "report_hide": 1
@@ -312,6 +325,7 @@
    "read_only": 1,
    "report_hide": 1,
    "search_index": 1
+<<<<<<< HEAD
   },
   {
    "fieldname": "production_section",
@@ -336,6 +350,8 @@
    "fieldname": "transferred_qty",
    "fieldtype": "Float",
    "label": "Qty in WIP Warehouse"
+=======
+>>>>>>> version-15
   }
  ],
  "grid_page_length": 50,
@@ -344,7 +360,11 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-25 19:48:33.170835",
+=======
+ "modified": "2024-02-07 16:05:17.772098",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Stock Reservation Entry",

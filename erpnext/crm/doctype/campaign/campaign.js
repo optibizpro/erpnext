@@ -11,10 +11,17 @@ frappe.ui.form.on("Campaign", {
 				frappe.boot.sysdefaults.campaign_naming_by == "Naming Series"
 			);
 		} else {
+<<<<<<< HEAD
 			frm.add_custom_button(
 				__("View Leads"),
 				function () {
 					frappe.route_options = { utm_source: "Campaign", utm_campaign: frm.doc.name };
+=======
+			cur_frm.add_custom_button(
+				__("View Leads"),
+				function () {
+					frappe.route_options = { source: "Campaign", campaign_name: frm.doc.name };
+>>>>>>> version-15
 					frappe.set_route("List", "Lead");
 				},
 				"fa fa-list",

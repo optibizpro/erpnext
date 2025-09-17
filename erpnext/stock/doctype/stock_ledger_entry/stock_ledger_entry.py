@@ -178,6 +178,9 @@ class StockLedgerEntry(Document):
 		if self.is_adjustment_entry:
 			return
 
+		if self.is_adjustment_entry:
+			return
+
 		if not self.get("via_landed_cost_voucher"):
 			SerialBatchBundle(
 				sle=self,

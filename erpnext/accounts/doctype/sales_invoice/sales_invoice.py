@@ -48,6 +48,10 @@ from erpnext.controllers.selling_controller import SellingController
 from erpnext.projects.doctype.timesheet.timesheet import get_projectwise_timesheet_data
 from erpnext.setup.doctype.company.company import update_company_current_month_sales
 from erpnext.stock.doctype.delivery_note.delivery_note import update_billed_amount_based_on_so
+<<<<<<< HEAD
+=======
+from erpnext.stock.doctype.serial_no.serial_no import get_serial_nos
+>>>>>>> version-15
 
 form_grid_templates = {"items": "templates/form_grid/item_grid.html"}
 
@@ -82,7 +86,11 @@ class SalesInvoice(SellingController):
 		account_for_change_amount: DF.Link | None
 		additional_discount_account: DF.Link | None
 		additional_discount_percentage: DF.Float
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		advances: DF.Table[SalesInvoiceAdvance]
 		against_income_account: DF.SmallText | None
 		allocate_advances_automatically: DF.Check
@@ -101,12 +109,20 @@ class SalesInvoice(SellingController):
 		base_total: DF.Currency
 		base_total_taxes_and_charges: DF.Currency
 		base_write_off_amount: DF.Currency
+<<<<<<< HEAD
+=======
+		campaign: DF.Link | None
+>>>>>>> version-15
 		cash_bank_account: DF.Link | None
 		change_amount: DF.Currency
 		commission_rate: DF.Float
 		company: DF.Link
 		company_address: DF.Link | None
+<<<<<<< HEAD
 		company_address_display: DF.TextEditor | None
+=======
+		company_address_display: DF.SmallText | None
+>>>>>>> version-15
 		company_contact_person: DF.Link | None
 		company_tax_id: DF.Data | None
 		contact_display: DF.SmallText | None
@@ -115,7 +131,10 @@ class SalesInvoice(SellingController):
 		contact_person: DF.Link | None
 		conversion_rate: DF.Float
 		cost_center: DF.Link | None
+<<<<<<< HEAD
 		coupon_code: DF.Link | None
+=======
+>>>>>>> version-15
 		currency: DF.Link
 		customer: DF.Link | None
 		customer_address: DF.Link | None
@@ -124,9 +143,14 @@ class SalesInvoice(SellingController):
 		debit_to: DF.Link
 		disable_rounded_total: DF.Check
 		discount_amount: DF.Currency
+<<<<<<< HEAD
 		dispatch_address: DF.TextEditor | None
 		dispatch_address_name: DF.Link | None
 		dont_create_loyalty_points: DF.Check
+=======
+		dispatch_address: DF.SmallText | None
+		dispatch_address_name: DF.Link | None
+>>>>>>> version-15
 		due_date: DF.Date | None
 		from_date: DF.Date | None
 		grand_total: DF.Currency
@@ -138,7 +162,10 @@ class SalesInvoice(SellingController):
 		inter_company_invoice_reference: DF.Link | None
 		is_cash_or_non_trade_discount: DF.Check
 		is_consolidated: DF.Check
+<<<<<<< HEAD
 		is_created_using_pos: DF.Check
+=======
+>>>>>>> version-15
 		is_debit_note: DF.Check
 		is_discounted: DF.Check
 		is_internal_customer: DF.Check
@@ -146,7 +173,11 @@ class SalesInvoice(SellingController):
 		is_pos: DF.Check
 		is_return: DF.Check
 		items: DF.Table[SalesInvoiceItem]
+<<<<<<< HEAD
 		language: DF.Link | None
+=======
+		language: DF.Data | None
+>>>>>>> version-15
 		letter_head: DF.Link | None
 		loyalty_amount: DF.Currency
 		loyalty_points: DF.Int
@@ -168,7 +199,10 @@ class SalesInvoice(SellingController):
 		plc_conversion_rate: DF.Float
 		po_date: DF.Date | None
 		po_no: DF.Data | None
+<<<<<<< HEAD
 		pos_closing_entry: DF.Link | None
+=======
+>>>>>>> version-15
 		pos_profile: DF.Link | None
 		posting_date: DF.Date
 		posting_time: DF.Time | None
@@ -189,9 +223,16 @@ class SalesInvoice(SellingController):
 		set_posting_time: DF.Check
 		set_target_warehouse: DF.Link | None
 		set_warehouse: DF.Link | None
+<<<<<<< HEAD
 		shipping_address: DF.TextEditor | None
 		shipping_address_name: DF.Link | None
 		shipping_rule: DF.Link | None
+=======
+		shipping_address: DF.SmallText | None
+		shipping_address_name: DF.Link | None
+		shipping_rule: DF.Link | None
+		source: DF.Link | None
+>>>>>>> version-15
 		status: DF.Literal[
 			"",
 			"Draft",
@@ -217,6 +258,10 @@ class SalesInvoice(SellingController):
 		terms: DF.TextEditor | None
 		territory: DF.Link | None
 		timesheets: DF.Table[SalesInvoiceTimesheet]
+<<<<<<< HEAD
+=======
+		title: DF.Data | None
+>>>>>>> version-15
 		to_date: DF.Date | None
 		total: DF.Currency
 		total_advance: DF.Currency
@@ -232,10 +277,13 @@ class SalesInvoice(SellingController):
 		update_outstanding_for_self: DF.Check
 		update_stock: DF.Check
 		use_company_roundoff_cost_center: DF.Check
+<<<<<<< HEAD
 		utm_campaign: DF.Link | None
 		utm_content: DF.Data | None
 		utm_medium: DF.Link | None
 		utm_source: DF.Link | None
+=======
+>>>>>>> version-15
 		write_off_account: DF.Link | None
 		write_off_amount: DF.Currency
 		write_off_cost_center: DF.Link | None
@@ -327,6 +375,8 @@ class SalesInvoice(SellingController):
 
 		is_deferred_invoice = any(d.get("enable_deferred_revenue") for d in self.get("items"))
 
+		is_deferred_invoice = any(d.get("enable_deferred_revenue") for d in self.get("items"))
+
 		# validate service stop date to lie in between start and end date
 		if is_deferred_invoice:
 			validate_service_stop_date(self)
@@ -372,6 +422,7 @@ class SalesInvoice(SellingController):
 		if self.doctype != "Sales Invoice":
 			return
 
+<<<<<<< HEAD
 		for d in self.get("items"):
 			if d.is_fixed_asset:
 				if d.asset:
@@ -385,6 +436,14 @@ class SalesInvoice(SellingController):
 								_("Row #{0}: Asset {1} cannot be sold, it is already {2}").format(
 									d.idx, d.asset, asset_status
 								)
+=======
+					elif asset.status in ("Scrapped", "Cancelled", "Capitalized") or (
+						asset.status == "Sold" and not self.is_return
+					):
+						frappe.throw(
+							_("Row #{0}: Asset {1} cannot be submitted, it is already {2}").format(
+								d.idx, d.asset, asset.status
+>>>>>>> version-15
 							)
 						elif asset_status == "Sold" and not self.is_return:
 							frappe.throw(_("Row #{0}: Asset {1} is already sold").format(d.idx, d.asset))
@@ -497,7 +556,11 @@ class SalesInvoice(SellingController):
 
 		self.update_time_sheet(self.name)
 
+<<<<<<< HEAD
 		if frappe.get_single_value("Selling Settings", "sales_update_frequency") == "Each Transaction":
+=======
+		if frappe.db.get_single_value("Selling Settings", "sales_update_frequency") == "Each Transaction":
+>>>>>>> version-15
 			update_company_current_month_sales(self.company)
 			self.update_project()
 		update_linked_doc(self.doctype, self.name, self.inter_company_invoice_reference)
@@ -506,12 +569,16 @@ class SalesInvoice(SellingController):
 			update_coupon_code_count(self.coupon_code, "used")
 
 		# create the loyalty point ledger entry if the customer is enrolled in any loyalty program
+<<<<<<< HEAD
 		if (
 			not self.is_return
 			and not self.is_consolidated
 			and self.loyalty_program
 			and not self.dont_create_loyalty_points
 		):
+=======
+		if not self.is_return and not self.is_consolidated and self.loyalty_program:
+>>>>>>> version-15
 			self.make_loyalty_point_entry()
 		elif self.is_return and self.return_against and not self.is_consolidated and self.loyalty_program:
 			against_si_doc = frappe.get_doc("Sales Invoice", self.return_against)
@@ -610,10 +677,14 @@ class SalesInvoice(SellingController):
 
 		self.db_set("status", "Cancelled")
 
+<<<<<<< HEAD
 		if self.coupon_code:
 			update_coupon_code_count(self.coupon_code, "cancelled")
 
 		if frappe.get_single_value("Selling Settings", "sales_update_frequency") == "Each Transaction":
+=======
+		if frappe.db.get_single_value("Selling Settings", "sales_update_frequency") == "Each Transaction":
+>>>>>>> version-15
 			update_company_current_month_sales(self.company)
 			self.update_project()
 		if not self.is_return and not self.is_consolidated and self.loyalty_program:
@@ -642,6 +713,7 @@ class SalesInvoice(SellingController):
 
 		self.delete_auto_created_batches()
 
+<<<<<<< HEAD
 		if (
 			self.doctype == "Sales Invoice"
 			and self.is_pos
@@ -651,6 +723,8 @@ class SalesInvoice(SellingController):
 		):
 			self.cancel_pos_invoice_credit_note_generated_during_sales_invoice_mode()
 
+=======
+>>>>>>> version-15
 	def update_status_updater_args(self):
 		if not cint(self.update_stock):
 			return
@@ -764,7 +838,11 @@ class SalesInvoice(SellingController):
 				"utm_campaign": pos.get("utm_campaign"),
 				"utm_medium": pos.get("utm_medium"),
 				"allow_print_before_pay": pos.get("allow_print_before_pay"),
+<<<<<<< HEAD
 				"set_default_payment": pos.get("set_grand_total_to_default_mop", 1),
+=======
+				"skip_default_payment": pos.get("disable_grand_total_to_default_mop"),
+>>>>>>> version-15
 			}
 
 	@frappe.whitelist()
@@ -1066,7 +1144,11 @@ class SalesInvoice(SellingController):
 			"Delivery Note": ["dn_required", "update_stock"],
 		}
 		for key, value in prev_doc_field_map.items():
+<<<<<<< HEAD
 			if frappe.get_single_value("Selling Settings", value[0]) == "Yes":
+=======
+			if frappe.db.get_single_value("Selling Settings", value[0]) == "Yes":
+>>>>>>> version-15
 				if frappe.get_value("Customer", self.customer, value[0]):
 					continue
 
@@ -1172,6 +1254,10 @@ class SalesInvoice(SellingController):
 					comma_and(notes)
 				),
 			)
+
+	def allow_write_off_only_on_pos(self):
+		if not self.is_pos and self.write_off_account:
+			self.write_off_account = None
 
 	def allow_write_off_only_on_pos(self):
 		if not self.is_pos and self.write_off_account:
@@ -1556,6 +1642,72 @@ class SalesInvoice(SellingController):
 				# Do not book income for transfer within same company
 				if self.is_internal_transfer():
 					continue
+<<<<<<< HEAD
+=======
+
+				if item.is_fixed_asset:
+					asset = self.get_asset(item)
+
+					if (self.docstatus == 2 and not self.is_return) or (
+						self.docstatus == 1 and self.is_return
+					):
+						fixed_asset_gl_entries = get_gl_entries_on_asset_regain(
+							asset,
+							item.base_net_amount,
+							item.finance_book,
+							self.get("doctype"),
+							self.get("name"),
+							self.get("posting_date"),
+						)
+						asset.db_set("disposal_date", None)
+						add_asset_activity(asset.name, _("Asset returned"))
+						asset_status = asset.get_status()
+
+						if asset.calculate_depreciation and not asset_status == "Fully Depreciated":
+							posting_date = (
+								frappe.db.get_value("Sales Invoice", self.return_against, "posting_date")
+								if self.is_return
+								else self.posting_date
+							)
+							reverse_depreciation_entry_made_after_disposal(asset, posting_date)
+							notes = _(
+								"This schedule was created when Asset {0} was returned through Sales Invoice {1}."
+							).format(
+								get_link_to_form(asset.doctype, asset.name),
+								get_link_to_form(self.doctype, self.get("name")),
+							)
+							reset_depreciation_schedule(asset, self.posting_date, notes)
+							asset.reload()
+
+					else:
+						if asset.calculate_depreciation:
+							if not asset.status == "Fully Depreciated":
+								notes = _(
+									"This schedule was created when Asset {0} was sold through Sales Invoice {1}."
+								).format(
+									get_link_to_form(asset.doctype, asset.name),
+									get_link_to_form(self.doctype, self.get("name")),
+								)
+								depreciate_asset(asset, self.posting_date, notes)
+								asset.reload()
+
+						fixed_asset_gl_entries = get_gl_entries_on_asset_disposal(
+							asset,
+							item.base_net_amount,
+							item.finance_book,
+							self.get("doctype"),
+							self.get("name"),
+							self.get("posting_date"),
+						)
+						asset.db_set("disposal_date", self.posting_date)
+						add_asset_activity(asset.name, _("Asset sold"))
+
+					for gle in fixed_asset_gl_entries:
+						gle["against"] = self.customer
+						gl_entries.append(self.get_gl_dict(gle, item=item))
+
+					self.set_asset_status(asset)
+>>>>>>> version-15
 
 				if item.is_fixed_asset and item.asset:
 					self.get_gl_entries_for_fixed_asset(item, gl_entries)
@@ -1628,6 +1780,17 @@ class SalesInvoice(SellingController):
 
 		return self._enable_discount_accounting
 
+<<<<<<< HEAD
+=======
+	def set_asset_status(self, asset):
+		if self.is_return and not self.docstatus == 2:
+			asset.set_status()
+		elif self.is_return and self.docstatus == 2:
+			asset.set_status("Sold")
+		else:
+			asset.set_status("Sold" if self.docstatus == 1 else None)
+
+>>>>>>> version-15
 	def make_loyalty_point_redemption_gle(self, gl_entries):
 		if cint(self.redeem_loyalty_points and self.loyalty_points and not self.is_consolidated):
 			gl_entries.append(
@@ -1720,6 +1883,7 @@ class SalesInvoice(SellingController):
 			if not skip_change_gl_entries:
 				gl_entries.extend(self.get_gle_for_change_amount())
 
+<<<<<<< HEAD
 	def get_gle_for_change_amount(self) -> list[dict]:
 		if not self.change_amount:
 			return []
@@ -1760,6 +1924,49 @@ class SalesInvoice(SellingController):
 				item=self,
 			),
 		]
+=======
+	def make_gle_for_change_amount(self, gl_entries):
+		if self.change_amount:
+			if self.account_for_change_amount:
+				gl_entries.append(
+					self.get_gl_dict(
+						{
+							"account": self.debit_to,
+							"party_type": "Customer",
+							"party": self.customer,
+							"against": self.account_for_change_amount,
+							"debit": flt(self.base_change_amount),
+							"debit_in_account_currency": flt(self.base_change_amount)
+							if self.party_account_currency == self.company_currency
+							else flt(self.change_amount),
+							"debit_in_transaction_currency": flt(self.change_amount),
+							"against_voucher": self.return_against
+							if cint(self.is_return) and self.return_against
+							else self.name,
+							"against_voucher_type": self.doctype,
+							"cost_center": self.cost_center,
+							"project": self.project,
+						},
+						self.party_account_currency,
+						item=self,
+					)
+				)
+
+				gl_entries.append(
+					self.get_gl_dict(
+						{
+							"account": self.account_for_change_amount,
+							"against": self.customer,
+							"credit": self.base_change_amount,
+							"credit_in_transaction_currency": self.change_amount,
+							"cost_center": self.cost_center,
+						},
+						item=self,
+					)
+				)
+			else:
+				frappe.throw(_("Select change amount account"), title=_("Mandatory Field"))
+>>>>>>> version-15
 
 	def make_write_off_gl_entry(self, gl_entries):
 		# write off entries, applicable if only pos
@@ -2950,7 +3157,11 @@ def check_if_return_invoice_linked_with_payment_entry(self):
 	# If a Return invoice is linked with payment entry along with other invoices,
 	# the cancellation of the Return causes allocated amount to be greater than paid
 
+<<<<<<< HEAD
 	if not frappe.get_single_value("Accounts Settings", "unlink_payment_on_cancellation_of_invoice"):
+=======
+	if not frappe.db.get_single_value("Accounts Settings", "unlink_payment_on_cancellation_of_invoice"):
+>>>>>>> version-15
 		return
 
 	payment_entries = []

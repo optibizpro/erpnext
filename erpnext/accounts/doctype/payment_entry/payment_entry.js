@@ -386,13 +386,21 @@ frappe.ui.form.on("Payment Entry", {
 			"references"
 		);
 
+<<<<<<< HEAD
 		frm.set_df_property(
+=======
+		cur_frm.set_df_property(
+>>>>>>> version-15
 			"source_exchange_rate",
 			"description",
 			"1 " + frm.doc.paid_from_account_currency + " = [?] " + company_currency
 		);
 
+<<<<<<< HEAD
 		frm.set_df_property(
+=======
+		cur_frm.set_df_property(
+>>>>>>> version-15
 			"target_exchange_rate",
 			"description",
 			"1 " + frm.doc.paid_to_account_currency + " = [?] " + company_currency
@@ -426,7 +434,19 @@ frappe.ui.form.on("Payment Entry", {
 
 		if (frm.doc.payment_type == "Internal Transfer") {
 			$.each(
+<<<<<<< HEAD
 				["party", "party_type", "paid_from", "paid_to", "references", "total_allocated_amount"],
+=======
+				[
+					"party",
+					"party_type",
+					"party_balance",
+					"paid_from",
+					"paid_to",
+					"references",
+					"total_allocated_amount",
+				],
+>>>>>>> version-15
 				function (i, field) {
 					frm.set_value(field, null);
 				}
@@ -474,10 +494,20 @@ frappe.ui.form.on("Payment Entry", {
 			$.each(
 				[
 					"party",
+<<<<<<< HEAD
 					"paid_from",
 					"paid_to",
 					"paid_from_account_currency",
 					"paid_to_account_currency",
+=======
+					"party_balance",
+					"paid_from",
+					"paid_to",
+					"paid_from_account_currency",
+					"paid_from_account_balance",
+					"paid_to_account_currency",
+					"paid_to_account_balance",
+>>>>>>> version-15
 					"references",
 					"total_allocated_amount",
 				],
@@ -522,12 +552,20 @@ frappe.ui.form.on("Payment Entry", {
 										"paid_from_account_currency",
 										r.message.party_account_currency
 									);
+<<<<<<< HEAD
+=======
+									frm.set_value("paid_from_account_balance", r.message.account_balance);
+>>>>>>> version-15
 								} else if (frm.doc.payment_type == "Pay") {
 									frm.set_value("paid_to", r.message.party_account);
 									frm.set_value(
 										"paid_to_account_currency",
 										r.message.party_account_currency
 									);
+<<<<<<< HEAD
+=======
+									frm.set_value("paid_to_account_balance", r.message.account_balance);
+>>>>>>> version-15
 								}
 							},
 							() => frm.set_value("party_name", r.message.party_name),
@@ -581,6 +619,10 @@ frappe.ui.form.on("Payment Entry", {
 			frm,
 			frm.doc.paid_from,
 			"paid_from_account_currency",
+<<<<<<< HEAD
+=======
+			"paid_from_account_balance",
+>>>>>>> version-15
 			function (frm) {
 				if (frm.doc.payment_type == "Pay") {
 					frm.events.paid_amount(frm);
@@ -596,6 +638,10 @@ frappe.ui.form.on("Payment Entry", {
 			frm,
 			frm.doc.paid_to,
 			"paid_to_account_currency",
+<<<<<<< HEAD
+=======
+			"paid_to_account_balance",
+>>>>>>> version-15
 			function (frm) {
 				if (frm.doc.payment_type == "Receive") {
 					if (frm.doc.paid_from_account_currency == frm.doc.paid_to_account_currency) {
@@ -611,7 +657,17 @@ frappe.ui.form.on("Payment Entry", {
 		);
 	},
 
+<<<<<<< HEAD
 	set_account_currency_and_balance: function (frm, account, currency_field, callback_function) {
+=======
+	set_account_currency_and_balance: function (
+		frm,
+		account,
+		currency_field,
+		balance_field,
+		callback_function
+	) {
+>>>>>>> version-15
 		var company_currency = frappe.get_doc(":Company", frm.doc.company).default_currency;
 		if (frm.doc.posting_date && account) {
 			frappe.call({
@@ -626,6 +682,11 @@ frappe.ui.form.on("Payment Entry", {
 						frappe.run_serially([
 							() => frm.set_value(currency_field, r.message["account_currency"]),
 							() => {
+<<<<<<< HEAD
+=======
+								frm.set_value(balance_field, r.message["account_balance"]);
+
+>>>>>>> version-15
 								if (
 									frm.doc.payment_type == "Receive" &&
 									currency_field == "paid_to_account_currency"
@@ -1663,7 +1724,106 @@ frappe.ui.form.on("Payment Entry", {
 
 		return current_tax_amount;
 	},
+<<<<<<< HEAD
 
+	after_save: function (frm) {
+		const { matched_payment_requests } = frappe.last_response;
+		if (!matched_payment_requests) return;
+
+		const COLUMN_LABEL = [
+			[__("Reference DocType"), __("Reference Name"), __("Allocated Amount"), __("Payment Request")],
+		];
+
+		frappe.msgprint({
+			title: __("Unset Matched Payment Request"),
+			message: COLUMN_LABEL.concat(matched_payment_requests),
+			as_table: true,
+			wide: true,
+			primary_action: {
+				label: __("Allocate Payment Request"),
+				action() {
+					frappe.hide_msgprint();
+					frm.call("set_matched_payment_requests", { matched_payment_requests }, () => {
+						frm.dirty();
+					});
+				},
+			},
+		});
+	},
+});
+
+frappe.ui.form.on("Payment Entry Reference", {
+	reference_doctype: function (frm, cdt, cdn) {
+		var row = locals[cdt][cdn];
+		frm.events.validate_reference_document(frm, row);
+	},
+
+	reference_name: function (frm, cdt, cdn) {
+		var row = locals[cdt][cdn];
+		if (row.reference_name && row.reference_doctype) {
+			return frappe.call({
+				method: "erpnext.accounts.doctype.payment_entry.payment_entry.get_reference_details",
+				args: {
+					reference_doctype: row.reference_doctype,
+					reference_name: row.reference_name,
+					party_account_currency:
+						frm.doc.payment_type == "Receive"
+							? frm.doc.paid_from_account_currency
+							: frm.doc.paid_to_account_currency,
+					party_type: frm.doc.party_type,
+					party: frm.doc.party,
+				},
+				callback: function (r, rt) {
+					if (r.message) {
+						$.each(r.message, function (field, value) {
+							frappe.model.set_value(cdt, cdn, field, value);
+						});
+
+						let allocated_amount =
+							frm.doc.unallocated_amount > row.outstanding_amount
+								? row.outstanding_amount
+								: frm.doc.unallocated_amount;
+
+						frappe.model.set_value(cdt, cdn, "allocated_amount", allocated_amount);
+						frm.refresh_fields();
+					}
+				},
+=======
+
+	cost_center: function (frm) {
+		if (frm.doc.posting_date && (frm.doc.paid_from || frm.doc.paid_to)) {
+			return frappe.call({
+				method: "erpnext.accounts.doctype.payment_entry.payment_entry.get_party_and_account_balance",
+				args: {
+					company: frm.doc.company,
+					date: frm.doc.posting_date,
+					paid_from: frm.doc.paid_from,
+					paid_to: frm.doc.paid_to,
+					ptype: frm.doc.party_type,
+					pty: frm.doc.party,
+					cost_center: frm.doc.cost_center,
+				},
+				callback: function (r, rt) {
+					if (r.message) {
+						frappe.run_serially([
+							() => {
+								frm.set_value(
+									"paid_from_account_balance",
+									r.message.paid_from_account_balance
+								);
+								frm.set_value("paid_to_account_balance", r.message.paid_to_account_balance);
+								frm.set_value("party_balance", r.message.party_balance);
+							},
+						]);
+					}
+				},
+>>>>>>> version-15
+			});
+		}
+	},
+
+<<<<<<< HEAD
+=======
 	after_save: function (frm) {
 		const { matched_payment_requests } = frappe.last_response;
 		if (!matched_payment_requests) return;
@@ -1730,6 +1890,7 @@ frappe.ui.form.on("Payment Entry Reference", {
 		}
 	},
 
+>>>>>>> version-15
 	allocated_amount: function (frm) {
 		frm.events.set_total_allocated_amount(frm);
 	},

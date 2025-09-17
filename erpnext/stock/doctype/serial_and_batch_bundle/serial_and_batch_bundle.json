@@ -252,12 +252,15 @@
    "label": "Naming Series",
    "options": "\nSABB-.########",
    "set_only_once": 1
+<<<<<<< HEAD
   },
   {
    "default": "0",
    "fieldname": "is_packed",
    "fieldtype": "Check",
    "label": "Is Packed"
+=======
+>>>>>>> version-15
   }
  ],
  "grid_page_length": 50,

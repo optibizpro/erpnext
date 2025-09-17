@@ -18,8 +18,15 @@ from erpnext.accounts.doctype.sales_invoice.sales_invoice import (
 )
 from erpnext.accounts.party import get_due_date, get_party_account
 from erpnext.controllers.queries import item_query as _item_query
+<<<<<<< HEAD
 from erpnext.controllers.sales_and_purchase_return import get_sales_invoice_item_from_consolidated_invoice
+=======
+>>>>>>> version-15
 from erpnext.stock.doctype.serial_no.serial_no import get_serial_nos
+
+
+class PartialPaymentValidationError(frappe.ValidationError):
+	pass
 
 
 class POSInvoice(SalesInvoice):
@@ -47,7 +54,11 @@ class POSInvoice(SalesInvoice):
 
 		account_for_change_amount: DF.Link | None
 		additional_discount_percentage: DF.Float
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		advances: DF.Table[SalesInvoiceAdvance]
 		against_income_account: DF.SmallText | None
 		allocate_advances_automatically: DF.Check
@@ -66,12 +77,20 @@ class POSInvoice(SalesInvoice):
 		base_total: DF.Currency
 		base_total_taxes_and_charges: DF.Currency
 		base_write_off_amount: DF.Currency
+<<<<<<< HEAD
+=======
+		campaign: DF.Link | None
+>>>>>>> version-15
 		cash_bank_account: DF.Link | None
 		change_amount: DF.Currency
 		commission_rate: DF.Float
 		company: DF.Link
 		company_address: DF.Link | None
+<<<<<<< HEAD
 		company_address_display: DF.TextEditor | None
+=======
+		company_address_display: DF.SmallText | None
+>>>>>>> version-15
 		company_contact_person: DF.Link | None
 		consolidated_invoice: DF.Link | None
 		contact_display: DF.SmallText | None
@@ -138,9 +157,16 @@ class POSInvoice(SalesInvoice):
 		selling_price_list: DF.Link
 		set_posting_time: DF.Check
 		set_warehouse: DF.Link | None
+<<<<<<< HEAD
 		shipping_address: DF.TextEditor | None
 		shipping_address_name: DF.Link | None
 		shipping_rule: DF.Link | None
+=======
+		shipping_address: DF.SmallText | None
+		shipping_address_name: DF.Link | None
+		shipping_rule: DF.Link | None
+		source: DF.Link | None
+>>>>>>> version-15
 		status: DF.Literal[
 			"",
 			"Draft",
@@ -149,9 +175,13 @@ class POSInvoice(SalesInvoice):
 			"Consolidated",
 			"Submitted",
 			"Paid",
+<<<<<<< HEAD
 			"Partly Paid",
 			"Unpaid",
 			"Partly Paid and Discounted",
+=======
+			"Unpaid",
+>>>>>>> version-15
 			"Unpaid and Discounted",
 			"Overdue and Discounted",
 			"Overdue",
@@ -165,6 +195,10 @@ class POSInvoice(SalesInvoice):
 		terms: DF.TextEditor | None
 		territory: DF.Link | None
 		timesheets: DF.Table[SalesInvoiceTimesheet]
+<<<<<<< HEAD
+=======
+		title: DF.Data | None
+>>>>>>> version-15
 		to_date: DF.Date | None
 		total: DF.Currency
 		total_advance: DF.Currency
@@ -176,9 +210,12 @@ class POSInvoice(SalesInvoice):
 		update_billed_amount_in_delivery_note: DF.Check
 		update_billed_amount_in_sales_order: DF.Check
 		update_stock: DF.Check
+<<<<<<< HEAD
 		utm_campaign: DF.Link | None
 		utm_medium: DF.Link | None
 		utm_source: DF.Link | None
+=======
+>>>>>>> version-15
 		write_off_account: DF.Link | None
 		write_off_amount: DF.Currency
 		write_off_cost_center: DF.Link | None
@@ -197,7 +234,10 @@ class POSInvoice(SalesInvoice):
 		# run on validate method of selling controller
 		super(SalesInvoice, self).validate()
 		self.validate_pos_opening_entry()
+<<<<<<< HEAD
 		self.validate_is_pos_using_sales_invoice()
+=======
+>>>>>>> version-15
 		self.validate_auto_set_posting_time()
 		self.validate_mode_of_payment()
 		self.validate_uom_is_integer("stock_uom", "stock_qty")
@@ -378,6 +418,21 @@ class POSInvoice(SalesInvoice):
 					return frappe.throw(
 						_("Payment related to {0} is not completed").format(pay.mode_of_payment)
 					)
+<<<<<<< HEAD
+=======
+
+	def validate_pos_opening_entry(self):
+		opening_entries = frappe.get_list(
+			"POS Opening Entry", filters={"pos_profile": self.pos_profile, "status": "Open", "docstatus": 1}
+		)
+		if len(opening_entries) == 0:
+			frappe.throw(
+				title=_("POS Opening Entry Missing"),
+				msg=_("No open POS Opening Entry found for POS Profile {0}.").format(
+					frappe.bold(self.pos_profile)
+				),
+			)
+>>>>>>> version-15
 
 	def validate_stock_availablility(self):
 		if self.is_return:
@@ -549,6 +604,23 @@ class POSInvoice(SalesInvoice):
 
 		if self.redeem_loyalty_points and self.loyalty_program and self.loyalty_points:
 			validate_loyalty_points(self, self.loyalty_points)
+
+	def validate_full_payment(self):
+		invoice_total = flt(self.rounded_total) or flt(self.grand_total)
+		is_partial_payment_allowed = frappe.db.get_value(
+			"POS Profile", self.pos_profile, "allow_partial_payment"
+		)
+
+		if self.docstatus == 1 and not is_partial_payment_allowed:
+			if self.is_return and self.paid_amount != invoice_total:
+				frappe.throw(
+					msg=_("Partial Payment in POS Invoice is not allowed."), exc=PartialPaymentValidationError
+				)
+
+			if self.paid_amount < invoice_total:
+				frappe.throw(
+					msg=_("Partial Payment in POS Invoice is not allowed."), exc=PartialPaymentValidationError
+				)
 
 	def set_status(self, update=False, status=None, update_modified=True):
 		if self.is_new():
@@ -738,7 +810,11 @@ class POSInvoice(SalesInvoice):
 				"utm_campaign": profile.get("utm_campaign"),
 				"utm_medium": profile.get("utm_medium"),
 				"allow_print_before_pay": profile.get("allow_print_before_pay"),
+<<<<<<< HEAD
 				"set_default_payment": profile.get("set_grand_total_to_default_mop"),
+=======
+				"skip_default_payment": profile.get("disable_grand_total_to_default_mop"),
+>>>>>>> version-15
 			}
 
 	@frappe.whitelist()
@@ -1035,6 +1111,7 @@ def get_item_group(pos_profile):
 			item_groups.extend(get_descendants_of("Item Group", row.item_group))
 
 	return list(set(item_groups))
+<<<<<<< HEAD
 
 
 def create_payments_on_invoice(doc, idx, payment_details):
@@ -1051,3 +1128,5 @@ def create_payments_on_invoice(doc, idx, payment_details):
 	payment.account = get_bank_cash_account(payment.mode_of_payment, doc.company).get("account")
 
 	return payment
+=======
+>>>>>>> version-15

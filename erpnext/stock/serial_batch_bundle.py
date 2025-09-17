@@ -111,7 +111,10 @@ class SerialBatchBundle:
 				"type_of_transaction": "Inward" if self.sle.actual_qty > 0 else "Outward",
 				"company": self.company,
 				"is_rejected": self.is_rejected_entry(),
+<<<<<<< HEAD
 				"is_packed": self.is_packed_entry(),
+=======
+>>>>>>> version-15
 				"make_bundle_from_sle": 1,
 				"sle": self.sle,
 			}
@@ -190,21 +193,33 @@ class SerialBatchBundle:
 				ste_detail = frappe.db.get_value(
 					"Stock Entry Detail",
 					self.sle.voucher_detail_no,
+<<<<<<< HEAD
 					["additional_cost", "landed_cost_voucher_amount", "transfer_qty"],
+=======
+					["additional_cost", "transfer_qty"],
+>>>>>>> version-15
 					as_dict=True,
 				)
 
 				additional_cost = 0.0
 
 				if ste_detail:
+<<<<<<< HEAD
 					additional_cost = (
 						flt(ste_detail.additional_cost) + flt(ste_detail.landed_cost_voucher_amount)
 					) / flt(ste_detail.transfer_qty)
+=======
+					additional_cost = flt(ste_detail.additional_cost) / flt(ste_detail.transfer_qty)
+>>>>>>> version-15
 
 				values_to_update["basic_rate"] = basic_rate
 				values_to_update["valuation_rate"] = basic_rate + additional_cost
 
+<<<<<<< HEAD
 			if not frappe.get_single_value(
+=======
+			if not frappe.db.get_single_value(
+>>>>>>> version-15
 				"Stock Settings", "do_not_update_serial_batch_on_creation_of_auto_bundle"
 			):
 				if sn_doc.has_serial_no:
@@ -212,6 +227,7 @@ class SerialBatchBundle:
 				elif sn_doc.has_batch_no and len(sn_doc.entries) == 1:
 					values_to_update["batch_no"] = sn_doc.entries[0].batch_no
 
+<<<<<<< HEAD
 			doctype = self.child_doctype
 			name = self.sle.voucher_detail_no
 			if sn_doc.is_packed:
@@ -227,6 +243,9 @@ class SerialBatchBundle:
 				)
 
 			frappe.db.set_value(doctype, name, values_to_update)
+=======
+			frappe.db.set_value(self.child_doctype, self.sle.voucher_detail_no, values_to_update)
+>>>>>>> version-15
 
 	@property
 	def child_doctype(self):
@@ -270,7 +289,11 @@ class SerialBatchBundle:
 			and (
 				self.item_details.create_new_batch
 				or (
+<<<<<<< HEAD
 					frappe.get_single_value(
+=======
+					frappe.db.get_single_value(
+>>>>>>> version-15
 						"Stock Settings", "auto_create_serial_and_batch_bundle_for_outward"
 					)
 					and self.sle.actual_qty < 0
@@ -452,7 +475,11 @@ class SerialBatchBundle:
 				"Active"
 				if warehouse
 				else status
+<<<<<<< HEAD
 				if (sn_table.reference_name != sle.voucher_no or sle.is_cancelled != 1)
+=======
+				if (sn_table.purchase_document_no != sle.voucher_no or sle.is_cancelled != 1)
+>>>>>>> version-15
 				else "Inactive",
 			)
 			.set(sn_table.company, sle.company)
@@ -811,7 +838,11 @@ class BatchNoValuation(DeprecatedBatchNoValuation):
 		self.batchwise_valuation_batches = []
 		self.non_batchwise_valuation_batches = []
 
+<<<<<<< HEAD
 		if get_valuation_method(self.sle.item_code) == "Moving Average" and frappe.get_single_value(
+=======
+		if get_valuation_method(self.sle.item_code) == "Moving Average" and frappe.db.get_single_value(
+>>>>>>> version-15
 			"Stock Settings", "do_not_use_batchwise_valuation"
 		):
 			self.non_batchwise_valuation_batches = self.batches
@@ -1301,10 +1332,13 @@ class SerialBatchCreation:
 		if self.get("voucher_no"):
 			voucher_no = self.get("voucher_no")
 
+<<<<<<< HEAD
 		voucher_type = ""
 		if self.get("voucher_type"):
 			voucher_type = self.get("voucher_type")
 
+=======
+>>>>>>> version-15
 		for _i in range(abs(cint(self.actual_qty))):
 			serial_no = make_autoname(self.serial_no_series, "Serial No")
 			sr_nos.append(serial_no)
@@ -1322,7 +1356,10 @@ class SerialBatchCreation:
 					self.item_name,
 					self.description,
 					"Active",
+<<<<<<< HEAD
 					voucher_type,
+=======
+>>>>>>> version-15
 					voucher_no,
 					self.batch_no,
 				)
@@ -1342,8 +1379,12 @@ class SerialBatchCreation:
 				"item_name",
 				"description",
 				"status",
+<<<<<<< HEAD
 				"reference_doctype",
 				"reference_name",
+=======
+				"purchase_document_no",
+>>>>>>> version-15
 				"batch_no",
 			]
 

@@ -7,8 +7,12 @@ import json
 import frappe
 from frappe import _
 from frappe.model.document import Document
+<<<<<<< HEAD
 from frappe.utils import flt, get_datetime, getdate
 from frappe.utils.deprecations import deprecated
+=======
+from frappe.utils import add_to_date, flt, get_datetime, getdate, time_diff_in_hours, time_diff_in_seconds
+>>>>>>> version-15
 
 from erpnext.controllers.queries import get_match_cond
 from erpnext.setup.utils import get_exchange_rate
@@ -110,9 +114,24 @@ class Timesheet(Document):
 		elif self.total_billed_hours > 0 and self.total_billable_hours > 0:
 			self.per_billed = (self.total_billed_hours * 100) / self.total_billable_hours
 
+<<<<<<< HEAD
 	@deprecated
 	def update_billing_hours(self, args: "TimesheetDetail"):
 		args.update_billing_hours()
+=======
+	def update_billing_hours(self, args):
+		if args.is_billable:
+			if flt(args.billing_hours) == 0.0:
+				args.billing_hours = args.hours
+			elif flt(args.billing_hours) > flt(args.hours):
+				frappe.msgprint(
+					_("Warning - Row {0}: Billing Hours are more than Actual Hours").format(args.idx),
+					indicator="orange",
+					alert=True,
+				)
+		else:
+			args.billing_hours = 0
+>>>>>>> version-15
 
 	def set_status(self):
 		self.status = {"0": "Draft", "1": "Submitted", "2": "Cancelled"}[str(self.docstatus or 0)]
@@ -160,12 +179,15 @@ class Timesheet(Document):
 			if data.task and data.task not in tasks:
 				task = frappe.get_doc("Task", data.task)
 				task.update_time_and_costing()
+<<<<<<< HEAD
 				time_logs_completed = all(tl.completed for tl in self.time_logs if tl.task == task.name)
 
 				if time_logs_completed:
 					task.status = "Completed"
 				else:
 					task.status = "Working"
+=======
+>>>>>>> version-15
 				task.save(ignore_permissions=True)
 				tasks.append(data.task)
 
@@ -182,12 +204,28 @@ class Timesheet(Document):
 			time_log.validate_dates()
 
 	def validate_time_logs(self):
+<<<<<<< HEAD
 		for time_log in self.time_logs:
 			time_log.set_to_time()
 			self.validate_overlap(time_log)
 			time_log.set_project()
 			time_log.validate_parent_project(self.parent_project)
 			time_log.validate_task_project()
+=======
+		for data in self.get("time_logs"):
+			self.set_to_time(data)
+			self.validate_overlap(data)
+			self.set_project(data)
+			self.validate_project(data)
+
+	def set_to_time(self, data):
+		if not (data.from_time and data.hours):
+			return
+
+		_to_time = get_datetime(add_to_date(data.from_time, hours=data.hours, as_datetime=True))
+		if abs(time_diff_in_seconds(_to_time, data.to_time)) >= 1:
+			data.to_time = _to_time
+>>>>>>> version-15
 
 	def validate_overlap(self, data):
 		settings = frappe.get_single("Projects Settings")
@@ -500,7 +538,11 @@ def get_events(start, end, filters=None):
 	)
 
 
+<<<<<<< HEAD
 def get_timesheets_list(doctype, txt, filters, limit_start, limit_page_length=20, order_by="creation"):
+=======
+def get_timesheets_list(doctype, txt, filters, limit_start, limit_page_length=20, order_by="modified"):
+>>>>>>> version-15
 	user = frappe.session.user
 	# find customer name from contact.
 	customer = ""

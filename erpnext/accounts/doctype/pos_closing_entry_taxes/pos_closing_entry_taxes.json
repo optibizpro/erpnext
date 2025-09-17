@@ -10,6 +10,16 @@
  ],
  "fields": [
   {
+<<<<<<< HEAD
+=======
+   "fieldname": "rate",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Tax Rate",
+   "read_only": 1
+  },
+  {
+>>>>>>> version-15
    "fieldname": "amount",
    "fieldtype": "Currency",
    "in_list_view": 1,

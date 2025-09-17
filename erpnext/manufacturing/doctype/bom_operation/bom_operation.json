@@ -295,7 +295,11 @@
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-12 19:27:20.682797",
+=======
+ "modified": "2025-07-31 16:17:47.287117",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "BOM Operation",

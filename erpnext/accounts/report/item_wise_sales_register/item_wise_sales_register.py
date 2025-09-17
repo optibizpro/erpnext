@@ -12,7 +12,10 @@ from frappe.utils.xlsxutils import handle_html
 
 from erpnext.accounts.report.sales_register.sales_register import get_mode_of_payments
 from erpnext.accounts.report.utils import get_values_for_columns
+<<<<<<< HEAD
 from erpnext.controllers.taxes_and_totals import ItemWiseTaxDetail
+=======
+>>>>>>> version-15
 from erpnext.selling.report.item_wise_sales_history.item_wise_sales_history import (
 	get_customer_details,
 )
@@ -532,7 +535,11 @@ def get_grand_total(filters, doctype):
 				"docstatus": 1,
 				"posting_date": ("between", [filters.get("from_date"), filters.get("to_date")]),
 			},
+<<<<<<< HEAD
 			[{"SUM": "base_grand_total"}],
+=======
+			"sum(base_grand_total)",
+>>>>>>> version-15
 		)
 	)
 

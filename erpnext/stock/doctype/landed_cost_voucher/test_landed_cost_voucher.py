@@ -1069,6 +1069,7 @@ class TestLandedCostVoucher(IntegrationTestCase):
 				frappe.db.get_value("Serial and Batch Bundle", row.serial_and_batch_bundle, "avg_rate"),
 			)
 
+<<<<<<< HEAD
 	def test_lcv_for_work_order_scr(self):
 		from erpnext.controllers.tests.test_subcontracting_controller import (
 			get_rm_items,
@@ -1252,6 +1253,8 @@ class TestLandedCostVoucher(IntegrationTestCase):
 
 			self.assertFalse(gl_entries)
 
+=======
+>>>>>>> version-15
 
 def make_landed_cost_voucher(**args):
 	args = frappe._dict(args)

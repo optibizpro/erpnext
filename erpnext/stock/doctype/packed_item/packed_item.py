@@ -53,6 +53,7 @@ class PackedItem(Document):
 		warehouse: DF.Link | None
 	# end: auto-generated types
 
+<<<<<<< HEAD
 	def set_actual_and_projected_qty(self):
 		"Set actual and projected qty based on warehouse and item_code"
 		_bin = frappe.db.get_value(
@@ -63,6 +64,9 @@ class PackedItem(Document):
 		)
 		self.actual_qty = _bin.actual_qty if _bin else 0
 		self.projected_qty = _bin.projected_qty if _bin else 0
+=======
+	pass
+>>>>>>> version-15
 
 
 def make_packing_list(doc):
@@ -71,7 +75,11 @@ def make_packing_list(doc):
 		return
 
 	parent_items_price, reset = {}, False
+<<<<<<< HEAD
 	set_price_from_children = frappe.get_single_value("Selling Settings", "editable_bundle_item_rates")
+=======
+	set_price_from_children = frappe.db.get_single_value("Selling Settings", "editable_bundle_item_rates")
+>>>>>>> version-15
 
 	stale_packed_items_table = get_indexed_packed_items_table(doc)
 
@@ -241,7 +249,11 @@ def update_packed_item_stock_data(main_item_row, pi_row, packing_item, item_data
 	bin = get_packed_item_bin_qty(packing_item.item_code, pi_row.warehouse)
 	pi_row.actual_qty = flt(bin.get("actual_qty"))
 	pi_row.projected_qty = flt(bin.get("projected_qty"))
+<<<<<<< HEAD
 	pi_row.use_serial_batch_fields = frappe.get_single_value("Stock Settings", "use_serial_batch_fields")
+=======
+	pi_row.use_serial_batch_fields = frappe.db.get_single_value("Stock Settings", "use_serial_batch_fields")
+>>>>>>> version-15
 
 
 def update_packed_item_with_pick_list_info(main_item_row, pi_row):

@@ -58,10 +58,17 @@ erpnext.selling.POSInvoiceController = class POSInvoiceController extends erpnex
 
 		if (this.frm.doc.pos_profile) {
 			frappe.db
+<<<<<<< HEAD
 				.get_value("POS Profile", this.frm.doc.pos_profile, "set_grand_total_to_default_mop")
 				.then((r) => {
 					if (!r.exc) {
 						this.frm.set_default_payment = r.message.set_grand_total_to_default_mop;
+=======
+				.get_value("POS Profile", this.frm.doc.pos_profile, "disable_grand_total_to_default_mop")
+				.then((r) => {
+					if (!r.exc) {
+						this.frm.skip_default_payment = r.message.disable_grand_total_to_default_mop;
+>>>>>>> version-15
 					}
 				});
 		}
@@ -77,6 +84,7 @@ erpnext.selling.POSInvoiceController = class POSInvoiceController extends erpnex
 
 		if (doc.docstatus == 1 && !doc.is_return) {
 			this.frm.add_custom_button(__("Return"), this.make_sales_return.bind(this), __("Create"));
+<<<<<<< HEAD
 			if (["Partly Paid", "Overdue", "Unpaid"].includes(doc.status)) {
 				this.frm.add_custom_button(
 					__("Payment"),
@@ -84,6 +92,8 @@ erpnext.selling.POSInvoiceController = class POSInvoiceController extends erpnex
 					__("Create")
 				);
 			}
+=======
+>>>>>>> version-15
 			this.frm.page.set_inner_btn_group_as_primary(__("Create"));
 		}
 
@@ -130,7 +140,11 @@ erpnext.selling.POSInvoiceController = class POSInvoiceController extends erpnex
 						this.frm.meta.default_print_format = r.message.print_format || "";
 						this.frm.doc.campaign = r.message.campaign;
 						this.frm.allow_print_before_pay = r.message.allow_print_before_pay;
+<<<<<<< HEAD
 						this.frm.set_default_payment = r.message.set_default_payment;
+=======
+						this.frm.skip_default_payment = r.message.skip_default_payment;
+>>>>>>> version-15
 					}
 					this.frm.script_manager.trigger("update_stock");
 					this.calculate_taxes_and_totals();
@@ -226,6 +240,7 @@ erpnext.selling.POSInvoiceController = class POSInvoiceController extends erpnex
 	make_sales_return() {
 		frappe.model.open_mapped_doc({
 			method: "erpnext.accounts.doctype.pos_invoice.pos_invoice.make_sales_return",
+<<<<<<< HEAD
 			frm: this.frm,
 		});
 	}
@@ -365,6 +380,15 @@ erpnext.selling.POSInvoiceController = class POSInvoiceController extends erpnex
 
 extend_cscript(cur_frm.cscript, new erpnext.selling.POSInvoiceController({ frm: cur_frm }));
 
+=======
+			frm: cur_frm,
+		});
+	}
+};
+
+extend_cscript(cur_frm.cscript, new erpnext.selling.POSInvoiceController({ frm: cur_frm }));
+
+>>>>>>> version-15
 frappe.ui.form.on("POS Invoice", {
 	redeem_loyalty_points: function (frm) {
 		frm.events.get_loyalty_details(frm);
@@ -458,7 +482,11 @@ frappe.ui.form.on("POS Invoice", {
 									});
 								} else if (frappe.dom.freeze_count != 0) {
 									frappe.dom.unfreeze();
+<<<<<<< HEAD
 									frm.reload_doc();
+=======
+									cur_frm.reload_doc();
+>>>>>>> version-15
 									cur_pos.payment.events.submit_invoice();
 
 									frappe.show_alert({

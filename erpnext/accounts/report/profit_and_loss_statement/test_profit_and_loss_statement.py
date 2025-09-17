@@ -3,7 +3,11 @@
 
 import frappe
 from frappe.desk.query_report import export_query
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 from frappe.utils import add_days, getdate, today
 
 from erpnext.accounts.doctype.sales_invoice.test_sales_invoice import create_sales_invoice
@@ -12,7 +16,11 @@ from erpnext.accounts.report.profit_and_loss_statement.profit_and_loss_statement
 from erpnext.accounts.test.accounts_mixin import AccountsTestMixin
 
 
+<<<<<<< HEAD
 class TestProfitAndLossStatement(AccountsTestMixin, IntegrationTestCase):
+=======
+class TestProfitAndLossStatement(AccountsTestMixin, FrappeTestCase):
+>>>>>>> version-15
 	def setUp(self):
 		self.create_company()
 		self.create_customer()
@@ -142,7 +150,11 @@ class TestProfitAndLossStatement(AccountsTestMixin, IntegrationTestCase):
 			accumulated_values=False,
 		)
 		result = execute(filters)
+<<<<<<< HEAD
 		columns = [result[0][4], result[0][5]]
+=======
+		columns = [result[0][2], result[0][3]]
+>>>>>>> version-15
 		expected = {
 			"account": income_acc,
 			columns[0].get("fieldname"): 450.0,
@@ -163,7 +175,11 @@ class TestProfitAndLossStatement(AccountsTestMixin, IntegrationTestCase):
 			columns[1].get("fieldname"): 570.0,
 		}
 		result = execute(filters)
+<<<<<<< HEAD
 		columns = [result[0][4], result[0][5]]
+=======
+		columns = [result[0][2], result[0][3]]
+>>>>>>> version-15
 		actual = [x for x in result[1] if x.get("account") == income_acc]
 		self.assertEqual(len(actual), 1)
 		actual = actual[0]

@@ -83,6 +83,7 @@ frappe.ui.form.on("Process Statement Of Accounts", {
 				},
 			};
 		});
+<<<<<<< HEAD
 		frm.set_query("print_format", function () {
 			return {
 				filters: {
@@ -93,6 +94,8 @@ frappe.ui.form.on("Process Statement Of Accounts", {
 				},
 			};
 		});
+=======
+>>>>>>> version-15
 		if (frm.doc.__islocal) {
 			frm.set_value("from_date", frappe.datetime.add_months(frappe.datetime.get_today(), -1));
 			frm.set_value("to_date", frappe.datetime.get_today());
@@ -116,6 +119,7 @@ frappe.ui.form.on("Process Statement Of Accounts", {
 				filters: filters,
 			};
 		});
+<<<<<<< HEAD
 		frm.set_query("print_format", function () {
 			return {
 				filters: {
@@ -126,6 +130,8 @@ frappe.ui.form.on("Process Statement Of Accounts", {
 				},
 			};
 		});
+=======
+>>>>>>> version-15
 	},
 	customer_collection: function (frm) {
 		frm.set_value("collection_name", "");

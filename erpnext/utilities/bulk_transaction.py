@@ -7,7 +7,11 @@ from frappe.utils import get_link_to_form, today
 
 
 @frappe.whitelist()
+<<<<<<< HEAD
 def transaction_processing(data, from_doctype, to_doctype, args=None):
+=======
+def transaction_processing(data, from_doctype, to_doctype):
+>>>>>>> version-15
 	frappe.has_permission(from_doctype, "read", throw=True)
 	frappe.has_permission(to_doctype, "create", throw=True)
 
@@ -27,8 +31,57 @@ def transaction_processing(data, from_doctype, to_doctype, args=None):
 		deserialized_data=deserialized_data,
 		from_doctype=from_doctype,
 		to_doctype=to_doctype,
+<<<<<<< HEAD
 		args=args,
 	)
+=======
+	)
+
+
+@frappe.whitelist()
+def retry(date: str | None = None):
+	if not date:
+		date = today()
+
+	if date:
+		failed_docs = frappe.db.get_all(
+			"Bulk Transaction Log Detail",
+			filters={"date": date, "transaction_status": "Failed", "retried": 0},
+			fields=["name", "transaction_name", "from_doctype", "to_doctype"],
+		)
+		if not failed_docs:
+			frappe.msgprint(_("There are no Failed transactions"))
+		else:
+			job = frappe.enqueue(
+				retry_failed_transactions,
+				failed_docs=failed_docs,
+			)
+			frappe.msgprint(
+				_("Job: {0} has been triggered for processing failed transactions").format(
+					get_link_to_form("RQ Job", job.id)
+				)
+			)
+
+
+def retry_failed_transactions(failed_docs: list | None):
+	if failed_docs:
+		for log in failed_docs:
+			try:
+				frappe.db.savepoint("before_creation_state")
+				task(log.transaction_name, log.from_doctype, log.to_doctype)
+			except Exception:
+				frappe.db.rollback(save_point="before_creation_state")
+				update_log(log.name, "Failed", 1, str(frappe.get_traceback(with_context=True)))
+			else:
+				update_log(log.name, "Success", 1)
+
+
+def update_log(log_name, status, retried, err=None):
+	frappe.db.set_value("Bulk Transaction Log Detail", log_name, "transaction_status", status)
+	frappe.db.set_value("Bulk Transaction Log Detail", log_name, "retried", retried)
+	if err:
+		frappe.db.set_value("Bulk Transaction Log Detail", log_name, "error_description", err)
+>>>>>>> version-15
 
 
 @frappe.whitelist()
@@ -160,12 +213,18 @@ def task(doc_name, from_doctype, to_doctype):
 	else:
 		obj = mapper[from_doctype][to_doctype](doc_name)
 
+<<<<<<< HEAD
 	if obj:
 		obj.flags.ignore_validate = True
 		obj.set_title_field()
 		obj.insert(ignore_mandatory=True)
 
 	del obj
+=======
+	obj.flags.ignore_validate = True
+	obj.set_title_field()
+	obj.insert(ignore_mandatory=True)
+>>>>>>> version-15
 	del frappe.flags.bulk_transaction
 
 

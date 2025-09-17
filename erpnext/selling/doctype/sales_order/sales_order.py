@@ -35,12 +35,16 @@ from erpnext.stock.doctype.stock_reservation_entry.stock_reservation_entry impor
 	get_sre_reserved_qty_details_for_voucher,
 	has_reserved_stock,
 )
+<<<<<<< HEAD
 from erpnext.stock.get_item_details import (
 	ItemDetailsCtx,
 	get_bin_details,
 	get_default_bom,
 	get_price_list_rate,
 )
+=======
+from erpnext.stock.get_item_details import get_bin_details, get_default_bom, get_price_list_rate
+>>>>>>> version-15
 from erpnext.stock.stock_balance import get_reserved_qty, update_bin_qty
 
 form_grid_templates = {"items": "templates/form_grid/item_grid.html"}
@@ -69,7 +73,11 @@ class SalesOrder(SellingController):
 		from erpnext.stock.doctype.packed_item.packed_item import PackedItem
 
 		additional_discount_percentage: DF.Float
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		advance_paid: DF.Currency
 		advance_payment_status: DF.Literal["Not Requested", "Requested", "Partially Paid", "Fully Paid"]
 		amended_from: DF.Link | None
@@ -85,10 +93,18 @@ class SalesOrder(SellingController):
 		base_total: DF.Currency
 		base_total_taxes_and_charges: DF.Currency
 		billing_status: DF.Literal["Not Billed", "Fully Billed", "Partly Billed", "Closed"]
+<<<<<<< HEAD
 		commission_rate: DF.Float
 		company: DF.Link
 		company_address: DF.Link | None
 		company_address_display: DF.TextEditor | None
+=======
+		campaign: DF.Link | None
+		commission_rate: DF.Float
+		company: DF.Link
+		company_address: DF.Link | None
+		company_address_display: DF.SmallText | None
+>>>>>>> version-15
 		company_contact_person: DF.Link | None
 		contact_display: DF.SmallText | None
 		contact_email: DF.Data | None
@@ -109,7 +125,11 @@ class SalesOrder(SellingController):
 		]
 		disable_rounded_total: DF.Check
 		discount_amount: DF.Currency
+<<<<<<< HEAD
 		dispatch_address: DF.TextEditor | None
+=======
+		dispatch_address: DF.SmallText | None
+>>>>>>> version-15
 		dispatch_address_name: DF.Link | None
 		from_date: DF.Date | None
 		grand_total: DF.Currency
@@ -121,7 +141,11 @@ class SalesOrder(SellingController):
 		inter_company_order_reference: DF.Link | None
 		is_internal_customer: DF.Check
 		items: DF.Table[SalesOrderItem]
+<<<<<<< HEAD
 		language: DF.Link | None
+=======
+		language: DF.Data | None
+>>>>>>> version-15
 		letter_head: DF.Link | None
 		loyalty_amount: DF.Currency
 		loyalty_points: DF.Int
@@ -153,10 +177,18 @@ class SalesOrder(SellingController):
 		select_print_heading: DF.Link | None
 		selling_price_list: DF.Link
 		set_warehouse: DF.Link | None
+<<<<<<< HEAD
 		shipping_address: DF.TextEditor | None
 		shipping_address_name: DF.Link | None
 		shipping_rule: DF.Link | None
 		skip_delivery_note: DF.Check
+=======
+		shipping_address: DF.SmallText | None
+		shipping_address_name: DF.Link | None
+		shipping_rule: DF.Link | None
+		skip_delivery_note: DF.Check
+		source: DF.Link | None
+>>>>>>> version-15
 		status: DF.Literal[
 			"",
 			"Draft",
@@ -176,6 +208,10 @@ class SalesOrder(SellingController):
 		tc_name: DF.Link | None
 		terms: DF.TextEditor | None
 		territory: DF.Link | None
+<<<<<<< HEAD
+=======
+		title: DF.Data | None
+>>>>>>> version-15
 		to_date: DF.Date | None
 		total: DF.Currency
 		total_commission: DF.Currency
@@ -183,10 +219,13 @@ class SalesOrder(SellingController):
 		total_qty: DF.Float
 		total_taxes_and_charges: DF.Currency
 		transaction_date: DF.Date
+<<<<<<< HEAD
 		utm_campaign: DF.Link | None
 		utm_content: DF.Data | None
 		utm_medium: DF.Link | None
 		utm_source: DF.Link | None
+=======
+>>>>>>> version-15
 	# end: auto-generated types
 
 	def __init__(self, *args, **kwargs):
@@ -195,7 +234,11 @@ class SalesOrder(SellingController):
 	def onload(self) -> None:
 		super().onload()
 
+<<<<<<< HEAD
 		if frappe.get_single_value("Stock Settings", "enable_stock_reservation"):
+=======
+		if frappe.db.get_single_value("Stock Settings", "enable_stock_reservation"):
+>>>>>>> version-15
 			if self.has_unreserved_stock():
 				self.set_onload("has_unreserved_stock", True)
 
@@ -254,6 +297,17 @@ class SalesOrder(SellingController):
 		If permitted in settings and any item has 0 qty, the SO has unit price items.
 		"""
 		if not frappe.get_single_value("Selling Settings", "allow_zero_qty_in_sales_order"):
+			return
+
+		self.has_unit_price_items = any(
+			not row.qty for row in self.get("items") if (row.item_code and not row.qty)
+		)
+
+	def set_has_unit_price_items(self):
+		"""
+		If permitted in settings and any item has 0 qty, the SO has unit price items.
+		"""
+		if not frappe.db.get_single_value("Selling Settings", "allow_zero_qty_in_sales_order"):
 			return
 
 		self.has_unit_price_items = any(
@@ -484,7 +538,11 @@ class SalesOrder(SellingController):
 			update_coupon_code_count(self.coupon_code, "cancelled")
 
 	def update_project(self):
+<<<<<<< HEAD
 		if frappe.get_single_value("Selling Settings", "sales_update_frequency") != "Each Transaction":
+=======
+		if frappe.db.get_single_value("Selling Settings", "sales_update_frequency") != "Each Transaction":
+>>>>>>> version-15
 			return
 
 		if self.project:
@@ -634,7 +692,11 @@ class SalesOrder(SellingController):
 		if total_picked_qty and total_qty:
 			per_picked = total_picked_qty / total_qty * 100
 
+<<<<<<< HEAD
 			pick_percentage = frappe.get_single_value("Stock Settings", "over_picking_allowance")
+=======
+			pick_percentage = frappe.db.get_single_value("Stock Settings", "over_picking_allowance")
+>>>>>>> version-15
 			if pick_percentage:
 				total_qty += flt(total_qty) * (pick_percentage / 100)
 
@@ -730,7 +792,11 @@ class SalesOrder(SellingController):
 	def validate_reserved_stock(self):
 		"""Clean reserved stock flag for non-stock Item"""
 
+<<<<<<< HEAD
 		enable_stock_reservation = frappe.get_single_value("Stock Settings", "enable_stock_reservation")
+=======
+		enable_stock_reservation = frappe.db.get_single_value("Stock Settings", "enable_stock_reservation")
+>>>>>>> version-15
 
 		for item in self.items:
 			if item.reserve_stock and (not enable_stock_reservation or not cint(item.is_stock_item)):
@@ -1105,7 +1171,10 @@ def make_delivery_note(source_name, target_doc=None, kwargs=None):
 				)
 
 				dn_item.qty = flt(sre.reserved_qty) / flt(dn_item.get("conversion_factor", 1))
+<<<<<<< HEAD
 				dn_item.warehouse = sre.warehouse
+=======
+>>>>>>> version-15
 
 				use_serial_batch_fields = frappe.get_single_value("Stock Settings", "use_serial_batch_fields")
 
@@ -1844,7 +1913,9 @@ def create_pick_list(source_name, target_doc=None):
 
 	doc.purpose = "Delivery"
 
-	doc.set_item_locations()
+	# Only auto-assign serial numbers if not picking manually
+	if not doc.pick_manually:
+		doc.set_item_locations()
 
 	return doc
 
@@ -1925,4 +1996,8 @@ def get_work_order_items(sales_order, for_raw_material_request=0):
 
 @frappe.whitelist()
 def get_stock_reservation_status():
+<<<<<<< HEAD
 	return frappe.get_single_value("Stock Settings", "enable_stock_reservation")
+=======
+	return frappe.db.get_single_value("Stock Settings", "enable_stock_reservation")
+>>>>>>> version-15

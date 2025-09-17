@@ -34,6 +34,13 @@ frappe.listview_settings["Delivery Note"] = {
 					// Empty out the child table before inserting new ones
 					cur_frm.set_value("delivery_stops", []);
 
+<<<<<<< HEAD
+=======
+				frappe.new_doc("Delivery Trip").then(() => {
+					// Empty out the child table before inserting new ones
+					cur_frm.set_value("delivery_stops", []);
+
+>>>>>>> version-15
 					// We don't want to use `map_current_doc` since it brings up
 					// the dialog to select more items. We just want the mapper
 					// function to be called.

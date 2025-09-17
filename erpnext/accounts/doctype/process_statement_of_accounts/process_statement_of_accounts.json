@@ -400,6 +400,7 @@
    "fieldtype": "Select",
    "label": "Categorize By",
    "options": "\nCategorize by Voucher\nCategorize by Voucher (Consolidated)"
+<<<<<<< HEAD
   },
   {
    "default": "0",
@@ -417,6 +418,12 @@
  ],
  "links": [],
  "modified": "2025-09-03 14:24:43.608565",
+=======
+  }
+ ],
+ "links": [],
+ "modified": "2025-08-04 18:21:12.603623",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Process Statement Of Accounts",

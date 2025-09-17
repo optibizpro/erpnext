@@ -12,7 +12,11 @@
  "is_public": 1,
  "is_standard": 1,
  "last_synced_on": "2020-07-21 16:57:09.767009",
+<<<<<<< HEAD
  "modified": "2024-12-05 12:00:00.000000",
+=======
+ "modified": "2024-01-10 12:21:25.134075",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Manufacturing",
  "name": "Completed Operation",

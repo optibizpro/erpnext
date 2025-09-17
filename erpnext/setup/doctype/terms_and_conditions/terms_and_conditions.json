@@ -77,7 +77,11 @@
  "icon": "icon-legal",
  "idx": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-03-27 13:10:53.065872",
+=======
+ "modified": "2024-01-30 12:47:52.325531",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Terms and Conditions",

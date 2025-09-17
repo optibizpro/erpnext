@@ -1364,6 +1364,7 @@
    "label": "Named Place"
   },
   {
+<<<<<<< HEAD
    "fieldname": "delivery_trip",
    "fieldtype": "Link",
    "label": "Delivery Trip",
@@ -1406,6 +1407,8 @@
    "print_hide": 1
   },
   {
+=======
+>>>>>>> version-15
    "fieldname": "company_contact_person",
    "fieldtype": "Link",
    "label": "Company Contact Person",

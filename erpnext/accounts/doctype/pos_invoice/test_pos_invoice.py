@@ -10,7 +10,11 @@ from frappe.tests import IntegrationTestCase
 from erpnext.accounts.doctype.mode_of_payment.test_mode_of_payment import (
 	set_default_account_for_mode_of_payment,
 )
+<<<<<<< HEAD
 from erpnext.accounts.doctype.pos_invoice.pos_invoice import make_sales_return
+=======
+from erpnext.accounts.doctype.pos_invoice.pos_invoice import PartialPaymentValidationError, make_sales_return
+>>>>>>> version-15
 from erpnext.accounts.doctype.pos_profile.test_pos_profile import make_pos_profile
 from erpnext.accounts.doctype.sales_invoice.sales_invoice import PartialPaymentValidationError
 from erpnext.accounts.doctype.sales_invoice.test_sales_invoice import create_sales_invoice
@@ -37,6 +41,7 @@ class TestPOSInvoice(IntegrationTestCase):
 		from erpnext.accounts.doctype.pos_opening_entry.test_pos_opening_entry import create_opening_entry
 
 		cls.test_user, cls.pos_profile = init_user_and_profile()
+<<<<<<< HEAD
 		cls.opening_entry = create_opening_entry(cls.pos_profile, cls.test_user.name)
 		mode_of_payment = frappe.get_doc("Mode of Payment", "Bank Draft")
 		set_default_account_for_mode_of_payment(mode_of_payment, "_Test Company", "_Test Bank - _TC")
@@ -47,6 +52,12 @@ class TestPOSInvoice(IntegrationTestCase):
 		opening_entry_doc = frappe.get_doc("POS Opening Entry", cls.opening_entry.name)
 		opening_entry_doc.cancel()
 
+=======
+		create_opening_entry(cls.pos_profile, cls.test_user)
+		mode_of_payment = frappe.get_doc("Mode of Payment", "Bank Draft")
+		set_default_account_for_mode_of_payment(mode_of_payment, "_Test Company", "_Test Bank - _TC")
+
+>>>>>>> version-15
 	def tearDown(self):
 		if frappe.session.user != "Administrator":
 			frappe.set_user("Administrator")
@@ -401,6 +412,7 @@ class TestPOSInvoice(IntegrationTestCase):
 		pos_inv.insert()
 		self.assertRaises(PartialPaymentValidationError, pos_inv.submit)
 
+<<<<<<< HEAD
 	def test_partly_paid_invoices(self):
 		set_allow_partial_payment(self.pos_profile, 1)
 
@@ -445,6 +457,8 @@ class TestPOSInvoice(IntegrationTestCase):
 
 		set_allow_partial_payment(self.pos_profile, 0)
 
+=======
+>>>>>>> version-15
 	def test_serialized_item_transaction(self):
 		from erpnext.stock.doctype.stock_entry.test_stock_entry import make_serialized_item
 
@@ -1131,9 +1145,12 @@ def create_pos_invoice(**args):
 		pos_inv.payment_schedule = []
 
 	return pos_inv
+<<<<<<< HEAD
 
 
 def set_allow_partial_payment(pos_profile, value):
 	pos_profile.reload()
 	pos_profile.allow_partial_payment = value
 	pos_profile.save()
+=======
+>>>>>>> version-15

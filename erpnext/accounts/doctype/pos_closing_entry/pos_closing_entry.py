@@ -19,6 +19,47 @@ from erpnext.controllers.status_updater import StatusUpdater
 class POSClosingEntry(StatusUpdater):
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
+<<<<<<< HEAD
+=======
+
+	from typing import TYPE_CHECKING
+
+	if TYPE_CHECKING:
+		from frappe.types import DF
+
+		from erpnext.accounts.doctype.pos_closing_entry_detail.pos_closing_entry_detail import (
+			POSClosingEntryDetail,
+		)
+		from erpnext.accounts.doctype.pos_closing_entry_taxes.pos_closing_entry_taxes import (
+			POSClosingEntryTaxes,
+		)
+		from erpnext.accounts.doctype.pos_invoice_reference.pos_invoice_reference import (
+			POSInvoiceReference,
+		)
+
+		amended_from: DF.Link | None
+		company: DF.Link
+		error_message: DF.SmallText | None
+		grand_total: DF.Currency
+		net_total: DF.Currency
+		payment_reconciliation: DF.Table[POSClosingEntryDetail]
+		period_end_date: DF.Datetime
+		period_start_date: DF.Datetime
+		pos_opening_entry: DF.Link
+		pos_profile: DF.Link
+		pos_transactions: DF.Table[POSInvoiceReference]
+		posting_date: DF.Date
+		posting_time: DF.Time
+		status: DF.Literal["Draft", "Submitted", "Queued", "Failed", "Cancelled"]
+		taxes: DF.Table[POSClosingEntryTaxes]
+		total_quantity: DF.Float
+		user: DF.Link
+	# end: auto-generated types
+
+	def validate(self):
+		self.posting_date = self.posting_date or frappe.utils.nowdate()
+		self.posting_time = self.posting_time or frappe.utils.nowtime()
+>>>>>>> version-15
 
 	from typing import TYPE_CHECKING
 
@@ -209,6 +250,7 @@ class POSClosingEntry(StatusUpdater):
 	def on_submit(self):
 		consolidate_pos_invoices(closing_entry=self)
 		frappe.publish_realtime(
+<<<<<<< HEAD
 			f"poe_{self.pos_opening_entry}",
 			message={"operation": "Closed", "doc": self},
 			docname=f"POS Opening Entry/{self.pos_opening_entry}",
@@ -218,6 +260,12 @@ class POSClosingEntry(StatusUpdater):
 
 	def before_cancel(self):
 		self.check_pce_is_cancellable()
+=======
+			f"poe_{self.pos_opening_entry}_closed",
+			self,
+			docname=f"POS Opening Entry/{self.pos_opening_entry}",
+		)
+>>>>>>> version-15
 
 	def on_cancel(self):
 		unconsolidate_pos_invoices(closing_entry=self)
@@ -261,6 +309,7 @@ def get_cashiers(doctype, txt, searchfield, start, page_len, filters):
 def get_invoices(start, end, pos_profile, user):
 	invoice_doctype = frappe.db.get_single_value("POS Settings", "invoice_type")
 
+<<<<<<< HEAD
 	sales_inv_query = build_invoice_query("Sales Invoice", user, pos_profile, start, end)
 
 	query = sales_inv_query
@@ -331,6 +380,11 @@ def get_taxes(invoices):
 		)
 	)
 	data = query.run(as_dict=1)
+=======
+	data = list(filter(lambda d: get_datetime(start) <= get_datetime(d.timestamp) <= get_datetime(end), data))
+	# need to get taxes and payments so can't avoid get_doc
+	data = [frappe.get_doc("POS Invoice", d.name).as_dict() for d in data]
+>>>>>>> version-15
 
 	return data
 
@@ -393,8 +447,36 @@ def make_closing_entry_from_opening(opening_entry):
 		closing_entry.total_quantity += flt(d.total_qty)
 		closing_entry.total_taxes_and_charges += flt(d.total_taxes_and_charges)
 
+<<<<<<< HEAD
 	closing_entry.set("pos_invoices", pos_invoices)
 	closing_entry.set("sales_invoices", sales_invoices)
+=======
+		for t in d.taxes:
+			existing_tax = [tx for tx in taxes if tx.account_head == t.account_head and tx.rate == t.rate]
+			if existing_tax:
+				existing_tax[0].amount += flt(t.tax_amount)
+			else:
+				taxes.append(
+					frappe._dict({"account_head": t.account_head, "rate": t.rate, "amount": t.tax_amount})
+				)
+
+		for p in d.payments:
+			existing_pay = [pay for pay in payments if pay.mode_of_payment == p.mode_of_payment]
+			if existing_pay:
+				existing_pay[0].expected_amount += flt(p.amount)
+			else:
+				payments.append(
+					frappe._dict(
+						{
+							"mode_of_payment": p.mode_of_payment,
+							"opening_amount": 0,
+							"expected_amount": p.amount,
+						}
+					)
+				)
+
+	closing_entry.set("pos_transactions", pos_transactions)
+>>>>>>> version-15
 	closing_entry.set("payment_reconciliation", payments)
 	closing_entry.set("taxes", taxes)
 

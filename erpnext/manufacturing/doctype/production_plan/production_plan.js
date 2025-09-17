@@ -166,6 +166,12 @@ frappe.ui.form.on("Production Plan", {
 			}
 		}
 
+<<<<<<< HEAD
+=======
+		if (frm.doc.status !== "Closed") {
+			frm.page.set_inner_btn_group_as_primary(__("Create"));
+		}
+>>>>>>> version-15
 		frm.trigger("material_requirement");
 		frm.trigger("hide_reserve_stock_button");
 		frm.trigger("setup_stock_reservation_for_sub_assembly");
@@ -235,6 +241,7 @@ frappe.ui.form.on("Production Plan", {
 		return has_items;
 	},
 
+<<<<<<< HEAD
 	has_unreserved_stock(frm, table, qty_field = "required_qty") {
 		let has_unreserved_stock = frm.doc[table].some(
 			(item) => flt(item[qty_field]) > flt(item.stock_reserved_qty)
@@ -301,6 +308,8 @@ frappe.ui.form.on("Production Plan", {
 		}
 	},
 
+=======
+>>>>>>> version-15
 	close_open_production_plan(frm, close = false) {
 		frappe.call({
 			method: "set_status",
@@ -442,7 +451,11 @@ frappe.ui.form.on("Production Plan", {
 
 		frm.set_value("consider_minimum_order_qty", 0);
 
+<<<<<<< HEAD
 		if (!frm.doc.ignore_existing_ordered_qty) {
+=======
+		if (frm.doc.ignore_existing_ordered_qty) {
+>>>>>>> version-15
 			frm.events.get_items_for_material_requests(frm);
 		} else {
 			const title = __("Transfer Materials For Warehouse {0}", [frm.doc.for_warehouse]);

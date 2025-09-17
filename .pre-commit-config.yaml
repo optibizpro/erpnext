@@ -32,6 +32,11 @@ repos:
                 cypress/.*|
                 .*node_modules.*|
                 .*boilerplate.*|
+<<<<<<< HEAD
+=======
+                erpnext/public/js/controllers/.*|
+                erpnext/templates/pages/order.js|
+>>>>>>> version-15
                 erpnext/templates/includes/.*
             )$
 

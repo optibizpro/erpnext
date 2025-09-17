@@ -46,12 +46,16 @@ class MaterialRequest(BuyingController):
 		job_card: DF.Link | None
 		letter_head: DF.Link | None
 		material_request_type: DF.Literal[
+<<<<<<< HEAD
 			"Purchase",
 			"Material Transfer",
 			"Material Issue",
 			"Manufacture",
 			"Subcontracting",
 			"Customer Provided",
+=======
+			"Purchase", "Material Transfer", "Material Issue", "Manufacture", "Customer Provided"
+>>>>>>> version-15
 		]
 		naming_series: DF.Literal["MAT-MR-.YYYY.-"]
 		per_ordered: DF.Percent
@@ -162,6 +166,7 @@ class MaterialRequest(BuyingController):
 		self.reset_default_field_value("set_warehouse", "items", "warehouse")
 		self.reset_default_field_value("set_from_warehouse", "items", "from_warehouse")
 
+<<<<<<< HEAD
 		self.validate_pp_qty()
 
 		if not self.buying_price_list:
@@ -188,6 +193,11 @@ class MaterialRequest(BuyingController):
 						)
 					)
 
+=======
+		if not self.buying_price_list:
+			self.buying_price_list = frappe.defaults.get_defaults().buying_price_list
+
+>>>>>>> version-15
 	def before_update_after_submit(self):
 		self.validate_schedule_date()
 
@@ -498,6 +508,7 @@ def make_purchase_order(source_name, target_doc=None, args=None):
 		qty = d.ordered_qty or d.received_qty
 
 		return qty < d.stock_qty and child_filter
+<<<<<<< HEAD
 
 	def generate_field_map():
 		field_map = [
@@ -514,6 +525,8 @@ def make_purchase_order(source_name, target_doc=None, args=None):
 			field_map.extend([["uom", "stock_uom"], ["uom", "uom"]])
 
 		return field_map
+=======
+>>>>>>> version-15
 
 	doclist = get_mapped_doc(
 		"Material Request",
@@ -528,8 +541,20 @@ def make_purchase_order(source_name, target_doc=None, args=None):
 			},
 			"Material Request Item": {
 				"doctype": "Purchase Order Item",
+<<<<<<< HEAD
 				"field_map": generate_field_map(),
 				"field_no_map": ["item_code", "item_name", "qty"] if is_subcontracted else [],
+=======
+				"field_map": [
+					["name", "material_request_item"],
+					["parent", "material_request"],
+					["uom", "stock_uom"],
+					["uom", "uom"],
+					["sales_order", "sales_order"],
+					["sales_order_item", "sales_order_item"],
+					["wip_composite_asset", "wip_composite_asset"],
+				],
+>>>>>>> version-15
 				"postprocess": update_item,
 				"condition": select_item,
 			},

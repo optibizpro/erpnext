@@ -61,6 +61,10 @@ frappe.ui.form.on("Delivery Trip", {
 							customer: null,
 						},
 						get_query_filters: {
+<<<<<<< HEAD
+=======
+							docstatus: 1,
+>>>>>>> version-15
 							company: frm.doc.company,
 							status: ["Not In", ["Completed", "Cancelled"]],
 						},

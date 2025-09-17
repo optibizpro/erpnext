@@ -197,7 +197,10 @@
   "is_internal_supplier",
   "represents_company",
   "supplier_group",
+<<<<<<< HEAD
   "sender",
+=======
+>>>>>>> version-15
   "column_break_147",
   "inter_company_invoice_reference",
   "is_old_subcontracting_flow",
@@ -1636,12 +1639,15 @@
    "label": "Update Outstanding for Self"
   },
   {
+<<<<<<< HEAD
    "fieldname": "sender",
    "fieldtype": "Data",
    "label": "Sender",
    "options": "Email"
   },
   {
+=======
+>>>>>>> version-15
    "fieldname": "dispatch_address_display",
    "fieldtype": "Text Editor",
    "label": "Dispatch Address",
@@ -1661,6 +1667,7 @@
    "fieldtype": "Data",
    "is_virtual": 1,
    "label": "Last Scanned Warehouse"
+<<<<<<< HEAD
    },
   {
    "fieldname": "claimed_landed_cost_amount",
@@ -1670,6 +1677,8 @@
    "options": "Company:company:default_currency",
    "print_hide": 1,
    "read_only": 1
+=======
+>>>>>>> version-15
   }
  ],
  "grid_page_length": 50,

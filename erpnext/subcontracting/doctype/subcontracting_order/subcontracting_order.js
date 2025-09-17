@@ -258,24 +258,36 @@ erpnext.buying.SubcontractingOrderController = class SubcontractingOrderControll
 		if (doc.docstatus == 1) {
 			if (!["Closed", "Completed"].includes(doc.status)) {
 				if (flt(doc.per_received) < 100) {
+<<<<<<< HEAD
 					this.frm.add_custom_button(
+=======
+					cur_frm.add_custom_button(
+>>>>>>> version-15
 						__("Subcontracting Receipt"),
 						this.make_subcontracting_receipt,
 						__("Create")
 					);
 					if (me.has_unsupplied_items()) {
+<<<<<<< HEAD
 						this.frm.add_custom_button(
+=======
+						cur_frm.add_custom_button(
+>>>>>>> version-15
 							__("Material to Supplier"),
 							this.make_stock_entry,
 							__("Transfer")
 						);
 					}
 				}
+<<<<<<< HEAD
 				if (flt(doc.per_received) < 100 && me.has_unsupplied_items()) {
 					this.frm.page.set_inner_btn_group_as_primary(__("Transfer"));
 				} else {
 					this.frm.page.set_inner_btn_group_as_primary(__("Create"));
 				}
+=======
+				cur_frm.page.set_inner_btn_group_as_primary(__("Create"));
+>>>>>>> version-15
 			}
 		}
 	}

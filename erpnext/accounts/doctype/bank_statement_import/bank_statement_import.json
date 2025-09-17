@@ -11,7 +11,10 @@
   "bank_account",
   "bank",
   "column_break_4",
+<<<<<<< HEAD
   "import_mt940_fromat",
+=======
+>>>>>>> version-15
   "custom_delimiters",
   "delimiter_options",
   "google_sheets_url",
@@ -209,6 +212,7 @@
    "fieldname": "delimiter_options",
    "fieldtype": "Data",
    "label": "Delimiter options"
+<<<<<<< HEAD
   },
   {
    "default": "0",
@@ -222,11 +226,17 @@
    "fieldname": "import_mt940_fromat",
    "fieldtype": "Check",
    "label": "Import MT940 Fromat"
+=======
+>>>>>>> version-15
   }
  ],
  "hide_toolbar": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-06-11 02:23:22.159961",
+=======
+ "modified": "2024-06-25 17:32:07.658250",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Bank Statement Import",

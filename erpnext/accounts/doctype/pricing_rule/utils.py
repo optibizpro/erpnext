@@ -128,8 +128,13 @@ def _get_pricing_rules(apply_on, args, values):
 	elif apply_on_field == "item_group":
 		item_conditions = _get_tree_conditions(args, "Item Group", child_doc, False)
 		if args.get("uom", None):
+<<<<<<< HEAD
 			item_conditions += " and ({child_doc}.uom={item_uom} or IFNULL({child_doc}.uom, '')='')".format(
 				child_doc=child_doc, item_uom=frappe.db.escape(args.get("uom"))
+=======
+			item_conditions += " and ({child_doc}.uom='{item_uom}' or IFNULL({child_doc}.uom, '')='')".format(
+				child_doc=child_doc, item_uom=args.get("uom")
+>>>>>>> version-15
 			)
 
 	conditions += get_other_conditions(conditions, values, args)
@@ -583,11 +588,15 @@ def apply_pricing_rule_on_transaction(doc):
 					if not d.get(pr_field):
 						continue
 
+<<<<<<< HEAD
 					if (
 						d.validate_applied_rule
 						and doc.get(field) is not None
 						and doc.get(field) < d.get(pr_field)
 					):
+=======
+					if d.validate_applied_rule and (doc.get(field) or 0) < d.get(pr_field):
+>>>>>>> version-15
 						frappe.msgprint(_("User has not applied rule on the invoice {0}").format(doc.name))
 					else:
 						if not d.coupon_code_based:

@@ -20,7 +20,11 @@
  ],
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-03-27 13:05:58.698893",
+=======
+ "modified": "2024-01-03 11:13:02.669632",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Allowed To Transact With",

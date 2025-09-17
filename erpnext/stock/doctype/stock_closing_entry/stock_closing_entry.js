@@ -9,7 +9,11 @@ frappe.ui.form.on("Stock Closing Entry", {
 
 	generate_closing_balance(frm) {
 		if (["Queued", "Failed"].includes(frm.doc.status)) {
+<<<<<<< HEAD:erpnext/stock/doctype/stock_closing_entry/stock_closing_entry.js
 			frm.add_custom_button(__("Generate Stock Closing Entry"), () => {
+=======
+			frm.add_custom_button(__("Generate Closing Stock Balance"), () => {
+>>>>>>> version-15:erpnext/stock/doctype/closing_stock_balance/closing_stock_balance.js
 				frm.call({
 					method: "enqueue_job",
 					doc: frm.doc,

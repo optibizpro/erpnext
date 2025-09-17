@@ -263,7 +263,12 @@
    "fieldtype": "Data",
    "hidden": 1,
    "label": "Reference Detail No",
+<<<<<<< HEAD
    "no_copy": 1
+=======
+   "no_copy": 1,
+   "search_index": 1
+>>>>>>> version-15
   },
   {
    "fieldname": "advance_voucher_type",

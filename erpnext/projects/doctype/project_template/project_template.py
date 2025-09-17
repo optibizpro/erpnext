@@ -21,7 +21,10 @@ class ProjectTemplate(Document):
 			ProjectTemplateTask,
 		)
 
+<<<<<<< HEAD
 		disabled: DF.Check
+=======
+>>>>>>> version-15
 		project_type: DF.Link | None
 		tasks: DF.Table[ProjectTemplateTask]
 	# end: auto-generated types

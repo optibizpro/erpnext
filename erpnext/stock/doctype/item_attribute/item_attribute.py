@@ -37,6 +37,12 @@ class ItemAttribute(Document):
 		numeric_values: DF.Check
 		to_range: DF.Float
 	# end: auto-generated types
+<<<<<<< HEAD
+=======
+
+	def __setup__(self):
+		self.flags.ignore_these_exceptions_in_test = [InvalidItemAttributeValueError]
+>>>>>>> version-15
 
 	def validate(self):
 		frappe.flags.attribute_values = None

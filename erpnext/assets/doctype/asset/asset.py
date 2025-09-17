@@ -77,7 +77,10 @@ class Asset(AccountsController):
 		insured_value: DF.Data | None
 		insurer: DF.Data | None
 		is_composite_asset: DF.Check
+<<<<<<< HEAD
 		is_composite_component: DF.Check
+=======
+>>>>>>> version-15
 		is_existing_asset: DF.Check
 		is_fully_depreciated: DF.Check
 		item_code: DF.Link
@@ -129,7 +132,32 @@ class Asset(AccountsController):
 		self.set_missing_values()
 		self.validate_gross_and_purchase_amount()
 		self.validate_finance_books()
+<<<<<<< HEAD
 		self.total_asset_cost = self.gross_purchase_amount + self.additional_asset_cost
+=======
+
+		if not self.split_from:
+			self.prepare_depreciation_data()
+
+			if self.calculate_depreciation:
+				update_draft_asset_depr_schedules(self)
+
+				if frappe.db.exists("Asset", self.name):
+					asset_depr_schedules_names = make_draft_asset_depr_schedules_if_not_present(self)
+
+					if asset_depr_schedules_names:
+						asset_depr_schedules_links = get_comma_separated_links(
+							asset_depr_schedules_names, "Asset Depreciation Schedule"
+						)
+						frappe.msgprint(
+							_(
+								"Asset Depreciation Schedules created:<br>{0}<br><br>Please check, edit if needed, and submit the Asset."
+							).format(asset_depr_schedules_links)
+						)
+		self.validate_expected_value_after_useful_life()
+		self.set_total_booked_depreciations()
+		self.total_asset_cost = self.gross_purchase_amount
+>>>>>>> version-15
 		self.status = self.get_status()
 
 	def create_asset_depreciation_schedule(self):
@@ -266,6 +294,16 @@ class Asset(AccountsController):
 
 		if self.is_existing_asset and self.purchase_invoice:
 			frappe.throw(_("Purchase Invoice cannot be made against an existing asset {0}").format(self.name))
+<<<<<<< HEAD
+=======
+
+	def prepare_depreciation_data(self):
+		self.value_after_depreciation = flt(self.gross_purchase_amount) - flt(
+			self.opening_accumulated_depreciation
+		)
+		if self.calculate_depreciation:
+			self.set_depreciation_rate()
+>>>>>>> version-15
 
 	def validate_item(self):
 		item = frappe.get_cached_value(
@@ -323,6 +361,9 @@ class Asset(AccountsController):
 				)
 
 	def set_missing_values(self):
+		if not self.calculate_depreciation:
+			return
+
 		if not self.asset_category:
 			self.asset_category = frappe.get_cached_value("Item", self.item_code, "asset_category")
 
@@ -496,6 +537,14 @@ class Asset(AccountsController):
 			)
 
 		if not row.depreciation_start_date:
+<<<<<<< HEAD
+=======
+			if not self.available_for_use_date:
+				frappe.throw(
+					_("Row {0}: Depreciation Start Date is required").format(row.idx),
+					title=_("Invalid Schedule"),
+				)
+>>>>>>> version-15
 			row.depreciation_start_date = get_last_day(self.available_for_use_date)
 		self.validate_depreciation_start_date(row)
 
@@ -503,6 +552,7 @@ class Asset(AccountsController):
 			self.opening_accumulated_depreciation = 0
 			self.opening_number_of_booked_depreciations = 0
 		else:
+<<<<<<< HEAD
 			self.validate_opening_depreciation_values(row)
 
 	def validate_opening_depreciation_values(self, row):
@@ -514,6 +564,34 @@ class Asset(AccountsController):
 			self.precision("gross_purchase_amount"),
 		)
 		if flt(self.opening_accumulated_depreciation) > depreciable_amount:
+=======
+			depreciable_amount = flt(
+				flt(self.gross_purchase_amount) - flt(row.expected_value_after_useful_life),
+				self.precision("gross_purchase_amount"),
+			)
+			if flt(self.opening_accumulated_depreciation) > depreciable_amount:
+				frappe.throw(
+					_("Opening Accumulated Depreciation must be less than or equal to {0}").format(
+						depreciable_amount
+					)
+				)
+
+			if self.opening_accumulated_depreciation:
+				if not self.opening_number_of_booked_depreciations:
+					frappe.throw(_("Please set Opening Number of Booked Depreciations"))
+			else:
+				self.opening_number_of_booked_depreciations = 0
+
+			if flt(row.total_number_of_depreciations) <= cint(self.opening_number_of_booked_depreciations):
+				frappe.throw(
+					_(
+						"Row {0}: Total Number of Depreciations cannot be less than or equal to Opening Number of Booked Depreciations"
+					).format(row.idx),
+					title=_("Invalid Schedule"),
+				)
+
+		if row.depreciation_start_date and getdate(row.depreciation_start_date) < getdate(self.purchase_date):
+>>>>>>> version-15
 			frappe.throw(
 				_("Row #{0}: Opening Accumulated Depreciation must be less than or equal to {1}").format(
 					row.idx, depreciable_amount
@@ -534,6 +612,7 @@ class Asset(AccountsController):
 				title=_("Invalid Schedule"),
 			)
 
+<<<<<<< HEAD
 	def validate_depreciation_start_date(self, row):
 		if row.depreciation_start_date:
 			if getdate(row.depreciation_start_date) < getdate(self.purchase_date):
@@ -553,6 +632,8 @@ class Asset(AccountsController):
 				title=_("Invalid Schedule"),
 			)
 
+=======
+>>>>>>> version-15
 	def set_total_booked_depreciations(self):
 		# set value of total number of booked depreciations field
 		for fb_row in self.get("finance_books"):
@@ -663,6 +744,7 @@ class Asset(AccountsController):
 					].expected_value_after_useful_life
 					value_after_depreciation = self.finance_books[idx].value_after_depreciation
 
+<<<<<<< HEAD
 					if (
 						flt(value_after_depreciation) <= expected_value_after_useful_life
 						or self.is_fully_depreciated
@@ -670,6 +752,15 @@ class Asset(AccountsController):
 						status = "Fully Depreciated"
 					elif flt(value_after_depreciation) < flt(self.gross_purchase_amount):
 						status = "Partially Depreciated"
+=======
+				if (
+					flt(value_after_depreciation) <= expected_value_after_useful_life
+					or self.is_fully_depreciated
+				):
+					status = "Fully Depreciated"
+				elif flt(value_after_depreciation) < flt(self.gross_purchase_amount):
+					status = "Partially Depreciated"
+>>>>>>> version-15
 		elif self.docstatus == 2:
 			status = "Cancelled"
 		return status
@@ -883,6 +974,7 @@ class Asset(AccountsController):
 		if args.get("rate_of_depreciation") and on_validate:
 			return args.get("rate_of_depreciation")
 
+<<<<<<< HEAD
 		if args.get("rate_of_depreciation") and not flt(args.get("expected_value_after_useful_life")):
 			return args.get("rate_of_depreciation")
 
@@ -890,6 +982,34 @@ class Asset(AccountsController):
 			current_asset_value = flt(args.get("value_after_depreciation"))
 		else:
 			current_asset_value = flt(self.gross_purchase_amount) - flt(self.opening_accumulated_depreciation)
+=======
+			if args.get("rate_of_depreciation") and not flt(args.get("expected_value_after_useful_life")):
+				return args.get("rate_of_depreciation")
+
+			if self.flags.increase_in_asset_value_due_to_repair:
+				value = flt(args.get("expected_value_after_useful_life")) / flt(
+					args.get("value_after_depreciation")
+				)
+			else:
+				value = flt(args.get("expected_value_after_useful_life")) / (
+					flt(self.gross_purchase_amount) - flt(self.opening_accumulated_depreciation)
+				)
+
+			depreciation_rate = math.pow(
+				value,
+				1.0
+				/ (
+					(
+						(
+							flt(args.get("total_number_of_depreciations"), 2)
+							- flt(self.opening_number_of_booked_depreciations)
+						)
+						* flt(args.get("frequency_of_depreciation"))
+					)
+					/ 12
+				),
+			)
+>>>>>>> version-15
 
 		value = flt(args.get("expected_value_after_useful_life")) / current_asset_value
 
@@ -905,6 +1025,22 @@ class Asset(AccountsController):
 
 		depreciation_rate = 100 * (1 - math.pow(value, 1.0 / pending_years))
 		return flt(depreciation_rate, rate_field_precision)
+
+
+def has_gl_entries(doctype, docname, target_account):
+	gl_entry = frappe.qb.DocType("GL Entry")
+	gl_entries = (
+		frappe.qb.from_(gl_entry)
+		.select(gl_entry.account)
+		.where(
+			(gl_entry.voucher_type == doctype)
+			& (gl_entry.voucher_no == docname)
+			& (gl_entry.debit != 0)
+			& (gl_entry.account == target_account)
+		)
+		.run(as_dict=True)
+	)
+	return len(gl_entries) > 0
 
 
 def has_gl_entries(doctype, docname, target_account):
@@ -961,7 +1097,11 @@ def get_asset_naming_series():
 
 
 @frappe.whitelist()
+<<<<<<< HEAD
 def make_sales_invoice(asset, item_code, company, serial_no=None, posting_date=None):
+=======
+def make_sales_invoice(asset, item_code, company, serial_no=None):
+>>>>>>> version-15
 	asset_doc = frappe.get_doc("Asset", asset)
 	si = frappe.new_doc("Sales Invoice")
 	si.company = company
@@ -1022,6 +1162,10 @@ def create_asset_capitalization(company, asset, asset_name, item_code):
 		{
 			"target_asset": asset,
 			"company": company,
+<<<<<<< HEAD
+=======
+			"capitalization_method": "Choose a WIP composite asset",
+>>>>>>> version-15
 			"target_asset_name": asset_name,
 			"target_item_code": item_code,
 		}
@@ -1337,7 +1481,12 @@ def reschedule_depr_for_updated_asset(existing_asset, new_asset, fb_row, scaling
 	new_depr_schedule_doc = create_new_depr_schedule(
 		current_depr_schedule_doc, existing_asset, new_asset, is_new_asset, fb_row
 	)
+	value_after_depreciation = flt(
+		(asset.value_after_depreciation * remaining_qty) / asset.asset_quantity,
+		asset.precision("gross_purchase_amount"),
+	)
 
+<<<<<<< HEAD
 	update_depreciation_terms(new_depr_schedule_doc, scaling_factor)
 	add_depr_schedule_notes(new_depr_schedule_doc, existing_asset, new_asset, is_new_asset)
 
@@ -1378,6 +1527,129 @@ def add_depr_schedule_notes(new_depr_schedule_doc, existing_asset, new_asset, is
 		get_link_to_form(new_asset.doctype, new_asset.name),
 	)
 	new_depr_schedule_doc.notes = notes
+=======
+	frappe.db.set_value(
+		"Asset",
+		asset.name,
+		{
+			"opening_accumulated_depreciation": opening_accumulated_depreciation,
+			"gross_purchase_amount": remaining_gross_purchase_amount,
+			"value_after_depreciation": value_after_depreciation,
+			"asset_quantity": remaining_qty,
+		},
+	)
+
+	add_asset_activity(
+		asset.name,
+		_("Asset updated after being split into Asset {0}").format(get_link_to_form("Asset", new_asset_name)),
+	)
+
+	for row in asset.get("finance_books"):
+		value_after_depreciation = flt((row.value_after_depreciation * remaining_qty) / asset.asset_quantity)
+		expected_value_after_useful_life = flt(
+			(row.expected_value_after_useful_life * remaining_qty) / asset.asset_quantity
+		)
+		frappe.db.set_value(
+			"Asset Finance Book", row.name, "value_after_depreciation", value_after_depreciation
+		)
+		frappe.db.set_value(
+			"Asset Finance Book",
+			row.name,
+			"expected_value_after_useful_life",
+			expected_value_after_useful_life,
+		)
+
+		current_asset_depr_schedule_doc = get_asset_depr_schedule_doc(asset.name, "Active", row.finance_book)
+		new_asset_depr_schedule_doc = frappe.copy_doc(current_asset_depr_schedule_doc)
+
+		new_asset_depr_schedule_doc.set_draft_asset_depr_schedule_details(asset, row)
+
+		accumulated_depreciation = 0
+
+		for term in new_asset_depr_schedule_doc.get("depreciation_schedule"):
+			depreciation_amount = flt((term.depreciation_amount * remaining_qty) / asset.asset_quantity)
+			term.depreciation_amount = depreciation_amount
+			accumulated_depreciation += depreciation_amount
+			term.accumulated_depreciation_amount = accumulated_depreciation
+
+		notes = _(
+			"This schedule was created when Asset {0} was updated after being split into new Asset {1}."
+		).format(get_link_to_form(asset.doctype, asset.name), get_link_to_form(asset.doctype, new_asset_name))
+		new_asset_depr_schedule_doc.notes = notes
+
+		current_asset_depr_schedule_doc.flags.should_not_cancel_depreciation_entries = True
+		current_asset_depr_schedule_doc.cancel()
+
+		new_asset_depr_schedule_doc.submit()
+
+
+def create_new_asset_after_split(asset, split_qty):
+	new_asset = frappe.copy_doc(asset)
+	new_gross_purchase_amount = flt((asset.gross_purchase_amount * split_qty) / asset.asset_quantity)
+	opening_accumulated_depreciation = flt(
+		(asset.opening_accumulated_depreciation * split_qty) / asset.asset_quantity
+	)
+
+	new_asset.gross_purchase_amount = new_gross_purchase_amount
+	if asset.purchase_amount:
+		new_asset.purchase_amount = new_gross_purchase_amount
+	new_asset.opening_accumulated_depreciation = opening_accumulated_depreciation
+	new_asset.asset_quantity = split_qty
+	new_asset.split_from = asset.name
+	new_asset.value_after_depreciation = flt(
+		(asset.value_after_depreciation * split_qty) / asset.asset_quantity,
+		asset.precision("gross_purchase_amount"),
+	)
+
+	for row in new_asset.get("finance_books"):
+		row.value_after_depreciation = flt((row.value_after_depreciation * split_qty) / asset.asset_quantity)
+		row.expected_value_after_useful_life = flt(
+			(row.expected_value_after_useful_life * split_qty) / asset.asset_quantity
+		)
+
+	new_asset.insert()
+	add_asset_activity(
+		new_asset.name,
+		_("Asset created after being split from Asset {0}").format(get_link_to_form("Asset", asset.name)),
+	)
+
+	new_asset.submit()
+	new_asset.set_status()
+
+	for row in new_asset.get("finance_books"):
+		current_asset_depr_schedule_doc = get_asset_depr_schedule_doc(asset.name, "Active", row.finance_book)
+		if not current_asset_depr_schedule_doc:
+			continue
+		new_asset_depr_schedule_doc = frappe.copy_doc(current_asset_depr_schedule_doc)
+
+		new_asset_depr_schedule_doc.set_draft_asset_depr_schedule_details(new_asset, row)
+
+		accumulated_depreciation = 0
+
+		for term in new_asset_depr_schedule_doc.get("depreciation_schedule"):
+			depreciation_amount = flt((term.depreciation_amount * split_qty) / asset.asset_quantity)
+			term.depreciation_amount = depreciation_amount
+			accumulated_depreciation += depreciation_amount
+			term.accumulated_depreciation_amount = accumulated_depreciation
+
+		notes = _("This schedule was created when new Asset {0} was split from Asset {1}.").format(
+			get_link_to_form(new_asset.doctype, new_asset.name), get_link_to_form(asset.doctype, asset.name)
+		)
+		new_asset_depr_schedule_doc.notes = notes
+
+		new_asset_depr_schedule_doc.submit()
+
+	for row in new_asset.get("finance_books"):
+		depr_schedule = get_depr_schedule(new_asset.name, "Active", row.finance_book)
+		for term in depr_schedule:
+			# Update references in JV
+			if term.journal_entry:
+				add_reference_in_jv_on_split(
+					term.journal_entry, new_asset.name, asset.name, term.depreciation_amount
+				)
+
+	return new_asset
+>>>>>>> version-15
 
 
 def add_reference_in_jv_on_split(entry_name, new_asset_name, old_asset_name, depreciation_amount):

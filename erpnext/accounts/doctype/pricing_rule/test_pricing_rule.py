@@ -5,7 +5,11 @@
 import unittest
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 
 from erpnext.accounts.doctype.purchase_invoice.test_purchase_invoice import make_purchase_invoice
 from erpnext.accounts.doctype.sales_invoice.test_sales_invoice import create_sales_invoice
@@ -15,7 +19,11 @@ from erpnext.stock.doctype.item.test_item import make_item
 from erpnext.stock.get_item_details import get_item_details
 
 
+<<<<<<< HEAD
 class TestPricingRule(IntegrationTestCase):
+=======
+class TestPricingRule(FrappeTestCase):
+>>>>>>> version-15
 	def setUp(self):
 		delete_existing_pricing_rules()
 		setup_pricing_rule_data()

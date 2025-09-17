@@ -435,7 +435,11 @@ erpnext.PointOfSale.ItemDetails = class {
 					warehouse: this.warehouse_control.get_value() || "",
 					batch_nos: this.current_item.batch_no || "",
 					posting_date: expiry_date,
+<<<<<<< HEAD
 					for_doctype: this.frm_doctype,
+=======
+					for_doctype: "POS Invoice",
+>>>>>>> version-15
 				},
 			});
 

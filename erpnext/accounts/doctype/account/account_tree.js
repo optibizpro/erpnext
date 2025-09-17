@@ -82,7 +82,11 @@ frappe.treeview_settings["Account"] = {
 
 						// show Dr if positive since balance is calculated as debit - credit else show Cr
 						const balance = account.balance_in_account_currency || account.balance;
+<<<<<<< HEAD
 						const dr_or_cr = balance > 0 ? __("Dr") : __("Cr");
+=======
+						const dr_or_cr = balance > 0 ? "Dr" : "Cr";
+>>>>>>> version-15
 						const format = (value, currency) => format_currency(Math.abs(value), currency);
 
 						if (account.balance !== undefined) {
@@ -188,9 +192,13 @@ frappe.treeview_settings["Account"] = {
 			function () {
 				frappe.set_route("Tree", "Cost Center", { company: get_company() });
 			},
+<<<<<<< HEAD
 			__("View"),
 			"default",
 			true
+=======
+			__("View")
+>>>>>>> version-15
 		);
 
 		treeview.page.add_inner_button(
@@ -198,12 +206,40 @@ frappe.treeview_settings["Account"] = {
 			function () {
 				frappe.set_route("Form", "Opening Invoice Creation Tool", { company: get_company() });
 			},
+<<<<<<< HEAD
 			__("View"),
 			"default",
 			true
 		);
 
 		treeview.page.add_divider_to_button_group(__("View"));
+=======
+			__("View")
+		);
+
+		treeview.page.add_inner_button(
+			__("Period Closing Voucher"),
+			function () {
+				frappe.set_route("List", "Period Closing Voucher", { company: get_company() });
+			},
+			__("View")
+		);
+
+		treeview.page.add_inner_button(
+			__("Journal Entry"),
+			function () {
+				frappe.new_doc("Journal Entry", { company: get_company() });
+			},
+			__("Create")
+		);
+		treeview.page.add_inner_button(
+			__("Company"),
+			function () {
+				frappe.new_doc("Company");
+			},
+			__("Create")
+		);
+>>>>>>> version-15
 
 		// financial statements
 		for (let report of [
@@ -220,7 +256,11 @@ frappe.treeview_settings["Account"] = {
 				function () {
 					frappe.set_route("query-report", report, { company: get_company() });
 				},
+<<<<<<< HEAD
 				__("View")
+=======
+				__("Financial Statements")
+>>>>>>> version-15
 			);
 		}
 	},

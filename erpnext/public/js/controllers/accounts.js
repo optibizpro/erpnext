@@ -10,12 +10,17 @@ erpnext.accounts.taxes = {
 		frappe.ui.form.on(doctype, {
 			setup: function (frm) {
 				// set conditional display for rate column in taxes
+<<<<<<< HEAD
 				$(frm.wrapper).on("grid-row-render", function (e, grid_row) {
 					if (
 						["Sales Taxes and Charges", "Purchase Taxes and Charges"].includes(
 							grid_row.doc.doctype
 						)
 					) {
+=======
+				$(frm.wrapper).on('grid-row-render', function(e, grid_row) {
+					if(['Sales Taxes and Charges', 'Purchase Taxes and Charges'].includes(grid_row.doc.doctype)) {
+>>>>>>> version-15
 						me.set_conditional_mandatory_rate_or_amount(grid_row);
 					}
 				});
@@ -37,10 +42,17 @@ erpnext.accounts.taxes = {
 						return {
 							query: "erpnext.controllers.queries.tax_account_query",
 							filters: {
+<<<<<<< HEAD
 								account_type: account_type,
 								company: doc.company,
 							},
 						};
+=======
+								"account_type": account_type,
+								"company": doc.company,
+							}
+						}
+>>>>>>> version-15
 					});
 					frm.set_query("cost_center", "taxes", function (doc) {
 						return {
@@ -182,7 +194,11 @@ erpnext.accounts.taxes = {
 				try {
 					me.validate_taxes_and_charges(cdt, cdn);
 					me.validate_inclusive_tax(tax, frm);
+<<<<<<< HEAD
 				} catch (e) {
+=======
+				} catch(e) {
+>>>>>>> version-15
 					tax.included_in_print_rate = 0;
 					refresh_field("included_in_print_rate", tax.name, tax.parentfield);
 					throw e;
@@ -191,10 +207,17 @@ erpnext.accounts.taxes = {
 		});
 	},
 
+<<<<<<< HEAD
 	validate_inclusive_tax: function (tax, frm) {
 		this.frm = this.frm || frm;
 		let actual_type_error = function () {
 			var msg = __("Actual type tax cannot be included in Item rate in row {0}", [tax.idx]);
+=======
+	validate_inclusive_tax: function(tax, frm) {
+		this.frm = this.frm || frm;
+		let actual_type_error = function() {
+			var msg = __("Actual type tax cannot be included in Item rate in row {0}", [tax.idx])
+>>>>>>> version-15
 			frappe.throw(msg);
 		};
 
@@ -212,18 +235,29 @@ erpnext.accounts.taxes = {
 			if (tax.charge_type == "Actual") {
 				// inclusive tax cannot be of type Actual
 				actual_type_error();
+<<<<<<< HEAD
 			} else if (
 				tax.charge_type == "On Previous Row Amount" &&
 				this.frm &&
+=======
+			} else if(tax.charge_type == "On Previous Row Amount" && this.frm &&
+>>>>>>> version-15
 				!cint(this.frm.doc["taxes"][tax.row_id - 1].included_in_print_rate)
 			) {
 				// referred row should also be an inclusive tax
 				on_previous_row_error(tax.row_id);
+<<<<<<< HEAD
 			} else if (tax.charge_type == "On Previous Row Total" && this.frm) {
 				var taxes_not_included = $.map(this.frm.doc["taxes"].slice(0, tax.row_id), function (t) {
 					return cint(t.included_in_print_rate) ? null : t;
 				});
 				if (taxes_not_included.length > 0) {
+=======
+			} else if(tax.charge_type == "On Previous Row Total" && this.frm) {
+				var taxes_not_included = $.map(this.frm.doc["taxes"].slice(0, tax.row_id),
+					function(t) { return cint(t.included_in_print_rate) ? null : t; });
+				if(taxes_not_included.length > 0) {
+>>>>>>> version-15
 					// all rows above this tax should be inclusive
 					on_previous_row_error(tax.row_id == 1 ? "1" : "1 - " + tax.row_id);
 				}

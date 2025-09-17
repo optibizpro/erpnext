@@ -18,6 +18,7 @@ class WorkOrderOperation(Document):
 		actual_operating_cost: DF.Currency
 		actual_operation_time: DF.Float
 		actual_start_time: DF.Datetime | None
+<<<<<<< HEAD
 		backflush_from_wip_warehouse: DF.Check
 		batch_size: DF.Float
 		bom: DF.Link | None
@@ -28,6 +29,13 @@ class WorkOrderOperation(Document):
 		finished_good: DF.Link | None
 		hour_rate: DF.Float
 		is_subcontracted: DF.Check
+=======
+		batch_size: DF.Float
+		bom: DF.Link | None
+		completed_qty: DF.Float
+		description: DF.TextEditor | None
+		hour_rate: DF.Float
+>>>>>>> version-15
 		operation: DF.Link
 		parent: DF.Data
 		parentfield: DF.Data
@@ -37,11 +45,16 @@ class WorkOrderOperation(Document):
 		planned_start_time: DF.Datetime | None
 		process_loss_qty: DF.Float
 		sequence_id: DF.Int
+<<<<<<< HEAD
 		skip_material_transfer: DF.Check
 		source_warehouse: DF.Link | None
 		status: DF.Literal["Pending", "Work in Progress", "Completed"]
 		time_in_mins: DF.Float
 		wip_warehouse: DF.Link | None
+=======
+		status: DF.Literal["Pending", "Work in Progress", "Completed"]
+		time_in_mins: DF.Float
+>>>>>>> version-15
 		workstation: DF.Link | None
 		workstation_type: DF.Link | None
 	# end: auto-generated types

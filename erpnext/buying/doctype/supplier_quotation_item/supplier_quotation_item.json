@@ -39,6 +39,11 @@
   "discount_percentage",
   "discount_amount",
   "distributed_discount_amount",
+<<<<<<< HEAD
+=======
+  "col_break_price_list",
+  "base_price_list_rate",
+>>>>>>> version-15
   "sec_break1",
   "rate",
   "amount",
@@ -572,6 +577,7 @@
    "fieldtype": "Currency",
    "label": "Distributed Discount Amount",
    "options": "currency"
+<<<<<<< HEAD
   },
   {
    "depends_on": "price_list_rate",
@@ -607,13 +613,19 @@
   {
    "fieldname": "col_break_6",
    "fieldtype": "Column Break"
+=======
+>>>>>>> version-15
   }
  ],
  "idx": 1,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-06-17 12:05:52.441645",
+=======
+ "modified": "2024-06-02 06:22:18.864822",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Buying",
  "name": "Supplier Quotation Item",

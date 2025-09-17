@@ -16,6 +16,7 @@ class WorkstationType(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+<<<<<<< HEAD
 		from erpnext.manufacturing.doctype.workstation_cost.workstation_cost import WorkstationCost
 
 		description: DF.SmallText | None
@@ -39,6 +40,17 @@ class WorkstationType(Document):
 					)
 				)
 
+=======
+		description: DF.SmallText | None
+		hour_rate: DF.Currency
+		hour_rate_consumable: DF.Currency
+		hour_rate_electricity: DF.Currency
+		hour_rate_labour: DF.Currency
+		hour_rate_rent: DF.Currency
+		workstation_type: DF.Data
+	# end: auto-generated types
+
+>>>>>>> version-15
 	def before_save(self):
 		self.set_hour_rate()
 

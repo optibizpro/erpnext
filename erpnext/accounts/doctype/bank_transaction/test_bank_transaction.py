@@ -6,7 +6,11 @@ import json
 import frappe
 from frappe import utils
 from frappe.model.docstatus import DocStatus
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 
 from erpnext.accounts.doctype.bank_reconciliation_tool.bank_reconciliation_tool import (
 	get_linked_payments,
@@ -217,6 +221,14 @@ class TestBankTransaction(IntegrationTestCase):
 		self.assertEqual(linked_payments[0]["name"], repayment_entry.name)
 
 
+<<<<<<< HEAD
+=======
+@if_lending_app_installed
+def clear_loan_transactions():
+	frappe.db.delete("Loan Repayment")
+
+
+>>>>>>> version-15
 def create_bank_account(
 	bank_name="Citi Bank", gl_account="_Test Bank - _TC", bank_account_name="Checking Account"
 ):

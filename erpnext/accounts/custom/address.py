@@ -10,10 +10,15 @@ from frappe.contacts.doctype.address.address import (
 class ERPNextAddress(Address):
 	def validate(self):
 		self.validate_reference()
+<<<<<<< HEAD
 		self.update_company_address()
 
 		if hasattr(super(), "validate"):
 			super().validate()
+=======
+		self.update_compnay_address()
+		super().validate()
+>>>>>>> version-15
 
 	def link_address(self):
 		"""Link address based on owner"""

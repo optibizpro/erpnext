@@ -28,7 +28,11 @@ from erpnext.stock.doctype.purchase_receipt.purchase_receipt import (
 )
 
 
+<<<<<<< HEAD
 class TestPurchaseOrder(IntegrationTestCase):
+=======
+class TestPurchaseOrder(FrappeTestCase):
+>>>>>>> version-15
 	def test_purchase_order_qty(self):
 		po = create_purchase_order(qty=1, do_not_save=True)
 
@@ -809,6 +813,7 @@ class TestPurchaseOrder(IntegrationTestCase):
 		po_doc.reload()
 		self.assertEqual(po_doc.advance_paid, 5000)
 
+<<<<<<< HEAD
 		from erpnext.buying.doctype.purchase_order.purchase_order import make_purchase_invoice
 
 		company_doc.book_advance_payments_in_separate_party_account = False
@@ -817,6 +822,12 @@ class TestPurchaseOrder(IntegrationTestCase):
 	@IntegrationTestCase.change_settings(
 		"Accounts Settings", {"unlink_advance_payment_on_cancelation_of_order": 1}
 	)
+=======
+		company_doc.book_advance_payments_in_separate_party_account = False
+		company_doc.save()
+
+	@change_settings("Accounts Settings", {"unlink_advance_payment_on_cancelation_of_order": 1})
+>>>>>>> version-15
 	def test_advance_paid_upon_payment_entry_cancellation(self):
 		from erpnext.accounts.doctype.payment_entry.test_payment_entry import get_payment_entry
 
@@ -1153,7 +1164,11 @@ class TestPurchaseOrder(IntegrationTestCase):
 		# Test - 8: Since this PO is now fully subcontracted, creating a new SCO from it should throw error
 		self.assertRaises(frappe.ValidationError, make_subcontracting_order, po.name)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Buying Settings", {"auto_create_subcontracting_order": 1})
+=======
+	@change_settings("Buying Settings", {"auto_create_subcontracting_order": 1})
+>>>>>>> version-15
 	def test_auto_create_subcontracting_order(self):
 		from erpnext.controllers.tests.test_subcontracting_controller import (
 			make_bom_for_subcontracted_items,
@@ -1185,6 +1200,7 @@ class TestPurchaseOrder(IntegrationTestCase):
 
 		self.assertTrue(frappe.db.get_value("Subcontracting Order", {"purchase_order": po.name}))
 
+<<<<<<< HEAD
 	def test_purchase_order_advance_payment_status(self):
 		from erpnext.accounts.doctype.payment_entry.test_payment_entry import get_payment_entry
 		from erpnext.accounts.doctype.payment_request.payment_request import make_payment_request
@@ -1213,6 +1229,8 @@ class TestPurchaseOrder(IntegrationTestCase):
 		pr.cancel()
 		self.assertEqual(frappe.db.get_value(po.doctype, po.name, "advance_payment_status"), "Not Initiated")
 
+=======
+>>>>>>> version-15
 	def test_po_billed_amount_against_return_entry(self):
 		from erpnext.accounts.doctype.purchase_invoice.purchase_invoice import make_debit_note
 
@@ -1245,7 +1263,11 @@ class TestPurchaseOrder(IntegrationTestCase):
 		po.reload()
 		self.assertEqual(po.per_billed, 100)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Buying Settings", {"allow_zero_qty_in_purchase_order": 1})
+=======
+	@change_settings("Buying Settings", {"allow_zero_qty_in_purchase_order": 1})
+>>>>>>> version-15
 	def test_receive_zero_qty_purchase_order(self):
 		"""
 		Test the flow of a Unit Price PO and PR creation against it until completion.
@@ -1294,7 +1316,11 @@ class TestPurchaseOrder(IntegrationTestCase):
 		self.assertEqual(po.per_received, 100.0)
 		self.assertEqual(po.status, "To Bill")
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Buying Settings", {"allow_zero_qty_in_purchase_order": 1})
+=======
+	@change_settings("Buying Settings", {"allow_zero_qty_in_purchase_order": 1})
+>>>>>>> version-15
 	def test_bill_zero_qty_purchase_order(self):
 		po = create_purchase_order(qty=0)
 
@@ -1319,7 +1345,11 @@ class TestPurchaseOrder(IntegrationTestCase):
 		self.assertFalse(po.per_billed)
 		self.assertEqual(po.status, "To Receive and Bill")
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Buying Settings", {"maintain_same_rate": 0})
+=======
+	@change_settings("Buying Settings", {"maintain_same_rate": 0})
+>>>>>>> version-15
 	def test_purchase_invoice_creation_with_partial_qty(self):
 		po = create_purchase_order(qty=100, rate=10)
 

@@ -1,7 +1,12 @@
 frappe.listview_settings["Subscription"] = {
 	get_indicator: function (doc) {
+<<<<<<< HEAD
 		if (doc.status === "Trialing") {
 			return [__("Trialing"), "green"];
+=======
+		if (doc.status === "Trialling") {
+			return [__("Trialling"), "green"];
+>>>>>>> version-15
 		} else if (doc.status === "Active") {
 			return [__("Active"), "green"];
 		} else if (doc.status === "Completed") {

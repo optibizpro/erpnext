@@ -29,17 +29,26 @@
   "against_voucher",
   "voucher_detail_no",
   "transaction_exchange_rate",
+<<<<<<< HEAD
   "reporting_currency_exchange_rate",
+=======
+>>>>>>> version-15
   "amounts_section",
   "debit_in_account_currency",
   "debit",
   "debit_in_transaction_currency",
+<<<<<<< HEAD
   "debit_in_reporting_currency",
+=======
+>>>>>>> version-15
   "column_break_bm1w",
   "credit_in_account_currency",
   "credit",
   "credit_in_transaction_currency",
+<<<<<<< HEAD
   "credit_in_reporting_currency",
+=======
+>>>>>>> version-15
   "dimensions_section",
   "cost_center",
   "column_break_lmnm",
@@ -356,6 +365,7 @@
   {
    "fieldname": "column_break_8abq",
    "fieldtype": "Column Break"
+<<<<<<< HEAD
   },
   {
    "fieldname": "debit_in_reporting_currency",
@@ -374,13 +384,19 @@
    "fieldtype": "Float",
    "label": "Reporting Currency Exchange Rate",
    "precision": "9"
+=======
+>>>>>>> version-15
   }
  ],
  "icon": "fa fa-list",
  "idx": 1,
  "in_create": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-22 12:57:17.750252",
+=======
+ "modified": "2025-02-21 14:36:49.431166",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "GL Entry",

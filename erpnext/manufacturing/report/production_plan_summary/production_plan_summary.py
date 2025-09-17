@@ -35,7 +35,10 @@ def get_production_plan_item_details(filters, data, order_details):
 				"production_plan_item": row.name,
 				"bom_no": row.bom_no,
 				"production_item": row.item_code,
+<<<<<<< HEAD
 				"docstatus": 1,
+=======
+>>>>>>> version-15
 			},
 			pluck="name",
 		)
@@ -93,6 +96,7 @@ def get_production_plan_sub_assembly_item_details(filters, row, production_plan_
 					pluck="parent",
 				)
 			else:
+<<<<<<< HEAD
 				docnames = frappe.get_all(
 					"Work Order",
 					filters={"production_plan_sub_assembly_item": item.name, "docstatus": 1},
@@ -103,6 +107,16 @@ def get_production_plan_sub_assembly_item_details(filters, row, production_plan_
 
 			for docname in docnames:
 				data_to_append = {
+=======
+				docname = frappe.get_value(
+					"Work Order",
+					{"production_plan_sub_assembly_item": item.name, "docstatus": ("<", 2)},
+					"name",
+				)
+
+			data.append(
+				{
+>>>>>>> version-15
 					"indent": 1 + item.indent,
 					"item_code": item.production_item,
 					"item_name": item.item_name,
@@ -124,7 +138,11 @@ def get_production_plan_sub_assembly_item_details(filters, row, production_plan_
 def get_work_order_details(filters, order_details):
 	for row in frappe.get_all(
 		"Work Order",
+<<<<<<< HEAD
 		filters={"production_plan": filters.get("production_plan"), "docstatus": 1},
+=======
+		filters={"production_plan": filters.get("production_plan")},
+>>>>>>> version-15
 		fields=["name", "produced_qty", "production_plan", "production_item", "sales_order"],
 	):
 		order_details.setdefault((row.name, row.production_item), row)

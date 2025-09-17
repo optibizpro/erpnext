@@ -239,7 +239,11 @@
  "grid_page_length": 50,
  "is_submittable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-29 11:53:45.908169",
+=======
+ "modified": "2025-06-18 17:24:57.044666",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Bank Transaction",

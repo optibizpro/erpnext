@@ -39,11 +39,15 @@
   "company",
   "column_break_2cmm",
   "work_order",
+<<<<<<< HEAD
   "source_document_section",
   "reference_doctype",
   "posting_date",
   "column_break_ctcx",
   "reference_name"
+=======
+  "purchase_document_no"
+>>>>>>> version-15
  ],
  "fields": [
   {
@@ -267,6 +271,16 @@
    "fieldtype": "Column Break"
   },
   {
+<<<<<<< HEAD
+=======
+   "fieldname": "purchase_document_no",
+   "fieldtype": "Data",
+   "label": "Creation Document No",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+>>>>>>> version-15
    "fieldname": "customer",
    "fieldtype": "Link",
    "label": "Customer",
@@ -274,6 +288,7 @@
    "options": "Customer",
    "print_hide": 1,
    "read_only": 1
+<<<<<<< HEAD
   },
   {
    "fieldname": "source_document_section",
@@ -307,12 +322,18 @@
    "label": "Posting Date",
    "no_copy": 1,
    "read_only": 1
+=======
+>>>>>>> version-15
   }
  ],
  "icon": "fa fa-barcode",
  "idx": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-05 17:17:11.328682",
+=======
+ "modified": "2025-07-15 13:40:21.938700",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Serial No",

@@ -1016,7 +1016,12 @@ class TestWorkOrder(IntegrationTestCase):
 			bom.submit()
 
 		wo_order = make_wo_order_test_record(
-			item=item, company=company, planned_start_date=now(), qty=20, skip_transfer=1
+			item=item,
+			company=company,
+			planned_start_date=now(),
+			qty=20,
+			skip_transfer=1,
+			from_wip_warehouse=1,
 		)
 		job_card = frappe.db.get_value("Job Card", {"work_order": wo_order.name}, "name")
 		update_job_card(job_card)
@@ -1028,7 +1033,12 @@ class TestWorkOrder(IntegrationTestCase):
 
 		# Partial Job Card 1 with qty 10
 		wo_order = make_wo_order_test_record(
-			item=item, company=company, planned_start_date=add_days(now(), 60), qty=20, skip_transfer=1
+			item=item,
+			company=company,
+			planned_start_date=add_days(now(), 60),
+			qty=20,
+			skip_transfer=1,
+			from_wip_warehouse=1,
 		)
 		job_card = frappe.db.get_value("Job Card", {"work_order": wo_order.name}, "name")
 		update_job_card(job_card, 10, 1)
@@ -1263,9 +1273,13 @@ class TestWorkOrder(IntegrationTestCase):
 		except frappe.MandatoryError:
 			self.fail("Batch generation causing failing in Work Order")
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
 		"Manufacturing Settings", {"make_serial_no_batch_from_work_order": 1}
 	)
+=======
+	@change_settings("Manufacturing Settings", {"make_serial_no_batch_from_work_order": 1})
+>>>>>>> version-15
 	def test_auto_serial_no_batch_creation(self):
 		from erpnext.manufacturing.doctype.bom.test_bom import create_nested_bom
 
@@ -2060,6 +2074,10 @@ class TestWorkOrder(IntegrationTestCase):
 			bom_no=bom_doc.name,
 			qty=1,
 			skip_transfer=1,
+<<<<<<< HEAD
+=======
+			from_wip_warehouse=1,
+>>>>>>> version-15
 			source_warehouse="_Test Warehouse - _TC",
 		)
 
@@ -2131,7 +2149,11 @@ class TestWorkOrder(IntegrationTestCase):
 
 		frappe.db.set_single_value("Manufacturing Settings", "set_op_cost_and_scrap_from_sub_assemblies", 0)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings(
+=======
+	@change_settings(
+>>>>>>> version-15
 		"Manufacturing Settings", {"material_consumption": 1, "get_rm_cost_from_consumption_entry": 1}
 	)
 	def test_get_rm_cost_from_consumption_entry(self):
@@ -2697,6 +2719,7 @@ class TestWorkOrder(IntegrationTestCase):
 			status = frappe.db.get_value("Serial No", row, "status")
 			self.assertEqual(status, "Consumed")
 
+<<<<<<< HEAD
 	def test_stock_reservation_for_serialized_raw_material(self):
 		from erpnext.stock.doctype.stock_entry.stock_entry_utils import (
 			make_stock_entry as make_stock_entry_test_record,
@@ -2878,6 +2901,8 @@ class TestWorkOrder(IntegrationTestCase):
 			batch_no = get_batch_from_bundle(row.serial_and_batch_bundle)
 			self.assertEqual(batch_no, itemwise_batches[row.item_code])
 
+=======
+>>>>>>> version-15
 	def test_work_order_valuation_auto_pick(self):
 		fg_item = "Test FG Item For Non Transfer Item Batch"
 		rm_item = "Test RM Item For Non Transfer Item Batch"
@@ -3005,6 +3030,7 @@ class TestWorkOrder(IntegrationTestCase):
 			wo.operations[3].planned_start_time, add_to_date(wo.operations[1].planned_end_time, minutes=10)
 		)
 
+<<<<<<< HEAD
 	def test_allow_additional_material_transfer(self):
 		from erpnext.stock.doctype.stock_entry.test_stock_entry import (
 			make_stock_entry as make_stock_entry_test_record,
@@ -3035,6 +3061,8 @@ class TestWorkOrder(IntegrationTestCase):
 		self.assertEqual(wo_order.material_transferred_for_manufacturing, 3)
 		frappe.db.set_single_value("Manufacturing Settings", "transfer_extra_materials_percentage", 0)
 
+=======
+>>>>>>> version-15
 
 def make_stock_in_entries_and_get_batches(rm_item, source_warehouse, wip_warehouse):
 	from erpnext.stock.doctype.stock_entry.test_stock_entry import (

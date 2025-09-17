@@ -36,6 +36,7 @@ class Budget(Document):
 		action_if_accumulated_monthly_budget_exceeded: DF.Literal["", "Stop", "Warn", "Ignore"]
 		action_if_accumulated_monthly_budget_exceeded_on_mr: DF.Literal["", "Stop", "Warn", "Ignore"]
 		action_if_accumulated_monthly_budget_exceeded_on_po: DF.Literal["", "Stop", "Warn", "Ignore"]
+<<<<<<< HEAD
 		action_if_accumulated_monthly_exceeded_on_cumulative_expense: DF.Literal["", "Stop", "Warn", "Ignore"]
 		action_if_annual_budget_exceeded: DF.Literal["", "Stop", "Warn", "Ignore"]
 		action_if_annual_budget_exceeded_on_mr: DF.Literal["", "Stop", "Warn", "Ignore"]
@@ -44,6 +45,13 @@ class Budget(Document):
 		amended_from: DF.Link | None
 		applicable_on_booking_actual_expenses: DF.Check
 		applicable_on_cumulative_expense: DF.Check
+=======
+		action_if_annual_budget_exceeded: DF.Literal["", "Stop", "Warn", "Ignore"]
+		action_if_annual_budget_exceeded_on_mr: DF.Literal["", "Stop", "Warn", "Ignore"]
+		action_if_annual_budget_exceeded_on_po: DF.Literal["", "Stop", "Warn", "Ignore"]
+		amended_from: DF.Link | None
+		applicable_on_booking_actual_expenses: DF.Check
+>>>>>>> version-15
 		applicable_on_material_request: DF.Check
 		applicable_on_purchase_order: DF.Check
 		budget_against: DF.Literal["", "Cost Center", "Project"]
@@ -142,7 +150,11 @@ class Budget(Document):
 
 def validate_expense_against_budget(args, expense_amount=0):
 	args = frappe._dict(args)
+<<<<<<< HEAD
 	if not frappe.db.count("Budget", cache=True):
+=======
+	if not frappe.get_all("Budget", limit=1):
+>>>>>>> version-15
 		return
 
 	if not args.fiscal_year:
@@ -153,7 +165,11 @@ def validate_expense_against_budget(args, expense_amount=0):
 			"Company", args.get("company"), "exception_budget_approver_role"
 		)
 
+<<<<<<< HEAD
 	if not frappe.db.get_value("Budget", {"fiscal_year": args.fiscal_year, "company": args.company}):
+=======
+	if not frappe.get_cached_value("Budget", {"fiscal_year": args.fiscal_year, "company": args.company}):  # nosec
+>>>>>>> version-15
 		return
 
 	if not args.account:
@@ -304,7 +320,11 @@ def compare_expense_with_budget(args, budget_amount, action_for, action, budget_
 
 
 def get_expense_breakup(args, currency, budget_against):
+<<<<<<< HEAD
 	msg = "<hr> {{ _('Total Expenses booked through') }} - <ul>"
+=======
+	msg = "<hr>Total Expenses booked through - <ul>"
+>>>>>>> version-15
 
 	common_filters = frappe._dict(
 		{
@@ -318,7 +338,11 @@ def get_expense_breakup(args, currency, budget_against):
 		"<li>"
 		+ frappe.utils.get_link_to_report(
 			"General Ledger",
+<<<<<<< HEAD
 			label=_("Actual Expenses"),
+=======
+			label="Actual Expenses",
+>>>>>>> version-15
 			filters=common_filters.copy().update(
 				{
 					"from_date": frappe.get_cached_value("Fiscal Year", args.fiscal_year, "year_start_date"),
@@ -336,7 +360,11 @@ def get_expense_breakup(args, currency, budget_against):
 		"<li>"
 		+ frappe.utils.get_link_to_report(
 			"Material Request",
+<<<<<<< HEAD
 			label=_("Material Requests"),
+=======
+			label="Material Requests",
+>>>>>>> version-15
 			report_type="Report Builder",
 			doctype="Material Request",
 			filters=common_filters.copy().update(
@@ -359,7 +387,11 @@ def get_expense_breakup(args, currency, budget_against):
 		"<li>"
 		+ frappe.utils.get_link_to_report(
 			"Purchase Order",
+<<<<<<< HEAD
 			label=_("Unbilled Orders"),
+=======
+			label="Unbilled Orders",
+>>>>>>> version-15
 			report_type="Report Builder",
 			doctype="Purchase Order",
 			filters=common_filters.copy().update(

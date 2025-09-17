@@ -68,7 +68,12 @@ class TestAssetCapitalization(IntegrationTestCase):
 
 		# Create and submit Asset Captitalization
 		asset_capitalization = create_asset_capitalization(
+<<<<<<< HEAD
 			target_asset=wip_composite_asset.name,
+=======
+			capitalization_method="Create a new composite asset",
+			target_item_code="Macbook Pro",
+>>>>>>> version-15
 			target_asset_location="Test Location",
 			stock_qty=stock_qty,
 			stock_rate=stock_rate,
@@ -163,7 +168,12 @@ class TestAssetCapitalization(IntegrationTestCase):
 
 		# Create and submit Asset Captitalization
 		asset_capitalization = create_asset_capitalization(
+<<<<<<< HEAD
 			target_asset=wip_composite_asset.name,
+=======
+			capitalization_method="Create a new composite asset",
+			target_item_code="Macbook Pro",
+>>>>>>> version-15
 			target_asset_location="Test Location",
 			stock_qty=stock_qty,
 			stock_rate=stock_rate,
@@ -252,6 +262,10 @@ class TestAssetCapitalization(IntegrationTestCase):
 
 		# Create and submit Asset Captitalization
 		asset_capitalization = create_asset_capitalization(
+<<<<<<< HEAD
+=======
+			capitalization_method="Choose a WIP composite asset",
+>>>>>>> version-15
 			target_asset=wip_composite_asset.name,
 			target_asset_location="Test Location",
 			stock_qty=stock_qty,
@@ -262,6 +276,10 @@ class TestAssetCapitalization(IntegrationTestCase):
 		)
 
 		# Test Asset Capitalization values
+<<<<<<< HEAD
+=======
+		self.assertEqual(asset_capitalization.capitalization_method, "Choose a WIP composite asset")
+>>>>>>> version-15
 		self.assertEqual(asset_capitalization.target_qty, 1)
 
 		self.assertEqual(asset_capitalization.stock_items[0].valuation_rate, stock_rate)
@@ -320,6 +338,10 @@ class TestAssetCapitalization(IntegrationTestCase):
 
 		# Create and submit Asset Captitalization
 		asset_capitalization = create_asset_capitalization(
+<<<<<<< HEAD
+=======
+			capitalization_method="Choose a WIP composite asset",
+>>>>>>> version-15
 			target_asset=wip_composite_asset.name,
 			target_asset_location="Test Location",
 			service_qty=service_qty,
@@ -415,6 +437,10 @@ def create_asset_capitalization(**args):
 	asset_capitalization = frappe.new_doc("Asset Capitalization")
 	asset_capitalization.update(
 		{
+<<<<<<< HEAD
+=======
+			"capitalization_method": args.capitalization_method or None,
+>>>>>>> version-15
 			"company": company,
 			"posting_date": args.posting_date or now.strftime("%Y-%m-%d"),
 			"posting_time": args.posting_time or now.strftime("%H:%M:%S.%f"),

@@ -14,7 +14,11 @@ from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
 from erpnext.selling.doctype.sales_order.test_sales_order import make_sales_order
 
 
+<<<<<<< HEAD
 class TestUnreconcilePayment(AccountsTestMixin, IntegrationTestCase):
+=======
+class TestUnreconcilePayment(AccountsTestMixin, FrappeTestCase):
+>>>>>>> version-15
 	def setUp(self):
 		self.create_company()
 		self.create_customer()

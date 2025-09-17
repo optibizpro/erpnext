@@ -13,11 +13,19 @@ from erpnext.stock.doctype.purchase_receipt.test_purchase_receipt import make_pu
 class TestAssetMaintenance(IntegrationTestCase):
 	def setUp(self):
 		set_depreciation_settings_in_company()
+<<<<<<< HEAD
 		self.pr = make_purchase_receipt(
 			item_code="Photocopier", qty=1, rate=100000.0, location="Test Location"
 		)
 		self.asset_name = frappe.db.get_value("Asset", {"purchase_receipt": self.pr.name}, "name")
 		self.asset_doc = frappe.get_doc("Asset", self.asset_name)
+=======
+		create_asset_data()
+		create_maintenance_team()
+
+	def test_create_asset_maintenance(self):
+		pr = make_purchase_receipt(item_code="Photocopier", qty=1, rate=100000.0, location="Test Location")
+>>>>>>> version-15
 
 	def test_create_asset_maintenance_with_log(self):
 		month_end_date = get_last_day(nowdate())
@@ -71,8 +79,43 @@ class TestAssetMaintenance(IntegrationTestCase):
 		asset_maintenance_log_doc.save()
 		next_due_date = calculate_next_due_date(asset_maintenance_log_doc.completion_date, "Monthly")
 
+<<<<<<< HEAD
 		asset_maintenance.reload()
 		self.assertEqual(asset_maintenance.asset_maintenance_tasks[0].next_due_date, next_due_date)
+=======
+def create_maintenance_team():
+	user_list = ["marcus@abc.com", "thalia@abc.com", "mathias@abc.com"]
+	if not frappe.db.exists("Role", "Technician"):
+		frappe.get_doc({"doctype": "Role", "role_name": "Technician"}).insert()
+	for user in user_list:
+		if not frappe.db.get_value("User", user):
+			frappe.get_doc(
+				{
+					"doctype": "User",
+					"email": user,
+					"first_name": user,
+					"new_password": "password",
+					"roles": [{"doctype": "Has Role", "role": "Technician"}],
+				}
+			).insert()
+
+	if not frappe.db.exists("Asset Maintenance Team", "Team Awesome"):
+		frappe.get_doc(
+			{
+				"doctype": "Asset Maintenance Team",
+				"maintenance_manager": "marcus@abc.com",
+				"maintenance_team_name": "Team Awesome",
+				"company": "_Test Company",
+				"maintenance_team_members": get_maintenance_team(user_list),
+			}
+		).insert()
+
+
+def get_maintenance_team(user_list):
+	return [
+		{"team_member": user, "full_name": user, "maintenance_role": "Technician"} for user in user_list[1:]
+	]
+>>>>>>> version-15
 
 
 def get_maintenance_tasks():

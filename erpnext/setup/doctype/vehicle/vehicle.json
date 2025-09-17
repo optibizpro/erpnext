@@ -1,4 +1,10 @@
 {
+<<<<<<< HEAD
+=======
+ "allow_copy": 0,
+ "allow_guest_to_view": 0,
+ "allow_import": 0,
+>>>>>>> version-15
  "actions": [],
  "allow_rename": 1,
  "autoname": "field:license_plate",
@@ -203,8 +209,23 @@
    "options": "Company"
   }
  ],
+<<<<<<< HEAD
  "links": [],
  "modified": "2025-01-24 06:22:33.129805",
+=======
+ "has_web_view": 0,
+ "hide_heading": 0,
+ "hide_toolbar": 0,
+ "idx": 0,
+ "image_view": 0,
+ "in_create": 0,
+ "is_submittable": 0,
+ "issingle": 0,
+ "istable": 0,
+ "max_attachments": 0,
+ "links": [],
+ "modified": "2024-05-31 06:38:15.399283",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Vehicle",

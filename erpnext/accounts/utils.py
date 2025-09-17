@@ -12,7 +12,11 @@ from frappe import _, qb, throw
 from frappe.desk.reportview import build_match_conditions
 from frappe.model.meta import get_field_precision
 from frappe.query_builder import AliasedQuery, Case, Criterion, Table
+<<<<<<< HEAD
 from frappe.query_builder.functions import Count, Max, Round, Sum
+=======
+from frappe.query_builder.functions import Count, Max, Sum
+>>>>>>> version-15
 from frappe.query_builder.utils import DocType
 from frappe.utils import (
 	add_days,
@@ -67,6 +71,7 @@ def get_fiscal_year(
 	boolean=None,
 	raise_on_missing=True,
 ):
+<<<<<<< HEAD
 	if isinstance(raise_on_missing, str):
 		raise_on_missing = loads(raise_on_missing)
 
@@ -75,6 +80,10 @@ def get_fiscal_year(
 		boolean = loads(boolean)
 	if boolean is not None:
 		raise_on_missing = not boolean
+=======
+	if isinstance(boolean, str):
+		boolean = loads(boolean)
+>>>>>>> version-15
 
 	fiscal_years = get_fiscal_years(
 		date, fiscal_year, label, verbose, company, as_dict=as_dict, raise_on_missing=raise_on_missing
@@ -157,7 +166,48 @@ def _get_fiscal_years(company=None):
 		fiscal_years = query.run(as_dict=True)
 
 		frappe.cache().hset("fiscal_years", company, fiscal_years)
+<<<<<<< HEAD
 	return fiscal_years
+=======
+
+	if not transaction_date and not fiscal_year:
+		return fiscal_years
+
+	if transaction_date:
+		transaction_date = getdate(transaction_date)
+
+	for fy in fiscal_years:
+		matched = False
+		if fiscal_year and fy.name == fiscal_year:
+			matched = True
+
+		if (
+			transaction_date
+			and getdate(fy.year_start_date) <= transaction_date
+			and getdate(fy.year_end_date) >= transaction_date
+		):
+			matched = True
+
+		if matched:
+			if as_dict:
+				return (fy,)
+			else:
+				return ((fy.name, fy.year_start_date, fy.year_end_date),)
+
+	error_msg = _("""{0} {1} is not in any active Fiscal Year""").format(
+		_(label), formatdate(transaction_date)
+	)
+	if company:
+		error_msg = _("""{0} for {1}""").format(error_msg, frappe.bold(company))
+
+	if boolean:
+		return False
+
+	if verbose == 1:
+		frappe.msgprint(error_msg)
+
+	raise FiscalYearError(error_msg)
+>>>>>>> version-15
 
 
 @frappe.whitelist()
@@ -757,11 +807,18 @@ def update_reference_in_payment_entry(
 			reference_exchange_details=reference_exchange_details,
 		)
 	payment_entry.set_amounts()
+<<<<<<< HEAD
 
 	payment_entry.make_exchange_gain_loss_journal(
 		frappe._dict({"difference_posting_date": d.difference_posting_date}), dimensions_dict
 	)
 
+=======
+	payment_entry.make_exchange_gain_loss_journal(
+		frappe._dict({"difference_posting_date": d.difference_posting_date}), dimensions_dict
+	)
+
+>>>>>>> version-15
 	# Ledgers will be reposted by Reconciliation tool
 	payment_entry.flags.ignore_reposting_on_reconciliation = True
 	if not do_not_save:
@@ -874,7 +931,11 @@ def cancel_common_party_journal(self):
 	if self.doctype not in ["Sales Invoice", "Purchase Invoice"]:
 		return
 
+<<<<<<< HEAD
 	if not frappe.get_single_value("Accounts Settings", "enable_common_party_accounting"):
+=======
+	if not frappe.db.get_single_value("Accounts Settings", "enable_common_party_accounting"):
+>>>>>>> version-15
 		return
 
 	party_link = self.get_common_party_link()
@@ -1148,6 +1209,7 @@ def get_currency_precision():
 	return precision
 
 
+<<<<<<< HEAD
 def get_fraction_units(currency: str) -> int:
 	"""Returns the number of fraction units for a currency."""
 	fraction_units = frappe.db.get_value("Currency", currency, "fraction_units")
@@ -1171,6 +1233,8 @@ def get_zero_cutoff(currency: str) -> float:
 	return 0.5 / (fraction_units or 1)
 
 
+=======
+>>>>>>> version-15
 def get_held_invoices(party_type, party):
 	"""
 	Returns a list of names Purchase Invoices for the given party that are on hold
@@ -1293,7 +1357,7 @@ def get_children(doctype, parent, company, is_root=False, include_disabled=False
 		include_disabled = loads(include_disabled)
 	from erpnext.accounts.report.financial_statements import sort_accounts
 
-	parent_fieldname = "parent_" + doctype.lower().replace(" ", "_")
+	parent_fieldname = "parent_" + frappe.scrub(doctype)
 	fields = ["name as value", "is_group as expandable"]
 	filters = [["docstatus", "<", 2]]
 	if frappe.db.has_column(doctype, "disabled") and not include_disabled:
@@ -1971,9 +2035,12 @@ def update_voucher_outstanding(voucher_type, voucher_no, account, party_type, pa
 		ref_doc.set_total_advance_paid()
 		return
 
+<<<<<<< HEAD
 	if not (voucher_type in OUTSTANDING_DOCTYPES and party_type and party):
 		return
 
+=======
+>>>>>>> version-15
 	ple = frappe.qb.DocType("Payment Ledger Entry")
 	vouchers = [frappe._dict({"voucher_type": voucher_type, "voucher_no": voucher_no})]
 	common_filter = []
@@ -1987,6 +2054,7 @@ def update_voucher_outstanding(voucher_type, voucher_no, account, party_type, pa
 
 	# on cancellation outstanding can be an empty list
 	voucher_outstanding = ple_query.get_voucher_outstandings(vouchers, common_filter=common_filter)
+<<<<<<< HEAD
 	if not voucher_outstanding:
 		return
 
@@ -2009,6 +2077,33 @@ def update_voucher_outstanding(voucher_type, voucher_no, account, party_type, pa
 	update_linked_dunnings(ref_doc, previous_outstanding_amount)
 	ref_doc.set_status(update=True)
 	ref_doc.notify_update()
+=======
+	if (
+		voucher_type in ["Sales Invoice", "Purchase Invoice", "Fees"]
+		and party_type
+		and party
+		and voucher_outstanding
+	):
+		outstanding = voucher_outstanding[0]
+		ref_doc = frappe.get_doc(voucher_type, voucher_no)
+		previous_outstanding_amount = ref_doc.outstanding_amount
+		outstanding_amount = flt(
+			outstanding["outstanding_in_account_currency"], ref_doc.precision("outstanding_amount")
+		)
+
+		# Didn't use db_set for optimisation purpose
+		ref_doc.outstanding_amount = outstanding_amount
+		frappe.db.set_value(
+			voucher_type,
+			voucher_no,
+			"outstanding_amount",
+			outstanding_amount,
+		)
+
+		update_linked_dunnings(ref_doc, previous_outstanding_amount)
+		ref_doc.set_status(update=True)
+		ref_doc.notify_update()
+>>>>>>> version-15
 
 
 def delink_original_entry(pl_entry, partial_cancel=False):
@@ -2394,17 +2489,26 @@ def get_party_types_from_account_type(account_type):
 	return frappe.db.get_all("Party Type", {"account_type": account_type}, pluck="name")
 
 
+<<<<<<< HEAD
 def get_advance_payment_doctypes(payment_type=None):
+=======
+def get_advance_payment_doctypes():
+>>>>>>> version-15
 	"""
 	Get list of advance payment doctypes based on type.
 	:param type: Optional, can be "receivable" or "payable". If not provided, returns both.
 	"""
+<<<<<<< HEAD
 	if payment_type:
 		return frappe.get_hooks(f"advance_payment_{payment_type}_doctypes") or []
 
 	return (frappe.get_hooks("advance_payment_receivable_doctypes") or []) + (
 		frappe.get_hooks("advance_payment_payable_doctypes") or []
 	)
+=======
+
+	return frappe.get_hooks("advance_payment_doctypes")
+>>>>>>> version-15
 
 
 def run_ledger_health_checks():
@@ -2449,7 +2553,11 @@ def run_ledger_health_checks():
 
 
 def sync_auto_reconcile_config(auto_reconciliation_job_trigger: int = 15):
+<<<<<<< HEAD
 	auto_reconciliation_job_trigger = auto_reconciliation_job_trigger or frappe.get_single_value(
+=======
+	auto_reconciliation_job_trigger = auto_reconciliation_job_trigger or frappe.db.get_single_value(
+>>>>>>> version-15
 		"Accounts Settings", "auto_reconciliation_job_trigger"
 	)
 	method = "erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs"

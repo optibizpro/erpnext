@@ -3,10 +3,16 @@ import inspect
 from typing import TypeVar
 
 import frappe
+<<<<<<< HEAD
 from frappe.model.document import Document
 from frappe.utils.user import is_website_user
 
 __version__ = "16.0.0-dev"
+=======
+from frappe.utils.user import is_website_user
+
+__version__ = "15.79.0"
+>>>>>>> version-15
 
 
 def get_default_company(user=None):
@@ -162,6 +168,7 @@ def check_app_permission():
 		return False
 
 	return True
+<<<<<<< HEAD
 
 
 T = TypeVar("T")
@@ -193,3 +200,5 @@ def normalize_ctx_input(T: type) -> callable:
 		return wrapper
 
 	return decorator
+=======
+>>>>>>> version-15

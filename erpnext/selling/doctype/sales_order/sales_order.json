@@ -1617,6 +1617,7 @@
    "report_hide": 1
   },
   {
+<<<<<<< HEAD
    "fieldname": "advance_payment_status",
    "fieldtype": "Select",
    "hidden": 1,
@@ -1668,6 +1669,8 @@
    "print_hide": 1
   },
   {
+=======
+>>>>>>> version-15
    "fieldname": "company_contact_person",
    "fieldtype": "Link",
    "label": "Company Contact Person",

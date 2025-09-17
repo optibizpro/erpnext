@@ -268,7 +268,11 @@
  "grid_page_length": 50,
  "istable": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-04-28 22:40:30.086415",
+=======
+ "modified": "2025-03-12 16:34:51.326821",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Stock",
  "name": "Stock Reconciliation Item",

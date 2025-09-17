@@ -64,17 +64,28 @@ class ReceivablePayableReport:
 		self.ranges = [num.strip() for num in self.filters.range.split(",") if num.strip().isdigit()]
 		self.range_numbers = [num for num in range(1, len(self.ranges) + 2)]
 		self.ple_fetch_method = (
+<<<<<<< HEAD
 			frappe.get_single_value("Accounts Settings", "receivable_payable_fetch_method")
 			or "Buffered Cursor"
 		)  # Fail Safe
 		self.advance_payment_doctypes = frappe.get_hooks(
 			"advance_payment_receivable_doctypes"
 		) + frappe.get_hooks("advance_payment_payable_doctypes")
+=======
+			frappe.db.get_single_value("Accounts Settings", "receivable_payable_fetch_method")
+			or "Buffered Cursor"
+		)  # Fail Safe
+		self.advance_payment_doctypes = get_advance_payment_doctypes()
+>>>>>>> version-15
 
 	def run(self, args):
 		self.filters.update(args)
 		self.set_defaults()
+<<<<<<< HEAD
 		self.party_naming_by = frappe.db.get_single_value(args.get("naming_by")[0], args.get("naming_by")[1])
+=======
+		self.party_naming_by = frappe.db.get_value(args.get("naming_by")[0], None, args.get("naming_by")[1])
+>>>>>>> version-15
 		self.get_columns()
 		self.get_data()
 		self.get_chart_data()
@@ -930,7 +941,11 @@ class ReceivablePayableReport:
 		)
 
 		if self.filters.get("show_remarks"):
+<<<<<<< HEAD
 			if remarks_length := frappe.get_single_value(
+=======
+			if remarks_length := frappe.db.get_single_value(
+>>>>>>> version-15
 				"Accounts Settings", "receivable_payable_remarks_length"
 			):
 				query = query.select(Substring(ple.remarks, 1, remarks_length).as_("remarks"))

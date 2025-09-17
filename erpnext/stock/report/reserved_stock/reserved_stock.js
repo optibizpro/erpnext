@@ -68,7 +68,11 @@ frappe.query_reports["Reserved Stock"] = {
 			default: "Sales Order",
 			get_query: () => ({
 				filters: {
+<<<<<<< HEAD
 					name: ["in", ["Sales Order", "Work Order", "Production Plan"]],
+=======
+					name: ["in", ["Sales Order"]],
+>>>>>>> version-15
 				},
 			}),
 		},

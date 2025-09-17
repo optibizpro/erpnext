@@ -100,8 +100,11 @@
    "search_index": 1
   },
   {
+<<<<<<< HEAD
    "depends_on": "eval:!doc.finished_good",
    "fetch_from": "work_order.bom_no",
+=======
+>>>>>>> version-15
    "fieldname": "bom_no",
    "fieldtype": "Link",
    "label": "Final BOM",
@@ -296,8 +299,12 @@
    "fieldtype": "Column Break"
   },
   {
+<<<<<<< HEAD
    "depends_on": "eval:!doc.finished_good",
    "fetch_from": "work_order.production_item",
+=======
+   "fetch_from": "bom_no.item",
+>>>>>>> version-15
    "fieldname": "production_item",
    "fieldtype": "Link",
    "label": "Final Product",

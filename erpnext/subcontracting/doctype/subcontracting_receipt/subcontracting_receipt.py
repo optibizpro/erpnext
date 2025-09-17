@@ -4,7 +4,10 @@
 import frappe
 from frappe import _
 from frappe.model.mapper import get_mapped_doc
+<<<<<<< HEAD
 from frappe.query_builder.functions import Sum
+=======
+>>>>>>> version-15
 from frappe.utils import cint, flt, get_link_to_form, getdate, nowdate
 
 import erpnext
@@ -38,13 +41,21 @@ class SubcontractingReceipt(SubcontractingController):
 		)
 
 		additional_costs: DF.Table[LandedCostTaxesandCharges]
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		amended_from: DF.Link | None
 		auto_repeat: DF.Link | None
 		bill_date: DF.Date | None
 		bill_no: DF.Data | None
 		billing_address: DF.Link | None
+<<<<<<< HEAD
 		billing_address_display: DF.TextEditor | None
+=======
+		billing_address_display: DF.SmallText | None
+>>>>>>> version-15
 		company: DF.Link
 		contact_display: DF.SmallText | None
 		contact_email: DF.SmallText | None
@@ -74,7 +85,11 @@ class SubcontractingReceipt(SubcontractingController):
 		set_posting_time: DF.Check
 		set_warehouse: DF.Link | None
 		shipping_address: DF.Link | None
+<<<<<<< HEAD
 		shipping_address_display: DF.TextEditor | None
+=======
+		shipping_address_display: DF.SmallText | None
+>>>>>>> version-15
 		status: DF.Literal["", "Draft", "Completed", "Return", "Return Issued", "Cancelled", "Closed"]
 		supplied_items: DF.Table[SubcontractingReceiptSuppliedItem]
 		supplier: DF.Link
@@ -163,7 +178,10 @@ class SubcontractingReceipt(SubcontractingController):
 		self.repost_future_sle_and_gle()
 		self.update_status()
 		self.auto_create_purchase_receipt()
+<<<<<<< HEAD
 		self.update_job_card()
+=======
+>>>>>>> version-15
 
 	def on_update(self):
 		for table_field in ["items", "supplied_items"]:
@@ -187,7 +205,10 @@ class SubcontractingReceipt(SubcontractingController):
 		self.repost_future_sle_and_gle()
 		self.update_status()
 		self.delete_auto_created_batches()
+<<<<<<< HEAD
 		self.update_job_card()
+=======
+>>>>>>> version-15
 
 	@frappe.whitelist()
 	def reset_raw_materials(self):
@@ -198,6 +219,7 @@ class SubcontractingReceipt(SubcontractingController):
 		for item in self.items:
 			if item.subcontracting_order:
 				check_on_hold_or_closed_status("Subcontracting Order", item.subcontracting_order)
+<<<<<<< HEAD
 
 	def update_job_card(self):
 		for row in self.get("items"):
@@ -215,6 +237,8 @@ class SubcontractingReceipt(SubcontractingController):
 
 		qty = query.run()[0][0] or 0.0
 		return flt(qty)
+=======
+>>>>>>> version-15
 
 	def validate_items_qty(self):
 		for item in self.items:
@@ -744,6 +768,7 @@ class SubcontractingReceipt(SubcontractingController):
 				+ "\n".join(warehouse_with_no_account)
 			)
 
+<<<<<<< HEAD
 	def make_item_gl_entries_for_lcv(self, gl_entries, warehouse_account):
 		landed_cost_entries = self.get_item_account_wise_lcv_entries()
 
@@ -793,6 +818,8 @@ class SubcontractingReceipt(SubcontractingController):
 							item=item,
 						)
 
+=======
+>>>>>>> version-15
 	def auto_create_purchase_receipt(self):
 		if frappe.db.get_single_value("Buying Settings", "auto_create_purchase_receipt"):
 			make_purchase_receipt(self, save=True, notify=True)

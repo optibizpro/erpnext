@@ -350,7 +350,12 @@
   {
    "fieldname": "posting_datetime",
    "fieldtype": "Datetime",
+<<<<<<< HEAD
    "label": "Posting Datetime"
+=======
+   "label": "Posting Datetime",
+   "search_index": 1
+>>>>>>> version-15
   }
  ],
  "grid_page_length": 50,

@@ -6,8 +6,11 @@ from collections import defaultdict
 import frappe
 from frappe import _, bold
 from frappe.model.meta import get_field_precision
+<<<<<<< HEAD
 from frappe.query_builder import DocType
 from frappe.query_builder.functions import Abs
+=======
+>>>>>>> version-15
 from frappe.utils import cint, flt, format_datetime, get_datetime
 
 import erpnext
@@ -401,8 +404,11 @@ def make_return_doc(doctype: str, source_name: str, target_doc=None, return_agai
 		if doc.get("is_return"):
 			if doc.doctype == "Sales Invoice" or doc.doctype == "POS Invoice":
 				doc.consolidated_invoice = ""
+<<<<<<< HEAD
 				if doc.doctype == "Sales Invoice":
 					doc.pos_closing_entry = ""
+=======
+>>>>>>> version-15
 				# no copy enabled for party_account_currency
 				doc.party_account_currency = source.party_account_currency
 				doc.set("payments", [])
@@ -1106,6 +1112,7 @@ def get_available_serial_nos(serial_nos, warehouse):
 def get_payment_data(invoice):
 	payment = frappe.db.get_all("Sales Invoice Payment", {"parent": invoice}, ["mode_of_payment", "amount"])
 	return payment
+<<<<<<< HEAD
 
 
 @frappe.whitelist()
@@ -1155,3 +1162,5 @@ def get_sales_invoice_item_from_consolidated_invoice(return_against_pos_invoice,
 		return result[0].name if result else None
 	except Exception:
 		return None
+=======
+>>>>>>> version-15

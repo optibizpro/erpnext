@@ -26,13 +26,20 @@
   "auto_add_item_to_cart",
   "validate_stock_on_save",
   "print_receipt_on_order_complete",
+<<<<<<< HEAD
   "action_on_new_invoice",
+=======
+>>>>>>> version-15
   "column_break_16",
   "update_stock",
   "ignore_pricing_rule",
   "allow_rate_change",
   "allow_discount_change",
+<<<<<<< HEAD
   "set_grand_total_to_default_mop",
+=======
+  "disable_grand_total_to_default_mop",
+>>>>>>> version-15
   "allow_partial_payment",
   "section_break_23",
   "item_groups",
@@ -378,6 +385,7 @@
    "label": "Disable Rounded Total"
   },
   {
+<<<<<<< HEAD
    "fieldname": "utm_campaign",
    "fieldtype": "Link",
    "label": "Campaign",
@@ -399,12 +407,23 @@
    "print_hide": 1
   },
   {
+=======
+>>>>>>> version-15
    "default": "0",
    "fieldname": "print_receipt_on_order_complete",
    "fieldtype": "Check",
    "label": "Print Receipt on Order Complete"
   },
   {
+<<<<<<< HEAD
+=======
+   "default": "0",
+   "fieldname": "disable_grand_total_to_default_mop",
+   "fieldtype": "Check",
+   "label": "Disable auto setting Grand Total to default Payment Mode"
+  },
+  {
+>>>>>>> version-15
    "fieldname": "project",
    "fieldtype": "Link",
    "label": "Project",
@@ -413,6 +432,7 @@
    "options": "Project"
   },
   {
+<<<<<<< HEAD
    "default": "1",
    "fieldname": "set_grand_total_to_default_mop",
    "fieldtype": "Check",
@@ -426,6 +446,8 @@
    "options": "Always Ask\nSave Changes and Load New Invoice\nDiscard Changes and Load New Invoice"
   },
   {
+=======
+>>>>>>> version-15
    "default": "0",
    "fieldname": "allow_partial_payment",
    "fieldtype": "Check",
@@ -458,7 +480,11 @@
    "link_fieldname": "pos_profile"
   }
  ],
+<<<<<<< HEAD
  "modified": "2025-06-24 11:19:19.834905",
+=======
+ "modified": "2025-04-14 15:58:20.497426",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "POS Profile",

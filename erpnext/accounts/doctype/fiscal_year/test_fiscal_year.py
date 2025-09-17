@@ -38,6 +38,7 @@ def test_record_generator():
 	]
 
 	start = 2012
+<<<<<<< HEAD
 	this_year = now_datetime().year
 	end = now_datetime().year + 25
 	# The current year fails to load with the following error:
@@ -53,6 +54,10 @@ def test_record_generator():
 			}
 		)
 	for year in range(this_year + 1, end):
+=======
+	end = now_datetime().year + 25
+	for year in range(start, end):
+>>>>>>> version-15
 		test_records.append(
 			{
 				"doctype": "Fiscal Year",

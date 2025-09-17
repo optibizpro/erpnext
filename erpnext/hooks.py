@@ -20,6 +20,19 @@ add_to_apps_screen = [
 	}
 ]
 
+<<<<<<< HEAD
+=======
+add_to_apps_screen = [
+	{
+		"name": "erpnext",
+		"logo": "/assets/erpnext/images/erpnext-logo-blue.png",
+		"title": "ERPNext",
+		"route": "/app/home",
+		"has_permission": "erpnext.check_app_permission",
+	}
+]
+
+>>>>>>> version-15
 develop_version = "15.x.x-develop"
 
 app_include_js = "erpnext.bundle.js"
@@ -50,6 +63,13 @@ doctype_list_js = {
 		"edi/doctype/code_list/code_list_import.js",
 	],
 }
+<<<<<<< HEAD
+=======
+
+override_doctype_class = {"Address": "erpnext.accounts.custom.address.ERPNextAddress"}
+
+override_whitelisted_methods = {"frappe.www.contact.send_message": "erpnext.templates.utils.send_message"}
+>>>>>>> version-15
 
 extend_doctype_class = {"Address": "erpnext.accounts.custom.address.ERPNextAddress"}
 
@@ -63,6 +83,12 @@ setup_wizard_stages = "erpnext.setup.setup_wizard.setup_wizard.get_setup_stages"
 setup_wizard_complete = "erpnext.setup.setup_wizard.setup_wizard.setup_demo"
 setup_wizard_test = "erpnext.setup.setup_wizard.test_setup_wizard.run_setup_wizard_test"
 
+<<<<<<< HEAD
+=======
+before_install = [
+	"erpnext.setup.install.check_frappe_version",
+]
+>>>>>>> version-15
 after_install = "erpnext.setup.install.after_install"
 
 boot_session = "erpnext.startup.boot.boot_session"
@@ -371,6 +397,12 @@ doc_events = {
 		]
 	},
 	"Payment Entry": {
+<<<<<<< HEAD
+=======
+		"on_submit": [
+			"erpnext.regional.create_transaction_log",
+		],
+>>>>>>> version-15
 		"on_trash": "erpnext.regional.check_deletion_permission",
 	},
 	"Address": {
@@ -408,6 +440,12 @@ scheduler_events = {
 	"cron": {
 		"0/15 * * * *": [
 			"erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs",
+<<<<<<< HEAD
+=======
+		],
+		"0/30 * * * *": [
+			"erpnext.utilities.doctype.video.video.update_youtube_data",
+>>>>>>> version-15
 		],
 		"0/30 * * * *": [],
 		# Hourly but offset by 30 minutes
@@ -420,6 +458,7 @@ scheduler_events = {
 	"hourly": [
 		"erpnext.projects.doctype.project.project.hourly_reminder",
 	],
+<<<<<<< HEAD
 	"hourly_long": [],
 	"hourly_maintenance": [
 		"erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries",
@@ -428,6 +467,11 @@ scheduler_events = {
 		"erpnext.projects.doctype.project.project.project_status_update_reminder",
 		"erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization",
 		"erpnext.utilities.doctype.video.video.update_youtube_data",
+=======
+	"hourly_long": [
+		"erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries",
+		"erpnext.utilities.bulk_transaction.retry",
+>>>>>>> version-15
 	],
 	"daily": [],
 	"daily_long": [],
@@ -455,7 +499,15 @@ scheduler_events = {
 		"erpnext.accounts.utils.auto_create_exchange_rate_revaluation_daily",
 		"erpnext.accounts.utils.run_ledger_health_checks",
 		"erpnext.assets.doctype.asset_maintenance_log.asset_maintenance_log.update_asset_maintenance_log_status",
+<<<<<<< HEAD
 		"erpnext.stock.reorder_item.reorder_item",
+=======
+	],
+	"weekly": [
+		"erpnext.accounts.utils.auto_create_exchange_rate_revaluation_weekly",
+	],
+	"daily_long": [
+>>>>>>> version-15
 		"erpnext.accounts.doctype.process_subscription.process_subscription.create_subscription_process",
 		"erpnext.setup.doctype.email_digest.email_digest.send",
 		"erpnext.manufacturing.doctype.bom_update_tool.bom_update_tool.auto_update_latest_price_in_all_boms",

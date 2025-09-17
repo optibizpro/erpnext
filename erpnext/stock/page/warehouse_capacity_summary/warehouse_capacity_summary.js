@@ -1,7 +1,11 @@
 frappe.pages["warehouse-capacity-summary"].on_page_load = function (wrapper) {
 	var page = frappe.ui.make_app_page({
 		parent: wrapper,
+<<<<<<< HEAD
 		title: __("Warehouse Capacity Summary"),
+=======
+		title: "Warehouse Capacity Summary",
+>>>>>>> version-15
 		single_column: true,
 	});
 	page.set_secondary_action("Refresh", () => page.capacity_dashboard.refresh(), "refresh");

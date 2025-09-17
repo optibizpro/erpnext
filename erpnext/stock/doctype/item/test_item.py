@@ -924,6 +924,7 @@ class TestItem(IntegrationTestCase):
 
 		self.assertRaises(frappe.ValidationError, item_doc.save)
 
+<<<<<<< HEAD
 	def test_variant_uom_mismatch_throws_error(self):
 		frappe.db.set_single_value("Item Variant Settings", "allow_different_uom", 0)
 
@@ -963,6 +964,8 @@ class TestItem(IntegrationTestCase):
 			msg="Different Variant UOM should not be allowed when `allow_different_uom` is disabled.",
 		)
 
+=======
+>>>>>>> version-15
 
 def set_item_variant_settings(fields):
 	doc = frappe.get_doc("Item Variant Settings")

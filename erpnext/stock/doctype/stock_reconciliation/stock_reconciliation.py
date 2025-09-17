@@ -1019,6 +1019,11 @@ class StockReconciliation(StockController):
 			self._cancel()
 
 	def recalculate_current_qty(self, voucher_detail_no, sle_creation, add_new_sle=False):
+<<<<<<< HEAD
+=======
+		from erpnext.stock.stock_ledger import get_valuation_rate
+
+>>>>>>> version-15
 		for row in self.items:
 			if voucher_detail_no != row.name:
 				continue

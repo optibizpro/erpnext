@@ -2,12 +2,20 @@
 # See license.txt
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase
+>>>>>>> version-15
 
 from .quality_procedure import add_node
 
 
+<<<<<<< HEAD
 class TestQualityProcedure(IntegrationTestCase):
+=======
+class TestQualityProcedure(FrappeTestCase):
+>>>>>>> version-15
 	def test_add_node(self):
 		procedure = create_procedure(
 			{

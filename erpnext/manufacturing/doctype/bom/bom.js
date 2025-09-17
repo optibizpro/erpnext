@@ -19,20 +19,29 @@ frappe.ui.form.on("BOM", {
 			};
 		});
 
+<<<<<<< HEAD
 		frm.set_query("bom_no", "operations", function (doc, cdt, cdn) {
 			let row = locals[cdt][cdn];
+=======
+		frm.set_query("source_warehouse", "items", function () {
+>>>>>>> version-15
 			return {
 				query: "erpnext.controllers.queries.bom",
 				filters: {
+<<<<<<< HEAD
 					currency: frm.doc.currency,
 					company: frm.doc.company,
 					item: row.finished_good,
 					is_active: 1,
 					docstatus: 1,
+=======
+					company: frm.doc.company,
+>>>>>>> version-15
 				},
 			};
 		});
 
+<<<<<<< HEAD
 		frm.set_query("source_warehouse", "items", function () {
 			return {
 				filters: {
@@ -41,6 +50,8 @@ frappe.ui.form.on("BOM", {
 			};
 		});
 
+=======
+>>>>>>> version-15
 		frm.set_query("item", function () {
 			return {
 				query: "erpnext.manufacturing.doctype.bom.bom.item_query",
@@ -89,6 +100,7 @@ frappe.ui.form.on("BOM", {
 		}
 	},
 
+<<<<<<< HEAD
 	track_semi_finished_goods(frm) {
 		frm.trigger("toggle_fields_for_semi_finished_goods");
 	},
@@ -112,6 +124,12 @@ frappe.ui.form.on("BOM", {
 		frm.trigger("toggle_fields_for_semi_finished_goods");
 	},
 
+=======
+	with_operations: function (frm) {
+		frm.set_df_property("fg_based_operating_cost", "hidden", frm.doc.with_operations ? 1 : 0);
+	},
+
+>>>>>>> version-15
 	fg_based_operating_cost: function (frm) {
 		frm.set_df_property("with_operations", "hidden", frm.doc.fg_based_operating_cost ? 1 : 0);
 	},
@@ -152,6 +170,7 @@ frappe.ui.form.on("BOM", {
 		});
 
 		if (!frm.is_new() && frm.doc.docstatus < 2) {
+<<<<<<< HEAD
 			frm.add_custom_button(
 				__("Update Cost"),
 				function () {
@@ -181,6 +200,24 @@ frappe.ui.form.on("BOM", {
 				},
 				__("Actions")
 			);
+=======
+			frm.add_custom_button(__("Update Cost"), function () {
+				frm.events.update_cost(frm, true);
+			});
+			frm.add_custom_button(__("Browse BOM"), function () {
+				frappe.route_options = {
+					bom: frm.doc.name,
+				};
+				frappe.set_route("Tree", "BOM");
+			});
+		}
+
+		if (!frm.is_new() && !frm.doc.docstatus == 0) {
+			frm.add_custom_button(__("New Version"), function () {
+				let new_bom = frappe.model.copy_doc(frm.doc);
+				frappe.set_route("Form", "BOM", new_bom.name);
+			});
+>>>>>>> version-15
 		}
 
 		if (frm.doc.docstatus == 1) {
@@ -263,7 +300,11 @@ frappe.ui.form.on("BOM", {
 						qty: data.qty || 0.0,
 						project: frm.doc.project,
 						variant_items: variant_items,
+<<<<<<< HEAD
 						use_multi_level_bom: frm.doc?.track_semi_finished_goods ? 0 : use_multi_level_bom,
+=======
+						use_multi_level_bom: use_multi_level_bom,
+>>>>>>> version-15
 					},
 					freeze: true,
 					callback(r) {
@@ -350,6 +391,16 @@ frappe.ui.form.on("BOM", {
 
 					cur_dialog.refresh();
 				},
+<<<<<<< HEAD
+=======
+			});
+
+			fields.push({
+				fieldtype: "Check",
+				label: __("Use Multi-Level BOM"),
+				fieldname: "use_multi_level_bom",
+				default: frm.doc?.__onload.use_multi_level_bom,
+>>>>>>> version-15
 			});
 
 			if (!frm.doc.track_semi_finished_goods) {
@@ -529,6 +580,7 @@ frappe.ui.form.on("BOM", {
 
 		frm.set_value("process_loss_qty", qty);
 	},
+<<<<<<< HEAD
 });
 
 frappe.ui.form.on("BOM Operation", {
@@ -558,6 +610,8 @@ frappe.ui.form.on("BOM Operation", {
 			});
 		}
 	},
+=======
+>>>>>>> version-15
 });
 
 erpnext.bom.BomController = class BomController extends erpnext.TransactionController {

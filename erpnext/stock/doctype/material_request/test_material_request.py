@@ -22,9 +22,15 @@ from erpnext.stock.doctype.material_request.material_request import (
 from erpnext.stock.doctype.warehouse.test_warehouse import create_warehouse
 
 
+<<<<<<< HEAD
 class TestMaterialRequest(IntegrationTestCase):
 	def test_material_request_qty(self):
 		mr = frappe.copy_doc(self.globalTestRecords["Material Request"][0])
+=======
+class TestMaterialRequest(FrappeTestCase):
+	def test_material_request_qty(self):
+		mr = frappe.copy_doc(test_records[0])
+>>>>>>> version-15
 		mr.items[0].qty = 0
 		with self.assertRaises(InvalidQtyError):
 			mr.insert()
@@ -125,7 +131,11 @@ class TestMaterialRequest(IntegrationTestCase):
 	def test_partial_make_stock_entry(self):
 		from erpnext.stock.doctype.stock_entry.stock_entry_utils import make_stock_entry as _make_stock_entry
 
+<<<<<<< HEAD
 		mr = frappe.copy_doc(self.globalTestRecords["Material Request"][0]).insert()
+=======
+		mr = frappe.copy_doc(test_records[0]).insert()
+>>>>>>> version-15
 
 		source_wh = create_warehouse(
 			warehouse_name="_Test Source Warehouse",

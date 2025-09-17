@@ -3,7 +3,11 @@
 import unittest
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.test_runner import make_test_records
+>>>>>>> version-15
 from frappe.utils import nowdate
 
 from erpnext.accounts.doctype.account.account import (

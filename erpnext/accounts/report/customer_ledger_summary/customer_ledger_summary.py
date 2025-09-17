@@ -350,6 +350,7 @@ class PartyLedgerSummaryReport:
 			)
 		)
 
+<<<<<<< HEAD
 		if self.filters.get("ignore_cr_dr_notes"):
 			system_generated_cr_dr_journals = frappe.db.get_all(
 				"Journal Entry",
@@ -374,6 +375,10 @@ class PartyLedgerSummaryReport:
 
 		query = self.prepare_conditions(query)
 
+=======
+		query = self.prepare_conditions(query)
+
+>>>>>>> version-15
 		self.gl_entries = query.run(as_dict=True)
 
 	def prepare_conditions(self, query):

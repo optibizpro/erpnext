@@ -52,10 +52,13 @@ status_map = {
 		[
 			"To Deliver",
 			"eval:self.per_delivered < 100 and self.per_billed >= 100 and self.docstatus == 1 and not self.skip_delivery_note",
+<<<<<<< HEAD
 		],
 		[
 			"To Pay",
 			"eval:self.advance_payment_status == 'Requested' and self.docstatus == 1",
+=======
+>>>>>>> version-15
 		],
 		[
 			"Completed",
@@ -346,7 +349,13 @@ class StatusUpdater(Document):
 		role_allowed_to_over_deliver_receive = frappe.get_single_value(
 			"Stock Settings", "role_allowed_to_over_deliver_receive"
 		)
+<<<<<<< HEAD
 		role_allowed_to_over_bill = frappe.get_single_value("Accounts Settings", "role_allowed_to_over_bill")
+=======
+		role_allowed_to_over_bill = frappe.db.get_single_value(
+			"Accounts Settings", "role_allowed_to_over_bill"
+		)
+>>>>>>> version-15
 		role = role_allowed_to_over_deliver_receive if qty_or_amount == "qty" else role_allowed_to_over_bill
 
 		overflow_percent = (
@@ -552,17 +561,38 @@ class StatusUpdater(Document):
 		update_data = {}
 
 		if args.get("target_parent_field"):
+<<<<<<< HEAD
 			update_data[args.get("target_parent_field")] = self._calculate_target_parent_percentage(
 				args["name"],
 				args["target_parent_dt"],
 				args["target_dt"],
 				args["target_ref_field"],
 				args["target_field"],
+=======
+			frappe.db.sql(
+				"""update `tab{target_parent_dt}`
+				set {target_parent_field} = round(
+					ifnull((select
+						ifnull(sum(case when abs({target_ref_field}) > abs({target_field}) then abs({target_field}) else abs({target_ref_field}) end), 0)
+						/ sum(abs({target_ref_field})) * 100
+					from `tab{target_dt}` where parent='{name}' and parenttype='{target_parent_dt}' having sum(abs({target_ref_field})) > 0), 0), 6)
+					{update_modified}
+				where name='{name}'""".format(**args)
+>>>>>>> version-15
 			)
 			# update field
 			if args.get("status_field"):
+<<<<<<< HEAD
 				update_data[args.get("status_field")] = self._determine_status(
 					update_data[args.get("target_parent_field")], args["keyword"]
+=======
+				frappe.db.sql(
+					"""update `tab{target_parent_dt}`
+					set {status_field} = (case when {target_parent_field}<0.001 then 'Not {keyword}'
+					else case when {target_parent_field}>=99.999999 then 'Fully {keyword}'
+					else 'Partly {keyword}' end end)
+					where name='{name}'""".format(**args)
+>>>>>>> version-15
 				)
 
 		if update_data:

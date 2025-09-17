@@ -6,7 +6,11 @@
 from erpnext.accounts.doctype.sales_invoice_item.sales_invoice_item import SalesInvoiceItem
 
 
+<<<<<<< HEAD
 class POSInvoiceItem(SalesInvoiceItem):
+=======
+class POSInvoiceItem(Document):
+>>>>>>> version-15
 	# begin: auto-generated types
 	# This code is auto-generated. Do not modify anything in this block.
 

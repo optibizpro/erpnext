@@ -209,7 +209,10 @@
    "label": "Disabled"
   }
  ],
+<<<<<<< HEAD
  "grid_page_length": 50,
+=======
+>>>>>>> version-15
  "links": [
   {
    "group": "Transactions",
@@ -252,7 +255,11 @@
    "link_fieldname": "default_bank_account"
   }
  ],
+<<<<<<< HEAD
  "modified": "2025-08-29 12:32:01.081687",
+=======
+ "modified": "2024-10-30 09:41:14.113414",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Accounts",
  "name": "Bank Account",

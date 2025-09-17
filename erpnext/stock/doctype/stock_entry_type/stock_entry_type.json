@@ -88,7 +88,12 @@
  "quick_entry": 1,
  "sort_field": "creation",
  "sort_order": "ASC",
+<<<<<<< HEAD
  "states": [],
  "track_changes": 1,
  "translated_doctype": 1
 }
+=======
+ "track_changes": 1
+}
+>>>>>>> version-15

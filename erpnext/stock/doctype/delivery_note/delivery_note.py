@@ -37,7 +37,11 @@ class DeliveryNote(SellingController):
 		from erpnext.stock.doctype.packed_item.packed_item import PackedItem
 
 		additional_discount_percentage: DF.Float
+<<<<<<< HEAD
 		address_display: DF.TextEditor | None
+=======
+		address_display: DF.SmallText | None
+>>>>>>> version-15
 		amended_from: DF.Link | None
 		amount_eligible_for_commission: DF.Currency
 		apply_discount_on: DF.Literal["", "Grand Total", "Net Total"]
@@ -50,10 +54,18 @@ class DeliveryNote(SellingController):
 		base_rounding_adjustment: DF.Currency
 		base_total: DF.Currency
 		base_total_taxes_and_charges: DF.Currency
+<<<<<<< HEAD
 		commission_rate: DF.Float
 		company: DF.Link
 		company_address: DF.Link | None
 		company_address_display: DF.TextEditor | None
+=======
+		campaign: DF.Link | None
+		commission_rate: DF.Float
+		company: DF.Link
+		company_address: DF.Link | None
+		company_address_display: DF.SmallText | None
+>>>>>>> version-15
 		company_contact_person: DF.Link | None
 		contact_display: DF.SmallText | None
 		contact_email: DF.Data | None
@@ -66,10 +78,16 @@ class DeliveryNote(SellingController):
 		customer_address: DF.Link | None
 		customer_group: DF.Link | None
 		customer_name: DF.Data | None
+<<<<<<< HEAD
 		delivery_trip: DF.Link | None
 		disable_rounded_total: DF.Check
 		discount_amount: DF.Currency
 		dispatch_address: DF.TextEditor | None
+=======
+		disable_rounded_total: DF.Check
+		discount_amount: DF.Currency
+		dispatch_address: DF.SmallText | None
+>>>>>>> version-15
 		dispatch_address_name: DF.Link | None
 		driver: DF.Link | None
 		driver_name: DF.Data | None
@@ -86,7 +104,11 @@ class DeliveryNote(SellingController):
 		is_return: DF.Check
 		issue_credit_note: DF.Check
 		items: DF.Table[DeliveryNoteItem]
+<<<<<<< HEAD
 		language: DF.Link | None
+=======
+		language: DF.Data | None
+>>>>>>> version-15
 		letter_head: DF.Link | None
 		lr_date: DF.Date | None
 		lr_no: DF.Data | None
@@ -119,9 +141,16 @@ class DeliveryNote(SellingController):
 		set_posting_time: DF.Check
 		set_target_warehouse: DF.Link | None
 		set_warehouse: DF.Link | None
+<<<<<<< HEAD
 		shipping_address: DF.TextEditor | None
 		shipping_address_name: DF.Link | None
 		shipping_rule: DF.Link | None
+=======
+		shipping_address: DF.SmallText | None
+		shipping_address_name: DF.Link | None
+		shipping_rule: DF.Link | None
+		source: DF.Link | None
+>>>>>>> version-15
 		status: DF.Literal["", "Draft", "To Bill", "Completed", "Return Issued", "Cancelled", "Closed"]
 		tax_category: DF.Link | None
 		tax_id: DF.Data | None
@@ -130,6 +159,10 @@ class DeliveryNote(SellingController):
 		tc_name: DF.Link | None
 		terms: DF.TextEditor | None
 		territory: DF.Link | None
+<<<<<<< HEAD
+=======
+		title: DF.Data | None
+>>>>>>> version-15
 		total: DF.Currency
 		total_commission: DF.Currency
 		total_net_weight: DF.Float
@@ -137,10 +170,13 @@ class DeliveryNote(SellingController):
 		total_taxes_and_charges: DF.Currency
 		transporter: DF.Link | None
 		transporter_name: DF.Data | None
+<<<<<<< HEAD
 		utm_campaign: DF.Link | None
 		utm_content: DF.Data | None
 		utm_medium: DF.Link | None
 		utm_source: DF.Link | None
+=======
+>>>>>>> version-15
 		vehicle_no: DF.Data | None
 	# end: auto-generated types
 
@@ -811,6 +847,7 @@ def get_returned_qty_map(delivery_note):
 	returned_qty_map = frappe._dict(
 		frappe.db.sql(
 			"""select dn_item.dn_detail, sum(abs(dn_item.qty)) as qty
+<<<<<<< HEAD
 		from `tabDelivery Note Item` dn_item, `tabDelivery Note` dn
 		where dn.name = dn_item.parent
 			and dn.docstatus = 1
@@ -819,6 +856,16 @@ def get_returned_qty_map(delivery_note):
 			and dn_item.qty <= 0
 			group by dn_item.item_code
 	""",
+=======
+			from `tabDelivery Note Item` dn_item, `tabDelivery Note` dn
+			where dn.name = dn_item.parent
+				and dn.docstatus = 1
+				and dn.is_return = 1
+				and dn.return_against = %s
+				and dn_item.qty <= 0
+				group by dn_item.item_code
+		""",
+>>>>>>> version-15
 			delivery_note,
 		)
 	)
@@ -956,8 +1003,24 @@ def make_sales_invoice(source_name, target_doc=None, args=None):
 
 @frappe.whitelist()
 def make_delivery_trip(source_name, target_doc=None, kwargs=None):
+<<<<<<< HEAD
 	if not target_doc:
 		target_doc = frappe.new_doc("Delivery Trip")
+=======
+	def update_stop_details(source_doc, target_doc, source_parent):
+		target_doc.customer = source_parent.customer
+		target_doc.address = source_parent.shipping_address_name
+		target_doc.customer_address = source_parent.shipping_address
+		target_doc.contact = source_parent.contact_person
+		target_doc.customer_contact = source_parent.contact_display
+		target_doc.grand_total = source_parent.grand_total
+
+		# Append unique Delivery Notes in Delivery Trip
+		delivery_notes.append(target_doc.delivery_note)
+
+	delivery_notes = []
+
+>>>>>>> version-15
 	doclist = get_mapped_doc(
 		"Delivery Note",
 		source_name,

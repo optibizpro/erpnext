@@ -3,10 +3,16 @@
 import unittest
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
 
 
 class TestStockEntryType(IntegrationTestCase):
+=======
+
+
+class TestStockEntryType(unittest.TestCase):
+>>>>>>> version-15
 	def test_stock_entry_type_non_standard(self):
 		stock_entry_type = "Test Manufacturing"
 

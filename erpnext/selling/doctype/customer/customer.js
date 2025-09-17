@@ -3,6 +3,7 @@
 
 frappe.ui.form.on("Customer", {
 	setup: function (frm) {
+<<<<<<< HEAD
 		frm.custom_make_buttons = {
 			Opportunity: "Opportunity",
 			Quotation: "Quotation",
@@ -10,10 +11,13 @@ frappe.ui.form.on("Customer", {
 			"Pricing Rule": "Pricing Rule",
 			"Payment Entry": "Payment Entry",
 		};
+=======
+>>>>>>> version-15
 		frm.make_methods = {
 			Quotation: () =>
 				frappe.model.open_mapped_doc({
 					method: "erpnext.selling.doctype.customer.customer.make_quotation",
+<<<<<<< HEAD
 					frm: frm,
 				}),
 			"Sales Order": () =>
@@ -21,10 +25,14 @@ frappe.ui.form.on("Customer", {
 					var so = frappe.model.get_new_doc("Sales Order");
 					so.customer = frm.doc.name; // Set the current customer as the SO customer
 					frappe.set_route("Form", "Sales Order", so.name);
+=======
+					frm: cur_frm,
+>>>>>>> version-15
 				}),
 			Opportunity: () =>
 				frappe.model.open_mapped_doc({
 					method: "erpnext.selling.doctype.customer.customer.make_opportunity",
+<<<<<<< HEAD
 					frm: frm,
 				}),
 			"Payment Entry": () =>
@@ -33,6 +41,10 @@ frappe.ui.form.on("Customer", {
 					frm: frm,
 				}),
 			"Pricing Rule": () => frm.trigger("make_pricing_rule"),
+=======
+					frm: cur_frm,
+				}),
+>>>>>>> version-15
 			"Bank Account": () => erpnext.utils.make_bank_account(frm.doc.doctype, frm.doc.name),
 		};
 
@@ -178,9 +190,19 @@ frappe.ui.form.on("Customer", {
 				__("View")
 			);
 
+<<<<<<< HEAD
 			for (const doctype in frm.make_methods) {
 				frm.add_custom_button(__(doctype), frm.make_methods[doctype], __("Create"));
 			}
+=======
+			frm.add_custom_button(
+				__("Pricing Rule"),
+				function () {
+					erpnext.utils.make_pricing_rule(frm.doc.doctype, frm.doc.name);
+				},
+				__("Create")
+			);
+>>>>>>> version-15
 
 			frm.add_custom_button(
 				__("Get Customer Group Details"),
@@ -267,6 +289,7 @@ frappe.ui.form.on("Customer", {
 		});
 		dialog.show();
 	},
+<<<<<<< HEAD
 	make_pricing_rule: function (frm) {
 		frappe.new_doc("Pricing Rule", {
 			applicable_for: "Customer",
@@ -274,4 +297,6 @@ frappe.ui.form.on("Customer", {
 			selling: 1,
 		});
 	},
+=======
+>>>>>>> version-15
 });

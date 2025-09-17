@@ -16,7 +16,11 @@ from erpnext.accounts.doctype.payment_entry.payment_entry import (
 )
 from erpnext.accounts.doctype.subscription_plan.subscription_plan import get_plan_rate
 from erpnext.accounts.party import get_party_account, get_party_bank_account
+<<<<<<< HEAD
 from erpnext.accounts.utils import get_account_currency, get_advance_payment_doctypes, get_currency_precision
+=======
+from erpnext.accounts.utils import get_account_currency, get_currency_precision
+>>>>>>> version-15
 from erpnext.utilities import payment_app_import_guard
 
 ALLOWED_DOCTYPES_FOR_PAYMENT_REQUEST = [
@@ -59,7 +63,10 @@ class PaymentRequest(Document):
 		cost_center: DF.Link | None
 		currency: DF.Link | None
 		email_to: DF.Data | None
+<<<<<<< HEAD
 		failed_reason: DF.Data | None
+=======
+>>>>>>> version-15
 		grand_total: DF.Currency
 		iban: DF.ReadOnly | None
 		is_a_subscription: DF.Check
@@ -80,7 +87,10 @@ class PaymentRequest(Document):
 		payment_order: DF.Link | None
 		payment_request_type: DF.Literal["Outward", "Inward"]
 		payment_url: DF.Data | None
+<<<<<<< HEAD
 		phone_number: DF.Data | None
+=======
+>>>>>>> version-15
 		print_format: DF.Literal[None]
 		project: DF.Link | None
 		reference_doctype: DF.Link | None
@@ -169,6 +179,7 @@ class PaymentRequest(Document):
 				)
 
 	def before_submit(self):
+<<<<<<< HEAD
 		if (
 			self.currency != self.party_account_currency
 			and self.party_account_currency == get_company_currency(self.company)
@@ -186,6 +197,43 @@ class PaymentRequest(Document):
 				self.grand_total / grand_total * base_grand_total,
 				self.precision("outstanding_amount"),
 			)
+=======
+		if (
+			self.currency != self.party_account_currency
+			and self.party_account_currency == get_company_currency(self.company)
+		):
+			# set outstanding amount in party account currency
+			invoice = frappe.get_value(
+				self.reference_doctype,
+				self.reference_name,
+				["rounded_total", "grand_total", "base_rounded_total", "base_grand_total"],
+				as_dict=1,
+			)
+			grand_total = invoice.get("rounded_total") or invoice.get("grand_total")
+			base_grand_total = invoice.get("base_rounded_total") or invoice.get("base_grand_total")
+			self.outstanding_amount = flt(
+				self.grand_total / grand_total * base_grand_total,
+				self.precision("outstanding_amount"),
+			)
+
+		else:
+			self.outstanding_amount = self.grand_total
+
+	def on_submit(self):
+		if self.payment_request_type == "Outward":
+			self.db_set("status", "Initiated")
+			return
+		elif self.payment_request_type == "Inward":
+			self.db_set("status", "Requested")
+
+		send_mail = self.payment_gateway_validation() if self.payment_gateway else None
+		ref_doc = frappe.get_doc(self.reference_doctype, self.reference_name)
+
+		if (
+			hasattr(ref_doc, "order_type") and ref_doc.order_type == "Shopping Cart"
+		) or self.flags.mute_email:
+			send_mail = False
+>>>>>>> version-15
 
 		else:
 			self.outstanding_amount = self.grand_total
@@ -248,7 +296,13 @@ class PaymentRequest(Document):
 		self.update_reference_advance_payment_status()
 
 	def make_invoice(self):
+<<<<<<< HEAD
 		from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
+=======
+		ref_doc = frappe.get_doc(self.reference_doctype, self.reference_name)
+		if hasattr(ref_doc, "order_type") and ref_doc.order_type == "Shopping Cart":
+			from erpnext.selling.doctype.sales_order.sales_order import make_sales_invoice
+>>>>>>> version-15
 
 		si = make_sales_invoice(self.reference_name, ignore_permissions=True)
 		si.allocate_advances_automatically = True
@@ -463,11 +517,14 @@ class PaymentRequest(Document):
 
 			return create_stripe_subscription(gateway_controller, data)
 
+<<<<<<< HEAD
 	def update_reference_advance_payment_status(self):
 		if self.reference_doctype in get_advance_payment_doctypes():
 			ref_doc = frappe.get_doc(self.reference_doctype, self.reference_name)
 			ref_doc.set_advance_payment_status()
 
+=======
+>>>>>>> version-15
 	def _allocate_payment_request_to_pe_references(self, references):
 		"""
 		Allocate the Payment Request to the Payment Entry references based on\n
@@ -533,6 +590,12 @@ def make_payment_request(**args):
 	if args.dt not in ALLOWED_DOCTYPES_FOR_PAYMENT_REQUEST:
 		frappe.throw(_("Payment Requests cannot be created against: {0}").format(frappe.bold(args.dt)))
 
+<<<<<<< HEAD
+=======
+	if args.dt not in ALLOWED_DOCTYPES_FOR_PAYMENT_REQUEST:
+		frappe.throw(_("Payment Requests cannot be created against: {0}").format(frappe.bold(args.dt)))
+
+>>>>>>> version-15
 	ref_doc = args.ref_doc or frappe.get_doc(args.dt, args.dn)
 	if not args.get("company"):
 		args.company = ref_doc.company
@@ -541,12 +604,23 @@ def make_payment_request(**args):
 	grand_total = get_amount(ref_doc, gateway_account.get("payment_account"))
 	if not grand_total:
 		frappe.throw(_("Payment Entry is already created"))
+<<<<<<< HEAD
 
 	if args.loyalty_points and ref_doc.doctype == "Sales Order":
 		from erpnext.accounts.doctype.loyalty_program.loyalty_program import validate_loyalty_points
 
 		loyalty_amount = validate_loyalty_points(ref_doc, int(args.loyalty_points))  # sets fields on ref_doc
 		ref_doc.db_update()
+=======
+	if args.loyalty_points and args.dt == "Sales Order":
+		from erpnext.accounts.doctype.loyalty_program.loyalty_program import validate_loyalty_points
+
+		loyalty_amount = validate_loyalty_points(ref_doc, int(args.loyalty_points))
+		frappe.db.set_value(
+			"Sales Order", args.dn, "loyalty_points", int(args.loyalty_points), update_modified=False
+		)
+		frappe.db.set_value("Sales Order", args.dn, "loyalty_amount", loyalty_amount, update_modified=False)
+>>>>>>> version-15
 		grand_total = grand_total - loyalty_amount
 
 	# fetches existing payment request `grand_total` amount
@@ -615,13 +689,19 @@ def make_payment_request(**args):
 				"email_to": args.recipient_id or ref_doc.owner,
 				"subject": _("Payment Request for {0}").format(args.dn),
 				"message": gateway_account.get("message") or get_dummy_message(ref_doc),
+<<<<<<< HEAD
 				"reference_doctype": ref_doc.doctype,
 				"reference_name": ref_doc.name,
+=======
+				"reference_doctype": args.dt,
+				"reference_name": args.dn,
+>>>>>>> version-15
 				"company": ref_doc.get("company"),
 				"party_type": party_type,
 				"party": args.get("party") or ref_doc.get("customer"),
 				"bank_account": bank_account,
 				"party_name": args.get("party_name") or ref_doc.get("customer_name"),
+<<<<<<< HEAD
 				"make_sales_invoice": (
 					args.make_sales_invoice  # new standard
 					or args.order_type == "Shopping Cart"  # compat for webshop app
@@ -631,6 +711,8 @@ def make_payment_request(**args):
 					or args.order_type == "Shopping Cart"  # compat for webshop app
 					or gateway_account.get("payment_channel", "Email") != "Email"
 				),
+=======
+>>>>>>> version-15
 				"phone_number": args.get("phone_number") if args.get("phone_number") else None,
 			}
 		)
@@ -646,6 +728,12 @@ def make_payment_request(**args):
 		for dimension in get_accounting_dimensions():
 			pr.update({dimension: ref_doc.get(dimension)})
 
+<<<<<<< HEAD
+=======
+		if args.order_type == "Shopping Cart" or args.mute_email:
+			pr.flags.mute_email = True
+
+>>>>>>> version-15
 		if frappe.db.get_single_value("Accounts Settings", "create_pr_in_draft_status", cache=True):
 			pr.insert(ignore_permissions=True)
 		if args.submit_doc:
@@ -783,7 +871,16 @@ def get_gateway_details(args):  # nosemgrep
 	Return gateway and payment account of default payment gateway
 	"""
 	gateway_account = args.get("payment_gateway_account", {"is_default": 1, "company": args.company})
+<<<<<<< HEAD
 	return get_payment_gateway_account(gateway_account)
+=======
+	if gateway_account:
+		return get_payment_gateway_account(gateway_account)
+
+	gateway_account = get_payment_gateway_account({"is_default": 1})
+
+	return gateway_account
+>>>>>>> version-15
 
 
 def get_payment_gateway_account(filter):

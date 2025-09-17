@@ -3,10 +3,17 @@
 
 
 import frappe
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
 
 
 class TestTransactionDeletionRecord(IntegrationTestCase):
+=======
+from frappe.tests.utils import FrappeTestCase
+
+
+class TestTransactionDeletionRecord(FrappeTestCase):
+>>>>>>> version-15
 	def setUp(self):
 		create_company("Dunder Mifflin Paper Co")
 

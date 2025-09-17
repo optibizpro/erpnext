@@ -31,5 +31,8 @@ frappe.query_reports["Profit and Loss Statement"]["filters"].push({
 	fieldtype: "Check",
 	default: 1,
 });
+<<<<<<< HEAD
 
 frappe.query_reports["Profit and Loss Statement"]["export_hidden_cols"] = true;
+=======
+>>>>>>> version-15

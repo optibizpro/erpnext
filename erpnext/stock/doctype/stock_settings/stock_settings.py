@@ -39,7 +39,10 @@ class StockSettings(Document):
 		auto_indent: DF.Check
 		auto_insert_price_list_rate_if_missing: DF.Check
 		auto_reserve_serial_and_batch: DF.Check
+<<<<<<< HEAD
 		auto_reserve_stock: DF.Check
+=======
+>>>>>>> version-15
 		auto_reserve_stock_for_sales_order_on_purchase: DF.Check
 		clean_description_html: DF.Check
 		default_warehouse: DF.Link | None

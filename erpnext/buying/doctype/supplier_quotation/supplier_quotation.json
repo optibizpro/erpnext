@@ -861,12 +861,21 @@
    "print_hide": 1
   },
   {
+<<<<<<< HEAD
    "fieldname": "column_break_zjaq",
    "fieldtype": "Column Break"
   },
   {
    "fieldname": "shipping_address_display",
    "fieldtype": "Text Editor",
+=======
+    "fieldname": "column_break_zjaq",
+    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "shipping_address_display",
+   "fieldtype": "Small Text",
+>>>>>>> version-15
    "label": "Shipping Address Details",
    "print_hide": 1,
    "read_only": 1
@@ -898,7 +907,11 @@
   },
   {
    "fieldname": "billing_address_display",
+<<<<<<< HEAD
    "fieldtype": "Text Editor",
+=======
+   "fieldtype": "Small Text",
+>>>>>>> version-15
    "label": "Billing Address Details",
    "read_only": 1
   },

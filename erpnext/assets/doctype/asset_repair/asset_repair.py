@@ -29,9 +29,12 @@ class AssetRepair(AccountsController):
 		from erpnext.assets.doctype.asset_repair_consumed_item.asset_repair_consumed_item import (
 			AssetRepairConsumedItem,
 		)
+<<<<<<< HEAD
 		from erpnext.assets.doctype.asset_repair_purchase_invoice.asset_repair_purchase_invoice import (
 			AssetRepairPurchaseInvoice,
 		)
+=======
+>>>>>>> version-15
 
 		actions_performed: DF.LongText | None
 		amended_from: DF.Link | None
@@ -40,17 +43,29 @@ class AssetRepair(AccountsController):
 		capitalize_repair_cost: DF.Check
 		company: DF.Link | None
 		completion_date: DF.Datetime | None
+<<<<<<< HEAD
 		consumed_items_cost: DF.Currency
+=======
+>>>>>>> version-15
 		cost_center: DF.Link | None
 		description: DF.LongText | None
 		downtime: DF.Data | None
 		failure_date: DF.Datetime
 		increase_in_asset_life: DF.Int
+<<<<<<< HEAD
 		invoices: DF.Table[AssetRepairPurchaseInvoice]
 		naming_series: DF.Literal["ACC-ASR-.YYYY.-"]
 		project: DF.Link | None
 		repair_cost: DF.Currency
 		repair_status: DF.Literal["Pending", "Completed", "Cancelled"]
+=======
+		naming_series: DF.Literal["ACC-ASR-.YYYY.-"]
+		project: DF.Link | None
+		purchase_invoice: DF.Link | None
+		repair_cost: DF.Currency
+		repair_status: DF.Literal["Pending", "Completed", "Cancelled"]
+		stock_consumption: DF.Check
+>>>>>>> version-15
 		stock_items: DF.Table[AssetRepairConsumedItem]
 		total_repair_cost: DF.Currency
 	# end: auto-generated types
@@ -59,7 +74,10 @@ class AssetRepair(AccountsController):
 		self.asset_doc = frappe.get_doc("Asset", self.asset)
 		self.validate_asset()
 		self.validate_dates()
+<<<<<<< HEAD
 		self.validate_purchase_invoices()
+=======
+>>>>>>> version-15
 		self.update_status()
 		self.calculate_consumed_items_cost()
 		self.calculate_repair_cost()
@@ -128,6 +146,20 @@ class AssetRepair(AccountsController):
 				)
 			)
 
+	def validate_asset(self):
+		if self.asset_doc.status in ("Sold", "Fully Depreciated", "Scrapped"):
+			frappe.throw(
+				_("Asset {0} is in {1} status and cannot be repaired.").format(
+					get_link_to_form("Asset", self.asset), self.asset_doc.status
+				)
+			)
+
+	def validate_dates(self):
+		if self.completion_date and (getdate(self.failure_date) > getdate(self.completion_date)):
+			frappe.throw(
+				_("Completion Date can not be before Failure Date. Please adjust the dates accordingly.")
+			)
+
 	def update_status(self):
 		if self.repair_status == "Pending" and self.asset_doc.status != "Out of Order":
 			frappe.db.set_value("Asset", self.asset, "status", "Out of Order")
@@ -172,7 +204,51 @@ class AssetRepair(AccountsController):
 				doc = frappe.get_doc("Serial and Batch Bundle", sabb)
 				doc.cancel()
 
+<<<<<<< HEAD
 	def on_cancel(self):
+=======
+			total_repair_cost = self.get_total_value_of_stock_consumed()
+			if self.capitalize_repair_cost:
+				total_repair_cost += self.repair_cost
+			self.asset_doc.total_asset_cost += total_repair_cost
+			self.asset_doc.additional_asset_cost += total_repair_cost
+
+			if self.get("stock_consumption"):
+				self.check_for_stock_items_and_warehouse()
+				self.decrease_stock_quantity()
+			if self.get("capitalize_repair_cost"):
+				self.make_gl_entries()
+				if self.asset_doc.calculate_depreciation and self.increase_in_asset_life:
+					self.modify_depreciation_schedule()
+
+				notes = _(
+					"This schedule was created when Asset {0} was repaired through Asset Repair {1}."
+				).format(
+					get_link_to_form(self.asset_doc.doctype, self.asset_doc.name),
+					get_link_to_form(self.doctype, self.name),
+				)
+				self.asset_doc.flags.ignore_validate_update_after_submit = True
+				make_new_active_asset_depr_schedules_and_cancel_current_ones(
+					self.asset_doc, notes, ignore_booked_entry=True
+				)
+				self.asset_doc.save()
+
+				add_asset_activity(
+					self.asset,
+					_("Asset updated after completion of Asset Repair {0}").format(
+						get_link_to_form("Asset Repair", self.name)
+					),
+				)
+
+	def cancel_sabb(self):
+		for row in self.stock_items:
+			if sabb := row.serial_and_batch_bundle:
+				row.db_set("serial_and_batch_bundle", None)
+				doc = frappe.get_doc("Serial and Batch Bundle", sabb)
+				doc.cancel()
+
+	def before_cancel(self):
+>>>>>>> version-15
 		self.asset_doc = frappe.get_doc("Asset", self.asset)
 		if self.get("capitalize_repair_cost"):
 			self.update_asset_value()
@@ -183,6 +259,45 @@ class AssetRepair(AccountsController):
 			reschedule_depreciation(self.asset_doc, depreciation_note)
 			self.add_asset_activity()
 
+<<<<<<< HEAD
+=======
+		if self.get("stock_consumption") or self.get("capitalize_repair_cost"):
+			self.asset_doc.flags.increase_in_asset_value_due_to_repair = True
+
+			self.decrease_asset_value()
+
+			total_repair_cost = self.get_total_value_of_stock_consumed()
+			if self.capitalize_repair_cost:
+				total_repair_cost += self.repair_cost
+			self.asset_doc.total_asset_cost -= total_repair_cost
+			self.asset_doc.additional_asset_cost -= total_repair_cost
+
+			if self.get("capitalize_repair_cost"):
+				self.ignore_linked_doctypes = ("GL Entry", "Stock Ledger Entry")
+				self.make_gl_entries(cancel=True)
+				if self.asset_doc.calculate_depreciation and self.increase_in_asset_life:
+					self.revert_depreciation_schedule_on_cancellation()
+
+				notes = _(
+					"This schedule was created when Asset {0}'s Asset Repair {1} was cancelled."
+				).format(
+					get_link_to_form(self.asset_doc.doctype, self.asset_doc.name),
+					get_link_to_form(self.doctype, self.name),
+				)
+				self.asset_doc.flags.ignore_validate_update_after_submit = True
+				make_new_active_asset_depr_schedules_and_cancel_current_ones(
+					self.asset_doc, notes, ignore_booked_entry=True
+				)
+				self.asset_doc.save()
+
+				add_asset_activity(
+					self.asset,
+					_("Asset updated after cancellation of Asset Repair {0}").format(
+						get_link_to_form("Asset Repair", self.name)
+					),
+				)
+
+>>>>>>> version-15
 		self.cancel_sabb()
 
 	def after_delete(self):
@@ -192,8 +307,14 @@ class AssetRepair(AccountsController):
 		if self.repair_status == "Pending" and self.docstatus == 1:
 			frappe.throw(_("Please update Repair Status."))
 
+<<<<<<< HEAD
 	def update_asset_value(self):
 		total_repair_cost = self.total_repair_cost if self.docstatus == 1 else -1 * self.total_repair_cost
+=======
+	def check_for_stock_items_and_warehouse(self):
+		if not self.get("stock_items"):
+			frappe.throw(_("Please enter Stock Items consumed during the Repair."), title=_("Missing Items"))
+>>>>>>> version-15
 
 		self.asset_doc.total_asset_cost += flt(total_repair_cost)
 		self.asset_doc.additional_asset_cost += flt(total_repair_cost)
@@ -220,6 +341,7 @@ class AssetRepair(AccountsController):
 				"asset_repair": self.name,
 			}
 		)
+		stock_entry.asset_repair = self.name
 
 		for stock_item in self.get("stock_items"):
 			self.validate_serial_no(stock_item)
@@ -311,6 +433,27 @@ class AssetRepair(AccountsController):
 					"cost_center": self.cost_center,
 					"posting_date": self.completion_date,
 					"against_voucher_type": "Purchase Invoice",
+<<<<<<< HEAD
+=======
+					"against_voucher": self.purchase_invoice,
+					"company": self.company,
+				},
+				item=self,
+			)
+		)
+
+		gl_entries.append(
+			self.get_gl_dict(
+				{
+					"account": pi_expense_account,
+					"credit": self.repair_cost,
+					"credit_in_account_currency": self.repair_cost,
+					"against": fixed_asset_account,
+					"voucher_type": self.doctype,
+					"voucher_no": self.name,
+					"cost_center": self.cost_center,
+					"posting_date": self.completion_date,
+>>>>>>> version-15
 					"company": self.company,
 				},
 				item=self,
@@ -378,10 +521,23 @@ class AssetRepair(AccountsController):
 				)
 				row.db_update()
 
+<<<<<<< HEAD
 	def get_depreciation_note(self):
 		return _("This schedule was created when Asset {0} was repaired through Asset Repair {1}.").format(
 			get_link_to_form(self.asset_doc.doctype, self.asset_doc.name),
 			get_link_to_form(self.doctype, self.name),
+=======
+			self.asset_doc.flags.increase_in_asset_life = False
+			extra_months = self.increase_in_asset_life % row.frequency_of_depreciation
+			if extra_months != 0:
+				self.calculate_last_schedule_date(self.asset_doc, row, extra_months)
+
+	# to help modify depreciation schedule when increase_in_asset_life is not a multiple of frequency_of_depreciation
+	def calculate_last_schedule_date(self, asset, row, extra_months):
+		asset.flags.increase_in_asset_life = True
+		number_of_pending_depreciations = cint(row.total_number_of_depreciations) - cint(
+			asset.opening_number_of_booked_depreciations
+>>>>>>> version-15
 		)
 
 	def add_asset_activity(self, subject=None):
@@ -391,7 +547,58 @@ class AssetRepair(AccountsController):
 				"submission" if self.docstatus == 1 else "cancellation",
 			)
 
+<<<<<<< HEAD
 		add_asset_activity(self.asset, subject)
+=======
+		# the Schedule Date in the final row of the old Depreciation Schedule
+		last_schedule_date = depr_schedule[len(depr_schedule) - 1].schedule_date
+
+		# the Schedule Date in the final row of the new Depreciation Schedule
+		asset.to_date = add_months(last_schedule_date, extra_months)
+
+		# the latest possible date at which the depreciation can occur, without increasing the Total Number of Depreciations
+		# if depreciations happen yearly and the Depreciation Posting Date is 01-01-2020, this could be 01-01-2021, 01-01-2022...
+		schedule_date = add_months(
+			row.depreciation_start_date,
+			number_of_pending_depreciations * cint(row.frequency_of_depreciation),
+		)
+
+		if asset.to_date > schedule_date:
+			row.total_number_of_depreciations += 1
+
+	def revert_depreciation_schedule_on_cancellation(self):
+		for row in self.asset_doc.finance_books:
+			row.total_number_of_depreciations -= self.increase_in_asset_life / row.frequency_of_depreciation
+
+			self.asset_doc.flags.increase_in_asset_life = False
+			extra_months = self.increase_in_asset_life % row.frequency_of_depreciation
+			if extra_months != 0:
+				self.calculate_last_schedule_date_before_modification(self.asset_doc, row, extra_months)
+
+	def calculate_last_schedule_date_before_modification(self, asset, row, extra_months):
+		asset.flags.increase_in_asset_life = True
+		number_of_pending_depreciations = cint(row.total_number_of_depreciations) - cint(
+			asset.opening_number_of_booked_depreciations
+		)
+
+		depr_schedule = get_depr_schedule(asset.name, "Active", row.finance_book)
+
+		# the Schedule Date in the final row of the modified Depreciation Schedule
+		last_schedule_date = depr_schedule[len(depr_schedule) - 1].schedule_date
+
+		# the Schedule Date in the final row of the original Depreciation Schedule
+		asset.to_date = add_months(last_schedule_date, -extra_months)
+
+		# the latest possible date at which the depreciation can occur, without decreasing the Total Number of Depreciations
+		# if depreciations happen yearly and the Depreciation Posting Date is 01-01-2020, this could be 01-01-2021, 01-01-2022...
+		schedule_date = add_months(
+			row.depreciation_start_date,
+			(number_of_pending_depreciations - 1) * cint(row.frequency_of_depreciation),
+		)
+
+		if asset.to_date < schedule_date:
+			row.total_number_of_depreciations -= 1
+>>>>>>> version-15
 
 
 @frappe.whitelist()

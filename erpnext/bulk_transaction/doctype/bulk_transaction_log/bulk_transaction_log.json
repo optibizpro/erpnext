@@ -58,7 +58,11 @@
  "in_create": 1,
  "is_virtual": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-03-27 13:06:43.111628",
+=======
+ "modified": "2023-11-11 04:52:49.347376",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Bulk Transaction",
  "name": "Bulk Transaction Log",

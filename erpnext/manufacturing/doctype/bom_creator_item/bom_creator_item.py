@@ -14,6 +14,10 @@ class BOMCreatorItem(Document):
 	if TYPE_CHECKING:
 		from frappe.types import DF
 
+<<<<<<< HEAD
+=======
+		allow_alternative_item: DF.Check
+>>>>>>> version-15
 		amount: DF.Currency
 		base_amount: DF.Currency
 		base_rate: DF.Currency
@@ -25,17 +29,27 @@ class BOMCreatorItem(Document):
 		fg_reference_id: DF.Data | None
 		instruction: DF.SmallText | None
 		is_expandable: DF.Check
+<<<<<<< HEAD
 		is_subcontracted: DF.Check
 		item_code: DF.Link
 		item_group: DF.Link | None
 		item_name: DF.Data | None
 		operation: DF.Link | None
+=======
+		item_code: DF.Link
+		item_group: DF.Link | None
+		item_name: DF.Data | None
+>>>>>>> version-15
 		parent: DF.Data
 		parent_row_no: DF.Data | None
 		parentfield: DF.Data
 		parenttype: DF.Data
 		qty: DF.Float
 		rate: DF.Currency
+<<<<<<< HEAD
+=======
+		source_warehouse: DF.Link | None
+>>>>>>> version-15
 		sourced_by_supplier: DF.Check
 		stock_qty: DF.Float
 		stock_uom: DF.Link | None

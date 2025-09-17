@@ -3,7 +3,11 @@
 
 
 from frappe.permissions import add_user_permission, remove_user_permission
+<<<<<<< HEAD
 from frappe.tests import IntegrationTestCase
+=======
+from frappe.tests.utils import FrappeTestCase, change_settings
+>>>>>>> version-15
 from frappe.utils import add_days, cstr, flt, get_time, getdate, nowtime, today
 
 from erpnext.accounts.doctype.account.test_account import get_inventory_account
@@ -113,7 +117,11 @@ class TestStockEntry(IntegrationTestCase):
 	def test_barcode_item_stock_entry(self):
 		item_code = make_item("_Test Item Stock Entry For Barcode", barcode="BDD-1234567890")
 
+<<<<<<< HEAD
 		se = make_stock_entry(item_code=item_code.name, target="_Test Warehouse - _TC", qty=1, basic_rate=100)
+=======
+		se = make_stock_entry(item_code=item_code, target="_Test Warehouse - _TC", qty=1, basic_rate=100)
+>>>>>>> version-15
 		self.assertEqual(se.items[0].barcode, "BDD-1234567890")
 
 	def test_auto_material_request_for_variant(self):
@@ -1449,7 +1457,11 @@ class TestStockEntry(IntegrationTestCase):
 		self.assertEqual(se.items[0].item_name, item.item_name)
 		self.assertEqual(se.items[0].stock_uom, item.stock_uom)
 
+<<<<<<< HEAD
 	@IntegrationTestCase.change_settings("Stock Reposting Settings", {"item_based_reposting": 0})
+=======
+	@change_settings("Stock Reposting Settings", {"item_based_reposting": 0})
+>>>>>>> version-15
 	def test_reposting_for_depedent_warehouse(self):
 		from erpnext.stock.doctype.repost_item_valuation.repost_item_valuation import repost_sl_entries
 		from erpnext.stock.doctype.warehouse.test_warehouse import create_warehouse
@@ -2014,6 +2026,7 @@ class TestStockEntry(IntegrationTestCase):
 
 		self.assertEqual(se.items[0].basic_rate, 300)
 
+<<<<<<< HEAD
 	def test_periodic_accounting_entries(self):
 		item_code = "_Test Periodic Accounting Item"
 		make_item(item_code, {"is_stock_item": 1})
@@ -2083,6 +2096,8 @@ class TestStockEntry(IntegrationTestCase):
 		self.assertEqual(jv.accounts[0].account, "Stock In Hand - _TPC")
 		self.assertEqual(jv.accounts[1].account, "Stock Adjustment - _TPC")
 
+=======
+>>>>>>> version-15
 	def test_batch_item_additional_cost_for_material_transfer_entry(self):
 		item_code = "_Test Batch Item Additional Cost MTE"
 		make_item(

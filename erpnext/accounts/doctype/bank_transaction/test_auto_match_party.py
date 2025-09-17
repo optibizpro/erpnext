@@ -9,6 +9,10 @@ from erpnext.accounts.doctype.bank_transaction.test_bank_transaction import crea
 
 IBAN_1 = "DE02000000003716541159"
 IBAN_2 = "DE02500105170137075030"
+<<<<<<< HEAD
+=======
+
+>>>>>>> version-15
 
 
 class TestAutoMatchParty(IntegrationTestCase):

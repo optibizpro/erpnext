@@ -73,6 +73,21 @@ def install(country=None):
 			"parent_item_group": _("All Item Groups"),
 		},
 		# Stock Entry Type
+<<<<<<< HEAD
+=======
+		{
+			"doctype": "Stock Entry Type",
+			"name": "Material Issue",
+			"purpose": "Material Issue",
+			"is_standard": 1,
+		},
+		{
+			"doctype": "Stock Entry Type",
+			"name": "Material Receipt",
+			"purpose": "Material Receipt",
+			"is_standard": 1,
+		},
+>>>>>>> version-15
 		{
 			"doctype": "Stock Entry Type",
 			"name": _("Material Issue"),
@@ -91,6 +106,22 @@ def install(country=None):
 			"purpose": "Material Transfer",
 			"is_standard": 1,
 		},
+<<<<<<< HEAD
+=======
+		{
+			"doctype": "Stock Entry Type",
+			"name": "Manufacture",
+			"purpose": "Manufacture",
+			"is_standard": 1,
+		},
+		{
+			"doctype": "Stock Entry Type",
+			"name": "Repack",
+			"purpose": "Repack",
+			"is_standard": 1,
+		},
+		{"doctype": "Stock Entry Type", "name": "Disassemble", "purpose": "Disassemble", "is_standard": 1},
+>>>>>>> version-15
 		{
 			"doctype": "Stock Entry Type",
 			"name": _("Manufacture"),
@@ -509,7 +540,11 @@ def update_stock_settings():
 	stock_settings.item_naming_by = "Item Code"
 	stock_settings.valuation_method = "FIFO"
 	stock_settings.default_warehouse = frappe.db.get_value("Warehouse", {"warehouse_name": _("Stores")})
+<<<<<<< HEAD
 	stock_settings.stock_uom = "Nos"
+=======
+	stock_settings.stock_uom = _("Nos")
+>>>>>>> version-15
 	stock_settings.auto_indent = 1
 	stock_settings.auto_insert_price_list_rate_if_missing = 1
 	stock_settings.update_price_list_based_on = "Rate"

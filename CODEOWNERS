@@ -20,4 +20,8 @@ erpnext/controllers/            @ruthra-kumar @rohitwaghchaure @mihir-kandoi
 erpnext/patches/                @ruthra-kumar
 
 .github/                        @ruthra-kumar
+<<<<<<< HEAD
 pyproject.toml                  @ruthra-kumar
+=======
+pyproject.toml                  @akhilnarang
+>>>>>>> version-15

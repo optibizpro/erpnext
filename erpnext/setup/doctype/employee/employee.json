@@ -823,7 +823,11 @@
  "image_field": "image",
  "is_tree": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2025-08-29 11:52:12.819878",
+=======
+ "modified": "2025-07-04 08:29:34.347269",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Setup",
  "name": "Employee",
@@ -873,4 +877,8 @@
  "states": [],
  "title_field": "employee_name",
  "track_changes": 1
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> version-15

@@ -106,11 +106,17 @@ def get_opp_by(by_field, from_date, to_date, company):
 
 		summary = {}
 		sales_stages = set()
+<<<<<<< HEAD
 		group_key = lambda o: (o[by_field], o["sales_stage"])  # noqa
 		for (by_field_group, sales_stage), rows in groupby(
 			sorted(cp_opportunities, key=group_key), group_key
 		):
 			summary.setdefault(by_field_group, {})[sales_stage] = sum(r["compound_amount"] for r in rows)
+=======
+		group_key = lambda o: (o["source"], o["sales_stage"])  # noqa
+		for (source, sales_stage), rows in groupby(sorted(cp_opportunities, key=group_key), group_key):
+			summary.setdefault(source, {})[sales_stage] = sum(r["compound_amount"] for r in rows)
+>>>>>>> version-15
 			sales_stages.add(sales_stage)
 
 		pivot_table = []

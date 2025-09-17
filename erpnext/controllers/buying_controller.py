@@ -7,7 +7,11 @@ import json
 import frappe
 from frappe import ValidationError, _, msgprint
 from frappe.contacts.doctype.address.address import render_address
+<<<<<<< HEAD
 from frappe.utils import cint, flt, format_date, get_link_to_form, getdate
+=======
+from frappe.utils import cint, flt, getdate
+>>>>>>> version-15
 from frappe.utils.data import nowtime
 
 import erpnext
@@ -75,11 +79,16 @@ class BuyingController(SubcontractingController):
 		if self.docstatus == 1 and self.doctype in ["Purchase Receipt", "Purchase Invoice"]:
 			self.set_onload(
 				"allow_to_make_qc_after_submission",
+<<<<<<< HEAD
 				frappe.get_single_value(
+=======
+				frappe.db.get_single_value(
+>>>>>>> version-15
 					"Stock Settings", "allow_to_make_quality_inspection_after_purchase_or_delivery"
 				),
 			)
 
+<<<<<<< HEAD
 	def validate_posting_date_with_po(self):
 		po_list = {x.purchase_order for x in self.items if x.purchase_order}
 
@@ -114,6 +123,8 @@ class BuyingController(SubcontractingController):
 
 		frappe.throw(_(msg))
 
+=======
+>>>>>>> version-15
 	def create_package_for_transfer(self) -> None:
 		"""Create serial and batch package for Sourece Warehouse in case of inter transfer."""
 
@@ -275,6 +286,21 @@ class BuyingController(SubcontractingController):
 
 		return [d.item_code for d in self.items if d.is_fixed_asset]
 
+<<<<<<< HEAD
+=======
+	def set_landed_cost_voucher_amount(self):
+		for d in self.get("items"):
+			lc_voucher_data = frappe.db.sql(
+				"""select sum(applicable_charges), cost_center
+				from `tabLanded Cost Item`
+				where docstatus = 1 and purchase_receipt_item = %s and receipt_document = %s""",
+				(d.name, self.name),
+			)
+			d.landed_cost_voucher_amount = lc_voucher_data[0][0] if lc_voucher_data else 0.0
+			if not d.cost_center and lc_voucher_data and lc_voucher_data[0][1]:
+				d.db_set("cost_center", lc_voucher_data[0][1])
+
+>>>>>>> version-15
 	def validate_from_warehouse(self):
 		for item in self.get("items"):
 			if item.get("from_warehouse") and (item.get("from_warehouse") == item.get("warehouse")):
@@ -338,9 +364,12 @@ class BuyingController(SubcontractingController):
 
 		stock_and_asset_items_qty, stock_and_asset_items_amount = 0, 0
 		last_item_idx = 1
+
+		total_rejected_qty = 0
 		for d in self.get("items"):
 			if d.item_code and d.item_code in stock_and_asset_items:
 				stock_and_asset_items_qty += flt(d.qty)
+				total_rejected_qty += flt(d.get("rejected_qty", 0))
 				stock_and_asset_items_amount += flt(d.base_net_amount)
 
 			last_item_idx = d.idx
@@ -348,8 +377,25 @@ class BuyingController(SubcontractingController):
 		tax_accounts, total_valuation_amount, total_actual_tax_amount = self.get_tax_details()
 
 		for i, item in enumerate(self.get("items")):
+<<<<<<< HEAD
 			if item.item_code and (item.qty or item.get("rejected_qty")):
 				item_tax_amount, actual_tax_amount = 0.0, 0.0
+=======
+			if (
+				item.item_code
+				and (item.qty or item.get("rejected_qty"))
+				and item.item_code in stock_and_asset_items
+			):
+				if stock_and_asset_items_qty:
+					item_proportion = (
+						flt(item.base_net_amount) / stock_and_asset_items_amount
+						if stock_and_asset_items_amount
+						else flt(item.qty) / stock_and_asset_items_qty
+					)
+				elif total_rejected_qty:
+					item_proportion = flt(item.get("rejected_qty")) / flt(total_rejected_qty)
+
+>>>>>>> version-15
 				if i == (last_item_idx - 1):
 					item_tax_amount = total_valuation_amount
 					actual_tax_amount = total_actual_tax_amount
@@ -420,6 +466,7 @@ class BuyingController(SubcontractingController):
 
 		update_regional_item_valuation_rate(self)
 
+<<<<<<< HEAD
 	def get_tax_details(self):
 		tax_accounts = []
 		total_valuation_amount = 0.0
@@ -464,6 +511,8 @@ class BuyingController(SubcontractingController):
 
 		return flt(item_proportion * actual_tax_amount, self.precision("item_tax_amount", item))
 
+=======
+>>>>>>> version-15
 	def set_incoming_rate(self):
 		"""
 		Override item rate with incoming rate for internal stock transfer
@@ -500,8 +549,13 @@ class BuyingController(SubcontractingController):
 			d.rate = d.sales_incoming_rate
 			frappe.msgprint(
 				_(
+<<<<<<< HEAD
 					"Row #{idx}: Item rate has been updated as per valuation rate since its an internal stock transfer."
 				).format(idx=d.idx),
+=======
+					"Row {0}: Item rate has been updated as per valuation rate since its an internal stock transfer"
+				).format(d.idx),
+>>>>>>> version-15
 				alert=1,
 			)
 
@@ -875,8 +929,25 @@ class BuyingController(SubcontractingController):
 			self.update_fixed_asset(field, delete_asset=True)
 
 	def validate_budget(self):
+<<<<<<< HEAD
 		if frappe.get_single_value("Accounts Settings", "use_new_budget_controller"):
 			from erpnext.controllers.budget_controller import BudgetValidation
+=======
+		if self.docstatus == 1:
+			for data in self.get("items"):
+				args = data.as_dict()
+				args.update(
+					{
+						"doctype": self.doctype,
+						"company": self.company,
+						"posting_date": (
+							self.schedule_date
+							if self.doctype == "Material Request"
+							else self.transaction_date
+						),
+					}
+				)
+>>>>>>> version-15
 
 			val = BudgetValidation(doc=self)
 			val.validate()
@@ -909,7 +980,10 @@ class BuyingController(SubcontractingController):
 	def auto_make_assets(self, asset_items):
 		items_data = get_asset_item_details(asset_items)
 		messages = []
+<<<<<<< HEAD
 		alert = False
+=======
+>>>>>>> version-15
 		accounting_dimensions = get_dimensions(with_cost_center_and_project=True)
 
 		for d in self.items:
@@ -932,8 +1006,27 @@ class BuyingController(SubcontractingController):
 						if len(created_assets) > 5:
 							# dont show asset form links if more than 5 assets are created
 							messages.append(
+<<<<<<< HEAD
 								_("{count} Assets created for {item_code}").format(
 									count=len(created_assets), item_code=frappe.bold(d.item_code)
+=======
+								_("{} Assets created for {}").format(
+									len(created_assets), frappe.bold(d.item_code)
+								)
+							)
+						else:
+							assets_link = list(
+								map(lambda d: frappe.utils.get_link_to_form("Asset", d), created_assets)
+							)
+							assets_link = frappe.bold(",".join(assets_link))
+
+							is_plural = "s" if len(created_assets) != 1 else ""
+							messages.append(
+								_("Asset{is_plural} {assets_link} created for {item_code}").format(
+									is_plural=is_plural,
+									assets_link=assets_link,
+									item_code=frappe.bold(d.item_code),
+>>>>>>> version-15
 								)
 							)
 						else:
@@ -956,8 +1049,13 @@ class BuyingController(SubcontractingController):
 					else:
 						frappe.throw(
 							_(
+<<<<<<< HEAD
 								"Row {idx}: Asset Naming Series is mandatory for the auto creation of assets for item {item_code}."
 							).format(idx=d.idx, item_code=frappe.bold(d.item_code))
+=======
+								"Row {}: Asset Naming Series is mandatory for the auto creation for item {}"
+							).format(d.idx, frappe.bold(d.item_code))
+>>>>>>> version-15
 						)
 				else:
 					messages.append(

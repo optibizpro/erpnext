@@ -691,7 +691,11 @@ def validate_due_date_with_template(posting_date, due_date, bill_date, template_
 		return
 
 	if default_due_date != posting_date and getdate(due_date) > getdate(default_due_date):
+<<<<<<< HEAD
 		if frappe.get_single_value("Accounts Settings", "credit_controller") in frappe.get_roles():
+=======
+		if frappe.db.get_single_value("Accounts Settings", "credit_controller") in frappe.get_roles():
+>>>>>>> version-15
 			party_type = "supplier" if doctype == "Purchase Invoice" else "customer"
 
 			msgprint(
@@ -699,8 +703,14 @@ def validate_due_date_with_template(posting_date, due_date, bill_date, template_
 					party_type, date_diff(due_date, default_due_date)
 				)
 			)
+<<<<<<< HEAD
 		else:
 			frappe.throw(_("Due Date cannot be after {0}").format(formatdate(default_due_date)))
+=======
+
+		else:
+			frappe.throw(_("Due / Reference Date cannot be after {0}").format(formatdate(default_due_date)))
+>>>>>>> version-15
 
 
 @frappe.whitelist()

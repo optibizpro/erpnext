@@ -40,7 +40,11 @@ class RequestforQuotation(BuyingController):
 
 		amended_from: DF.Link | None
 		billing_address: DF.Link | None
+<<<<<<< HEAD
 		billing_address_display: DF.TextEditor | None
+=======
+		billing_address_display: DF.SmallText | None
+>>>>>>> version-15
 		company: DF.Link
 		email_template: DF.Link | None
 		has_unit_price_items: DF.Check

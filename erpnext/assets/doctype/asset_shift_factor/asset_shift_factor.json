@@ -36,7 +36,11 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
+<<<<<<< HEAD
  "modified": "2024-03-27 13:06:35.869900",
+=======
+ "modified": "2023-11-29 04:04:24.272872",
+>>>>>>> version-15
  "modified_by": "Administrator",
  "module": "Assets",
  "name": "Asset Shift Factor",
@@ -68,7 +72,11 @@
    "write": 1
   }
  ],
+<<<<<<< HEAD
  "sort_field": "creation",
+=======
+ "sort_field": "modified",
+>>>>>>> version-15
  "sort_order": "DESC",
  "states": []
 }

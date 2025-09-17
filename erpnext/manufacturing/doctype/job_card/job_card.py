@@ -72,7 +72,10 @@ class JobCard(Document):
 		actual_end_date: DF.Datetime | None
 		actual_start_date: DF.Datetime | None
 		amended_from: DF.Link | None
+<<<<<<< HEAD
 		backflush_from_wip_warehouse: DF.Check
+=======
+>>>>>>> version-15
 		barcode: DF.Barcode | None
 		batch_no: DF.Link | None
 		bom_no: DF.Link | None
@@ -81,12 +84,16 @@ class JobCard(Document):
 		employee: DF.TableMultiSelect[JobCardTimeLog]
 		expected_end_date: DF.Datetime | None
 		expected_start_date: DF.Datetime | None
+<<<<<<< HEAD
 		finished_good: DF.Link | None
+=======
+>>>>>>> version-15
 		for_job_card: DF.Link | None
 		for_operation: DF.Link | None
 		for_quantity: DF.Float
 		hour_rate: DF.Currency
 		is_corrective_job_card: DF.Check
+<<<<<<< HEAD
 		is_paused: DF.Check
 		is_subcontracted: DF.Check
 		item_name: DF.ReadOnly | None
@@ -96,6 +103,14 @@ class JobCard(Document):
 		operation: DF.Link
 		operation_id: DF.Data | None
 		operation_row_id: DF.Int
+=======
+		item_name: DF.ReadOnly | None
+		items: DF.Table[JobCardItem]
+		job_started: DF.Check
+		naming_series: DF.Literal["PO-JOB.#####"]
+		operation: DF.Link
+		operation_id: DF.Data | None
+>>>>>>> version-15
 		operation_row_number: DF.Literal[None]
 		posting_date: DF.Date | None
 		process_loss_qty: DF.Float
@@ -107,12 +122,18 @@ class JobCard(Document):
 		requested_qty: DF.Float
 		scheduled_time_logs: DF.Table[JobCardScheduledTime]
 		scrap_items: DF.Table[JobCardScrapItem]
+<<<<<<< HEAD
 		semi_fg_bom: DF.Link | None
 		sequence_id: DF.Int
 		serial_and_batch_bundle: DF.Link | None
 		serial_no: DF.SmallText | None
 		skip_material_transfer: DF.Check
 		source_warehouse: DF.Link | None
+=======
+		sequence_id: DF.Int
+		serial_and_batch_bundle: DF.Link | None
+		serial_no: DF.SmallText | None
+>>>>>>> version-15
 		started_time: DF.Datetime | None
 		status: DF.Literal[
 			"Open",
@@ -124,14 +145,22 @@ class JobCard(Document):
 			"Completed",
 		]
 		sub_operations: DF.Table[JobCardOperation]
+<<<<<<< HEAD
 		target_warehouse: DF.Link | None
+=======
+>>>>>>> version-15
 		time_logs: DF.Table[JobCardTimeLog]
 		time_required: DF.Float
 		total_completed_qty: DF.Float
 		total_time_in_mins: DF.Float
+<<<<<<< HEAD
 		track_semi_finished_goods: DF.Check
 		transferred_qty: DF.Float
 		wip_warehouse: DF.Link | None
+=======
+		transferred_qty: DF.Float
+		wip_warehouse: DF.Link
+>>>>>>> version-15
 		work_order: DF.Link
 		workstation: DF.Link
 		workstation_type: DF.Link | None
@@ -283,6 +312,7 @@ class JobCard(Document):
 					}
 				)
 
+<<<<<<< HEAD
 	def set_total_completed_qty_from_sub_operations(self):
 		sub_op_total_qty = []
 		for row in self.sub_operations:
@@ -291,6 +321,8 @@ class JobCard(Document):
 		if sub_op_total_qty:
 			self.total_completed_qty = min(sub_op_total_qty)
 
+=======
+>>>>>>> version-15
 	def get_overlap_for(self, args, open_job_cards=None):
 		time_logs = []
 
@@ -693,11 +725,15 @@ class JobCard(Document):
 					)
 				)
 
+<<<<<<< HEAD
 			if (
 				self.get("operation") == d.operation
 				or self.operation_row_id == d.operation_row_id
 				or self.is_corrective_job_card
 			):
+=======
+			if self.get("operation") == d.operation or self.is_corrective_job_card:
+>>>>>>> version-15
 				self.append(
 					"items",
 					{
@@ -727,12 +763,16 @@ class JobCard(Document):
 		self.set_transferred_qty()
 
 	def validate_transfer_qty(self):
+<<<<<<< HEAD
 		if (
 			not self.finished_good
 			and not self.is_corrective_job_card
 			and self.items
 			and self.transferred_qty < self.for_quantity
 		):
+=======
+		if not self.is_corrective_job_card and self.items and self.transferred_qty < self.for_quantity:
+>>>>>>> version-15
 			frappe.throw(
 				_(
 					"Materials needs to be transferred to the work in progress warehouse for the job card {0}"
@@ -740,9 +780,12 @@ class JobCard(Document):
 			)
 
 	def validate_job_card(self):
+<<<<<<< HEAD
 		if self.track_semi_finished_goods:
 			return
 
+=======
+>>>>>>> version-15
 		if self.work_order and frappe.get_cached_value("Work Order", self.work_order, "status") == "Stopped":
 			frappe.throw(
 				_("Transaction not allowed against stopped Work Order {0}").format(
@@ -831,6 +874,10 @@ class JobCard(Document):
 			return
 
 		for_quantity, time_in_mins, process_loss_qty = 0, 0, 0
+<<<<<<< HEAD
+=======
+		_from_time_list, _to_time_list = [], []
+>>>>>>> version-15
 
 		data = self.get_current_operation_data()
 		if data and len(data) > 0:
@@ -868,7 +915,11 @@ class JobCard(Document):
 			fields=["total_time_in_mins", "hour_rate"],
 			filters={"is_corrective_job_card": 1, "docstatus": 1, "work_order": self.work_order},
 		):
+<<<<<<< HEAD
 			wo.corrective_operation_cost += flt(row.total_time_in_mins / 60) * flt(row.hour_rate)
+=======
+			wo.corrective_operation_cost += (flt(row.total_time_in_mins) / 60) * flt(row.hour_rate)
+>>>>>>> version-15
 
 		wo.calculate_operating_cost()
 		wo.flags.ignore_validate_update_after_submit = True
@@ -1018,6 +1069,7 @@ class JobCard(Document):
 
 		query = query.run()
 		qty = 0
+<<<<<<< HEAD
 
 		if query and query[0][0]:
 			qty = flt(query[0][0])
@@ -1048,6 +1100,23 @@ class JobCard(Document):
 				qty = min(min_qty)
 
 			doc.db_set("material_transferred_for_manufacturing", qty)
+=======
+		if self.work_order:
+			if doc.transfer_material_against == "Job Card" and not doc.skip_transfer:
+				min_qty = []
+				for d in doc.operations:
+					completed_qty = flt(d.completed_qty) + flt(d.process_loss_qty)
+					if completed_qty:
+						min_qty.append(completed_qty)
+					else:
+						min_qty = []
+						break
+
+				if min_qty:
+					qty = min(min_qty)
+
+				doc.db_set("material_transferred_for_manufacturing", qty)
+>>>>>>> version-15
 
 	def set_status(self, update_status=False):
 		self.status = {0: "Open", 1: "Submitted", 2: "Cancelled"}[self.docstatus or 0]
@@ -1078,8 +1147,18 @@ class JobCard(Document):
 		if update_status:
 			self.db_set("status", self.status)
 
+<<<<<<< HEAD
 		if self.workstation:
 			self.update_workstation_status()
+=======
+		if self.status in ["Completed", "Work In Progress"]:
+			status = {
+				"Completed": "Off",
+				"Work In Progress": "Production",
+			}.get(self.status)
+
+			self.update_status_in_workstation(status)
+>>>>>>> version-15
 
 	def set_wip_warehouse(self):
 		if not self.wip_warehouse:
@@ -1196,6 +1275,7 @@ class JobCard(Document):
 
 		frappe.db.set_value("Workstation", self.workstation, "status", status)
 
+<<<<<<< HEAD
 	def add_time_logs(self, **kwargs):
 		row = None
 		kwargs = frappe._dict(kwargs)
@@ -1333,6 +1413,8 @@ class JobCard(Document):
 
 		return ste.stock_entry.as_dict()
 
+=======
+>>>>>>> version-15
 
 @frappe.whitelist()
 def make_subcontracting_po(source_name, target_doc=None):

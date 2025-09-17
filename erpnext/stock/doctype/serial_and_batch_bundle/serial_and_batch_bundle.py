@@ -67,7 +67,10 @@ class SerialandBatchBundle(Document):
 		has_batch_no: DF.Check
 		has_serial_no: DF.Check
 		is_cancelled: DF.Check
+<<<<<<< HEAD
 		is_packed: DF.Check
+=======
+>>>>>>> version-15
 		is_rejected: DF.Check
 		item_code: DF.Link
 		item_group: DF.Link | None
@@ -86,7 +89,11 @@ class SerialandBatchBundle(Document):
 	# end: auto-generated types
 
 	def autoname(self):
+<<<<<<< HEAD
 		if frappe.get_single_value(
+=======
+		if frappe.db.get_single_value(
+>>>>>>> version-15
 			"Stock Settings", "set_serial_and_batch_bundle_naming_based_on_naming_series"
 		):
 			if not self.naming_series:
@@ -117,7 +124,11 @@ class SerialandBatchBundle(Document):
 			return
 
 		self.allow_existing_serial_nos()
+<<<<<<< HEAD
 		if not self.flags.ignore_validate_serial_batch or frappe.in_test:
+=======
+		if not self.flags.ignore_validate_serial_batch or frappe.flags.in_test:
+>>>>>>> version-15
 			self.validate_serial_nos_duplicate()
 
 		self.check_future_entries_exists()
@@ -163,7 +174,11 @@ class SerialandBatchBundle(Document):
 		if self.type_of_transaction == "Outward" or not self.has_serial_no:
 			return
 
+<<<<<<< HEAD
 		if frappe.get_single_value("Stock Settings", "allow_existing_serial_no"):
+=======
+		if frappe.db.get_single_value("Stock Settings", "allow_existing_serial_no"):
+>>>>>>> version-15
 			return
 
 		if self.voucher_type not in ["Purchase Receipt", "Purchase Invoice", "Stock Entry"]:
@@ -241,9 +256,12 @@ class SerialandBatchBundle(Document):
 			"warehouse": self.warehouse,
 			"check_serial_nos": True,
 			"serial_nos": serial_nos,
+<<<<<<< HEAD
 			"sabb_voucher_type": self.voucher_type,
 			"sabb_voucher_no": self.voucher_no,
 			"sabb_voucher_detail_no": self.voucher_detail_no,
+=======
+>>>>>>> version-15
 		}
 		if self.voucher_type == "POS Invoice":
 			kwargs["ignore_voucher_nos"] = [self.voucher_no]
@@ -1227,11 +1245,16 @@ class SerialandBatchBundle(Document):
 	def before_submit(self):
 		self.validate_serial_and_batch_data()
 		self.validate_serial_and_batch_no_for_returned()
+<<<<<<< HEAD
 		self.set_source_document_no()
+=======
+		self.set_purchase_document_no()
+>>>>>>> version-15
 
 	def on_submit(self):
 		self.validate_serial_nos_inventory()
 
+<<<<<<< HEAD
 	def set_source_document_no(self):
 		if self.flags.ignore_validate_serial_batch:
 			return
@@ -1243,10 +1266,21 @@ class SerialandBatchBundle(Document):
 			return
 
 		if self.has_serial_no:
+=======
+	def set_purchase_document_no(self):
+		if self.flags.ignore_validate_serial_batch:
+			return
+
+		if not self.has_serial_no:
+			return
+
+		if self.total_qty > 0:
+>>>>>>> version-15
 			serial_nos = [d.serial_no for d in self.entries if d.serial_no]
 			sn_table = frappe.qb.DocType("Serial No")
 			(
 				frappe.qb.update(sn_table)
+<<<<<<< HEAD
 				.set(sn_table.reference_doctype, self.voucher_type)
 				.set(sn_table.reference_name, self.voucher_no)
 				.set(sn_table.posting_date, self.posting_date)
@@ -1261,6 +1295,13 @@ class SerialandBatchBundle(Document):
 				.set(batch_table.reference_doctype, self.voucher_type)
 				.set(batch_table.reference_name, self.voucher_no)
 				.where((batch_table.name.isin(batch_nos)) & (batch_table.reference_name.isnull()))
+=======
+				.set(
+					sn_table.purchase_document_no,
+					self.voucher_no if not sn_table.purchase_document_no else self.voucher_no,
+				)
+				.where(sn_table.name.isin(serial_nos))
+>>>>>>> version-15
 			).run()
 
 	def validate_serial_and_batch_inventory(self):
@@ -2285,9 +2326,15 @@ def get_reserved_batches_for_sre(kwargs) -> dict:
 
 	if kwargs.warehouse:
 		if isinstance(kwargs.warehouse, list):
+<<<<<<< HEAD
 			query = query.where(sre.warehouse.notin(kwargs.warehouse))
 		else:
 			query = query.where(sre.warehouse != kwargs.warehouse)
+=======
+			query = query.where(sre.warehouse.isin(kwargs.warehouse))
+		else:
+			query = query.where(sre.warehouse == kwargs.warehouse)
+>>>>>>> version-15
 
 	if kwargs.ignore_voucher_nos:
 		query = query.where(sre.name.notin(kwargs.ignore_voucher_nos))
@@ -2320,7 +2367,11 @@ def get_auto_batch_nos(kwargs):
 	stock_ledgers_batches = get_stock_ledgers_batches(kwargs)
 	pos_invoice_batches = get_reserved_batches_for_pos(kwargs)
 	sre_reserved_batches = get_reserved_batches_for_sre(kwargs)
+	picked_batches = frappe._dict()
+	if kwargs.get("is_pick_list"):
+		picked_batches = get_picked_batches(kwargs)
 
+<<<<<<< HEAD
 	if kwargs.against_sales_order and only_consider_batches:
 		kwargs.batch_no = kwargs.warehouse = None
 
@@ -2328,6 +2379,8 @@ def get_auto_batch_nos(kwargs):
 	if kwargs.get("is_pick_list"):
 		picked_batches = get_picked_batches(kwargs)
 
+=======
+>>>>>>> version-15
 	if stock_ledgers_batches or pos_invoice_batches or sre_reserved_batches or picked_batches:
 		update_available_batches(
 			available_batches,
@@ -2346,8 +2399,11 @@ def get_auto_batch_nos(kwargs):
 	if not kwargs.consider_negative_batches:
 		precision = frappe.get_precision("Stock Ledger Entry", "actual_qty")
 		available_batches = [d for d in available_batches if flt(d.qty, precision) > 0]
+<<<<<<< HEAD
 
 	qty = flt(kwargs.qty)
+=======
+>>>>>>> version-15
 
 	if not qty:
 		return available_batches
@@ -2355,6 +2411,7 @@ def get_auto_batch_nos(kwargs):
 	return get_qty_based_available_batches(available_batches, qty)
 
 
+<<<<<<< HEAD
 def get_batches_to_be_considered(sales_order_name):
 	parent = frappe.qb.DocType("Stock Reservation Entry")
 	child = frappe.qb.DocType("Serial and Batch Entry")
@@ -2374,6 +2431,8 @@ def get_batches_to_be_considered(sales_order_name):
 	return query.run(as_dict=True)
 
 
+=======
+>>>>>>> version-15
 def filter_zero_near_batches(available_batches, kwargs):
 	kwargs.batch_no = [d.batch_no for d in available_batches]
 
