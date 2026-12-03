@@ -19,20 +19,20 @@ def before_tests():
 		current_year = now_datetime().year
 		setup_complete(
 			{
-				"currency": "USD",
+				"currency": "IDR",
 				"full_name": "Test User",
-				"company_name": "Wind Power LLC",
-				"timezone": "America/New_York",
-				"company_abbr": "WP",
-				"industry": "Manufacturing",
-				"country": "United States",
-				"fy_start_date": f"{current_year}-01-01",
-				"fy_end_date": f"{current_year}-12-31",
+				"company_name": "Optibizpro",
+				"timezone": "Asia/Jarkata",
+				"company_abbr": "OP",
+				"industry": "Information Technology",
+				"country": "Indonesia",
+				"fy_start_date": "2024-01-01",
+				"fy_end_date": "2024-12-31",
 				"language": "english",
-				"company_tagline": "Testing",
+				"company_tagline": "Information Technology",
 				"email": "test@erpnext.com",
 				"password": "test",
-				"chart_of_accounts": "Standard",
+				"chart_of_accounts": "Standard with Numbers",
 			}
 		)
 

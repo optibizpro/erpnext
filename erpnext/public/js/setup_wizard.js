@@ -1,6 +1,8 @@
 frappe.provide("erpnext.setup");
 
 frappe.pages["setup-wizard"].on_page_load = function (wrapper) {
+	console.log("setup hello page load")
+
 	if (frappe.sys_defaults.company) {
 		frappe.set_route("desk");
 		return;
@@ -8,6 +10,7 @@ frappe.pages["setup-wizard"].on_page_load = function (wrapper) {
 };
 
 frappe.setup.on("before_load", function () {
+	console.log("setup hello")
 	erpnext.setup.slides_settings.map(frappe.setup.add_slide);
 });
 
